@@ -275,7 +275,7 @@ footer{display:block;margin:0;padding:0}
 <div class="postmark"><span></span><button type="button">Pause animation</button></div>
 <script>
 (()=>{
-if(window.self===window.top&&/^\?phone(?:=(320|360|366|390|430))?$/.test(location.search)&&innerWidth>700)return
+if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700)return
 const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo'],key='invoru.footer.city.v1'
 let n=0
 try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
@@ -498,7 +498,7 @@ default:el('product').scrollIntoView({block:'center'});el(t.dataset.action==='bi
 const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.onclick=()=>{const on=links.classList.toggle('open');menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'};links.onclick=()=>{if(links.classList.contains('open'))menu.click()};el('sample').onclick=()=>document.querySelector('dialog').showModal()
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
-if(window.self===window.top&&/^\?phone(?:=(320|360|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=story48'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(location.search==='?phone=366')frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700){
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=story48'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(['?phone=366','?phone=368'].includes(location.search))frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
