@@ -36,6 +36,41 @@ h2 span{color:#748196}#examples h2 span{display:block}.show{background:#f6f9fc}.
 .visual svg{position:absolute;width:29%;height:29%;top:34%;left:35.5%;z-index:1;filter:drop-shadow(0 2px 12px #141a3050)}.visual b{position:absolute;left:20px;bottom:18px;font-size:24px;letter-spacing:-.045em;z-index:1}.mobileCard p,.mobileCard .go{opacity:calc(1 - var(--d,0));transform:translateX(calc(var(--p,0) * 36px));font-size:16px;line-height:1.4;color:var(--ink);margin-top:16px}.mobileCard .go{color:var(--violet);transform:translateX(calc(var(--p,0) * 58px));margin:13px 0 6px;padding:5px 0}.mobileCard:focus-within .go{opacity:1}.folioHead{padding:13px 0;min-height:62px}.folioToggle{font-size:16px;gap:11px}.folioToggle img{width:30px;height:30px}.folioHead .billLink,.folioToggle[aria-expanded=true]+button{display:none}.folioToggle[aria-expanded=true]:after{display:block;content:'✓';font-size:16px}.inside>img{aspect-ratio:1.66}.inside .billLink{display:inline-block;margin-bottom:20px;width:100%;padding:11px}.factsRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0}.factsRow p{grid-column:span 2;max-width:none;line-height:1.5}.factsRow b{font-size:17px}.factsRow div{font-size:13px}.folioPanel{scroll-margin:0}.mobileCard .visual:focus-visible{outline-offset:-4px}
 }
 @media(prefers-reduced-motion:reduce){.mobileCard .visual,.visual img,.mobileCard p,.mobileCard .go{transform:none!important;opacity:1!important}}
+
+@media(max-width:700px){
+#cases{isolation:isolate;background:white;overflow:visible}
+#stories{overflow:visible}
+.folio{position:sticky;top:calc(8px + 16px * var(--order));background:#fff;z-index:var(--order);overflow-anchor:auto;border-top:1px solid #e3e9f3;border-bottom:0}
+.folioHead{min-height:65px;padding-block:16px}
+.folioToggle:disabled{cursor:default;opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
+.folioToggle[aria-expanded=true]:after,.folioToggle:after{display:none}
+.folioPanel,.folioPanel.open{display:block;visibility:visible;transition:none}
+.inside>img,.open .inside>img{transform:none;transition:none;aspect-ratio:2.32}
+.factsRow{gap:8px;padding-block:16px}
+.factsRow p{font-size:14px}
+.inside .billLink{width:auto;padding:9px 13px;margin-bottom:28px}
+.phoneCards{overflow-y:hidden;touch-action:pan-x pan-y pinch-zoom;scroll-behavior:auto}
+.mobileCard{contain:layout style;scroll-snap-align:center;overflow:clip}
+.mobileCard .visual,.mobileCard .visual img,.mobileCard p,.mobileCard .go{will-change:auto;transition:none;transform:none;opacity:1}
+.mobileCard .visual svg{filter:none}
+.sky line{animation:none}
+.sky #toggleSky{display:none}
+.sky svg{width:100%;margin:0}
+.mesh g{animation:none}
+}
+@media(max-width:700px) and (max-height:610px){.folio{position:relative;top:auto}}
+@supports (animation-timeline:view(inline)){
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+.mobileCard{view-timeline-name:--business;view-timeline-axis:inline}
+.mobileCard .visual,.mobileCard .visual img,.mobileCard p,.mobileCard .go{animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--business;animation-range:cover 0% cover 100%}
+.mobileCard .visual{animation-name:slideScale}
+.mobileCard .visual img{animation-name:slidePhoto}
+.mobileCard p,.mobileCard .go{animation-name:slideCopy}
+@keyframes slideScale{0%{transform:translate3d(-6px,0,0) scale(.95)}49%,51%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6px,0,0) scale(.95)}}
+@keyframes slidePhoto{0%{transform:translate3d(-28px,0,0)}50%{transform:translate3d(0,0,0)}100%{transform:translate3d(28px,0,0)}}
+@keyframes slideCopy{0%{opacity:0;transform:translate3d(36px,0,0)}46%,54%{opacity:1;transform:translate3d(0,0,0)}100%{opacity:0;transform:translate3d(-36px,0,0)}}
+}}
+@media(min-width:701px){.sky.sleep line{animation-play-state:paused}}
 </style>
 </head><body><div class=hero id=top><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav>
 <svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
@@ -105,31 +140,26 @@ el('back').onclick=()=>selectExample(active-1);el('next').onclick=()=>selectExam
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectExample(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}};selectExample(0);
 const stories=[[0,'A home bakery takes weekend orders','Two cakes at Rs 3,500 each, plus one delivery charge of Rs 250. Amaya sees exactly what she owes before Saturday.'],[4,'A photographer bills by the hour','Two hours in the studio and a fixed editing fee go on one invoice. An extra hour changes only the studio charge.'],[2,'A tailor adds alterations to a clothing order','Three cotton blouses and one alteration charge appear separately, so the customer can check both amounts.'],[6,'A VAT-registered café handles a group order','Six coffees at Rs 750 each come to Rs 4,500 before VAT. The example adds Rs 810 in tax.']];
 const folios=[];
+const smallScreen=matchMedia('(max-width:700px)');
+let selectedCase=0;
 function openCase(j){
- if(folios[j].toggle.getAttribute('aria-expanded')==='true')return;
- const selected=folios[j].toggle;
- const y=selected.getBoundingClientRect().top;
- const above=folios.findIndex(x=>x.panel.classList.contains('open'));
- folios.forEach(({toggle,panel},idx)=>{const on=idx===j;toggle.setAttribute('aria-expanded',on);panel.classList.toggle('open',on);panel.inert=!on});
- if(above>=0&&above<j){
-   let start=performance.now(),lastScroll=scrollY;
-   function keepVisible(){
-     if(Math.abs(scrollY-lastScroll)>3||selected.getAttribute('aria-expanded')!=='true')return;
-     let top=selected.getBoundingClientRect().top;
-     const target=Math.max(16,Math.min(y,innerHeight*.21));
-     if(top<target-1)window.scrollBy({top:top-target,behavior:'instant'});
-     lastScroll=scrollY;
-     if(performance.now()-start<580&&!reduced.matches)requestAnimationFrame(keepVisible)
-   }requestAnimationFrame(keepVisible)
- }
+ selectedCase=j;
+ folios.forEach(({toggle,panel},idx)=>{
+ const on=smallScreen.matches||idx===j;
+ toggle.setAttribute('aria-expanded',String(on));
+ toggle.disabled=smallScreen.matches;
+ panel.classList.toggle('open',on);
+ panel.inert=!on;
+ });
 }
 stories.forEach(([i,title,copy],j)=>{
 const d=document.createElement('div'),[id,,,shop,item,num,price,label,fee]=jobs[i],src='photos/'+id+'.webp',subtotal=num*price,charge=fee<1?Math.round(subtotal*fee):fee;
-d.className='folio';d.innerHTML='<div class=folioHead><button class=folioToggle id="case'+j+'" aria-controls="detail'+j+'" aria-expanded="'+(j===0)+'"><img alt="" src="'+src+'">'+title+'</button><button class=billLink>Open sample bill →</button></div><div role=region aria-labelledby="case'+j+'" id="detail'+j+'" class="folioPanel '+(j===0?'open':'')+'"><div class=inside><img alt="" src="'+src+'"><div class=factsRow><div><b>Rs '+money(subtotal+charge)+'</b>Invoice total</div><div><b>Rs '+money(charge)+'</b>'+label+'</div><p>'+copy+'</p></div><button class=billLink>Open sample bill →</button></div></div>';
+d.className='folio';d.style.setProperty('--order',j);d.innerHTML='<div class=folioHead><button class=folioToggle id="case'+j+'" aria-controls="detail'+j+'" aria-expanded="'+(j===0)+'"><img alt="" src="'+src+'">'+title+'</button><button class=billLink>Open sample bill →</button></div><div role=region aria-labelledby="case'+j+'" id="detail'+j+'" class="folioPanel '+(j===0?'open':'')+'"><div class=inside><img alt="" src="'+src+'"><div class=factsRow><div><b>Rs '+money(subtotal+charge)+'</b>Invoice total</div><div><b>Rs '+money(charge)+'</b>'+label+'</div><p>'+copy+'</p></div><button class=billLink>Open sample bill →</button></div></div>';
 const toggle=d.querySelector('.folioToggle'),panel=d.querySelector('.folioPanel');panel.inert=j!==0;toggle.onclick=()=>openCase(j);
 d.querySelectorAll('.billLink').forEach(btn=>btn.onclick=()=>{selectExample(i);use(i)});
 folios.push({toggle,panel});el('cases').append(d)
 });
+openCase(0);smallScreen.addEventListener('change',()=>openCase(selectedCase));
 const phoneRail=document.querySelector('.phoneCards');
 const marks=['M18 68V46Q28 53 38 46T58 46T82 46V68ZM12 75H88M32 44V32H68V44M50 32V20M50 14Q43 9 50 3Q57 9 50 14','M50 10L83 38L50 88L17 38ZM17 38H83M50 10L36 38L50 88L64 38Z','M50 45V35C32 26 51 10 59 24Q62 32 50 35M50 45L10 73H90ZM27 73L27 63M73 73V63','M12 62H88M18 61C18 20 82 20 82 61M50 29V21M38 75H62M16 70H84','M10 34H30L36 24H64L70 34H90V79H10ZM66 55A16 16 0 1 0 34 55A16 16 0 1 0 66 55ZM78 42H79','M34 14H66L60 33C103 68 58 85 58 85H42C42 85 -3 68 40 33ZM25 55H75M27 66H73','M15 38H68V55Q68 77 42 77Q15 77 15 55ZM68 41H76Q94 51 69 61M10 84H82M34 27Q24 18 34 8M52 27Q42 18 52 8','M16 16H84V84H16ZM16 68L40 42L60 65L70 54L84 70M69 33A7 7 0 1 0 55 33A7 7 0 1 0 69 33'];
 jobs.forEach(([img,category,desc,name],i)=>{
@@ -137,15 +167,11 @@ jobs.forEach(([img,category,desc,name],i)=>{
  card.innerHTML='<button class=visual aria-label="Try '+category+' invoice"><img src="photos/'+img+'.webp" alt=""><svg aria-hidden=true viewBox="0 0 100 100"><path fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="'+marks[i]+'"/></svg><b>'+name+'</b></button><p>'+desc+'.</p><button class=go>Try this invoice</button>';
  card.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{selectExample(i);use(i)});phoneRail.append(card)
 });
-let mobileFrame=0;
-function alignCards(){mobileFrame=0;if(!phoneRail.clientWidth)return;
- const unit=phoneRail.firstElementChild.offsetWidth+9;
- [...phoneRail.children].forEach((card,i)=>{const p=Math.max(-1,Math.min(1,i-phoneRail.scrollLeft/unit));card.style.setProperty('--p',p);card.style.setProperty('--d',Math.abs(p))})
-}
-phoneRail.addEventListener('scroll',()=>{if(!mobileFrame)mobileFrame=requestAnimationFrame(alignCards)},{passive:true});addEventListener('resize',alignCards);alignCards();
+// Native scroll snapping handles touch. Older browsers get static, fully visible cards.
 phoneRail.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();let dir=e.key==='ArrowRight'?1:-1;phoneRail.scrollBy({left:dir*(phoneRail.firstElementChild.offsetWidth+9),behavior:reduced.matches?'instant':'smooth'})};
 for(let i=0;i<28;i++){let v=document.createElement('em');v.style.height=20+((i*19)%41)+i+'%';el('columns').append(v)}
-const svg=el('burst');for(let i=0;i<390;i++){let angle=i*2.39996,r=80+185*Math.pow((i*47%389)/389,.44),x=500+1.75*r*Math.cos(angle),y=309-r*Math.abs(Math.sin(angle)),color=['#6d57ed','#22b8df','#ff9159','#3357e6'][i%4];svg.insertAdjacentHTML('beforeend','<path d="M500 309L'+x+' '+y+'" stroke="'+color+'" stroke-width=".45" opacity=".18"/><line x1="500" y1="309" x2="'+x+'" y2="'+y+'" stroke="'+color+'" stroke-dasharray="2 328" stroke-width="1.4" style="animation-delay:-'+(i%60)/10+'s"/><circle cx="'+x+'" cy="'+y+'" r=".85" fill="'+color+'"/>')}
+const svg=el('burst');const rays=smallScreen.matches?96:390;for(let i=0;i<rays;i++){let angle=i*2.39996,r=80+185*Math.pow((i*47%(rays-1))/(rays-1),.44),x=500+1.75*r*Math.cos(angle),y=309-r*Math.abs(Math.sin(angle)),color=['#6d57ed','#22b8df','#ff9159','#3357e6'][i%4];svg.insertAdjacentHTML('beforeend','<path d="M500 309L'+x+' '+y+'" stroke="'+color+'" stroke-width=".45" opacity=".18"/><line x1="500" y1="309" x2="'+x+'" y2="'+y+'" stroke="'+color+'" stroke-dasharray="2 328" stroke-width="1.4" style="animation-delay:-'+(i%60)/10+'s"/><circle cx="'+x+'" cy="'+y+'" r=".85" fill="'+color+'"/>')}
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>svg.parentElement.classList.toggle('sleep',!entry.isIntersecting)).observe(svg);
 el('toggleSky').hidden=reduced.matches;el('toggleSky').onclick=()=>{let off=svg.parentElement.classList.toggle('paused');set('toggleSky',off?'▶':'Ⅱ');el('toggleSky').setAttribute('aria-label',off?'Resume light trails':'Pause light trails')};
 function tool(title,body){set('toolTitle',title);el('toolBody').innerHTML=body;el('tool').showModal()}
 function calculate(isPricing){tool(isPricing?'Price a single item':'Check a cash drawer','<label class=row>'+(isPricing?'Cost per item':'Expected cash')+'<input type=number min=0 step=.01 id=first value='+(isPricing?2800:48250)+'></label><label class=row>'+(isPricing?'Selling price':'Counted cash')+'<input type=number min=0 step=.01 id=second value='+(isPricing?3500:48250)+'></label><output aria-live=polite id=result></output><small>Amounts in Sri Lankan rupees</small>');function update(){const a=el('first').valueAsNumber,b=el('second').valueAsNumber,d=Math.round((b-a)*100)/100;set('result',!Number.isFinite(d)||a<0||b<0?'Enter two valid amounts':(isPricing?(d<0?'Loss':'Left after costs'):d<0?'Short':d>0?'Over':'Matches')+' · Rs '+money(Math.abs(d)))}el('first').oninput=el('second').oninput=update;update()}
@@ -162,6 +188,6 @@ const menu=document.querySelector('.menu'),links=document.querySelector('.links'
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
 if(window.self===window.top&&location.search==='?phone'&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+location.hash;frame.style.cssText='width:390px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=stack2'+location.hash;frame.style.cssText='width:390px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
