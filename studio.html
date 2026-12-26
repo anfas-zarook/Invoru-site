@@ -58,7 +58,7 @@ h2 span{color:#748196}#examples h2 span{display:block}.show{background:#f6f9fc}.
 .sky svg{width:100%;margin:0}
 .mesh g{animation:none}
 }
-@media(max-width:700px) and (max-height:610px){.folio{position:relative;top:auto}}
+
 @supports (animation-timeline:view(inline)){
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
 .mobileCard{view-timeline-name:--business;view-timeline-axis:inline}
@@ -184,7 +184,7 @@ footer{display:block;margin:0;padding:0}
 #stories .tradeResult{margin-top:0;padding-top:8px}
 #stories .inside>img{max-height:420px}
 @media(max-width:700px){#stories .tradeDesk{display:block;padding:14px 0 20px}#stories .tradeDesk p{margin:0 0 14px;font-size:14px}#stories .tradeResult{margin-top:14px}#stories .folio:focus-within{scroll-margin-top:calc(var(--bar) + 70px)}}
-@media(max-width:700px) and (max-height:660px){#stories .folio{position:relative;top:auto}}
+
 .tradeInputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
 .tradeInputs label{font-size:14px;line-height:1.3}
 .tradeInputs input,#tradeChoice{border:1px solid #cdd4e3;background:white;color:#152949;border-radius:5px;font:inherit;font-size:16px;padding:10px}
@@ -223,7 +223,7 @@ footer{display:block;margin:0;padding:0}
  #cases .editing .tradeResult{display:grid;justify-items:end}
 }
 @media(max-width:700px){
- #cases .folio{top:calc(var(--bar) + var(--order)*clamp(22px,5.5svh,46px));background:#f9f9f6}
+ #cases .folio{position:sticky;top:calc(var(--bar) + var(--order)*48px);top:min(calc(var(--bar) + var(--order)*48px),calc(100svh - var(--story-height,0px) - 4px));background:#f9f9f6}
  #cases .folioToggle{font-size:18px;align-items:flex-start;gap:15px}
  #cases .editTop{display:none}
  #cases .tradeDesk{display:block;padding:18px 0}
@@ -231,10 +231,11 @@ footer{display:block;margin:0;padding:0}
  #cases .tradeInputs{gap:8px}
  #cases .tradeResult{margin-top:14px}
  #cases .editPhone{display:inline-block;width:auto;margin-bottom:24px}
- #cases .folio.editing{top:var(--bar)}
+ #cases .folioToggle{line-height:1.23;gap:16px}
+ #cases .editPhone{min-height:44px}
 
 }
-@media(max-width:700px) and (max-height:660px){#cases .folio{position:relative;top:auto}}
+
 @media(prefers-reduced-motion:reduce){#cases .folioPanel{transition:none}#cases .folio{position:relative;top:auto}}
 </style>
 </head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
@@ -274,7 +275,7 @@ footer{display:block;margin:0;padding:0}
 <div class="postmark"><span></span><button type="button">Pause animation</button></div>
 <script>
 (()=>{
-if(window.self===window.top&&/^\?phone(?:=(320|360|390|430))?$/.test(location.search)&&innerWidth>700)return
+if(window.self===window.top&&/^\?phone(?:=(320|360|366|390|430))?$/.test(location.search)&&innerWidth>700)return
 const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo'],key='invoru.footer.city.v1'
 let n=0
 try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
@@ -410,6 +411,10 @@ function openCase(index){
 }
 const billHeads=['A jeweller sets a customer’s sapphire','A fish seller charges by weight','A spice shop gives a bulk discount','A tea order changes from delivery to pickup','A gem cutter inspects two stones and cuts one'];
 const billUnits=[['Silver','Setting fee','Advance'],['Weight','Price per kg','Ice'],['Packs','Price per pack','Discount'],['Tea packs','Price per pack','Courier'],['Stones cut','Cutting per stone','Inspection']];
+// Keep the entire bill reachable before the following story covers it.
+const storySizes=new ResizeObserver(entries=>{
+ for(const {target} of entries) target.style.setProperty('--story-height',target.offsetHeight+'px');
+});
 const panelSizes=new ResizeObserver(entries=>{
  for(const {target} of entries) target.parentElement.style.setProperty('--panel-height',target.offsetHeight+'px');
 });
@@ -427,6 +432,7 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  el('cases').append(card);
  const inside=panel.firstElementChild;
  panelSizes.observe(inside);
+ storySizes.observe(card,{box:"border-box"});
  const inputs=Array.from(desk.querySelectorAll('input')),out=desk.querySelector('output'),stats=desk.querySelector('.figures'),fields=desk.querySelector('.tradeInputs'),reset=desk.querySelector('.resetTrade'),hint=card.querySelector('.calcHint');
  const valid=()=>inputs.every(e=>e.validity.valid);
  function refresh(){
@@ -493,6 +499,6 @@ const menu=document.querySelector('.menu'),links=document.querySelector('.links'
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
 if(window.self===window.top&&/^\?phone(?:=(320|360|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=sixcards1'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=story48'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(location.search==='?phone=366')frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
