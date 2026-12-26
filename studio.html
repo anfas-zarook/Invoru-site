@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Invoru — Invoicing for Sri Lanka’s small businesses</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Try Invoru for Sri Lankan small businesses. Build a sample invoice, estimate a selling price and track payments in rupees."><meta name=robots content=noindex><title>Invoru — Invoicing for Sri Lanka’s small businesses</title>
 <link rel=preconnect href="https://fonts.gstatic.com" crossorigin><link rel=stylesheet media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..650&display=swap">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;--ink:#102342;--violet:#5039ce;--edge:#dce4ef;--gap:max(5vw,(100vw - 1160px)/2);color:var(--ink);background:#fff;letter-spacing:-.018em}
@@ -243,55 +243,79 @@ footer{display:block;margin:0;padding:0}
  html.invoice-open .sky line,html.invoice-open #strands{animation-play-state:paused!important}
  @supports(scrollbar-gutter:stable){html{scrollbar-gutter:stable}}
 }
+#tool:has(#costing){width:min(94vw,640px)}
+#toolBody #costFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#toolBody #costing label{display:flex;flex-direction:column;align-items:stretch;justify-content:end;gap:5px;margin:0;font-size:13px;color:#374663}
+#toolBody #costing :is(input,select){width:100%;min-width:0;padding:9px;border:1px solid #bcc7da;border-radius:6px;background:white;font:16px Inter,system-ui;color:var(--ink)}
+#costing p,#costing summary{font-size:14px;line-height:1.5}
+#costing summary{cursor:pointer;color:var(--violet)}
+#costOut{background:#eef2ff;border-radius:8px;padding:14px;margin:15px 0;font-size:14px}
+#costOut .row{gap:8px;margin:4px 0;justify-content:space-between;flex-wrap:wrap}
+#costOut .row:last-child{color:#4338ca;border-top:1px solid #d0d7f5;padding-top:9px}
+#costReset{display:block;margin-top:12px}
+#quote:disabled{opacity:.5;cursor:default}
+#tool form{z-index:3}
+@media(max-width:550px){#toolBody #costFields{grid-template-columns:repeat(2,minmax(0,1fr))}#toolBody:has(#costing){padding:14px}}
+:focus-visible{outline:3px solid #6957df;outline-offset:3px}
+.town .frond{transform-origin:-8px -121px;animation:swayLeaf 6s ease-in-out infinite alternate}
+.town .bob{animation:boatBob 4s ease-in-out infinite alternate}
+.town .spark{animation:gemShine 3s ease-in-out infinite}
+.town .hillTrain{animation:hillRide 19s linear infinite}
+@keyframes hillRide{from{transform:translateX(-468px)}to{transform:translateX(514px)}}
+@keyframes gemShine{0%,65%,100%{opacity:.05}78%{opacity:1}}
+@keyframes boatBob{to{transform:translate(12px,-6px) rotate(2deg)}}
+@keyframes swayLeaf{to{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.town.illustrated svg{display:block}.town.illustrated svg *{animation:none!important}}
 </style>
 </head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
 <svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
-<main class=wrap><div class=intro><div class=kicker>Free during beta · No card needed</div><h1>Invoicing for<br>Sri Lanka’s <br><span>small businesses.</span></h1><p>Make an invoice on your phone, send it on WhatsApp and see who still needs to pay.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a><a class=go href="#examples">Try an example</a></div></div>
+<main class=wrap><div class=intro><div class=kicker>Free during beta</div><h1>Invoicing for<br>Sri Lanka’s <br><span>small businesses.</span></h1><p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a><a class=go href="#examples">Try an example</a></div></div>
 <div class=product id=product><div class=bill><div class=row><span id=thumb aria-hidden=true></span><div class=merchant><b id=shop></b><div class=muted>Sample invoice · 0042</div></div><span class=tag id=state></span></div><div class=line></div><small id=caption>Amount due</small><div class=amount id=total aria-live=polite></div><div class=line></div><div class=row><span id=item></span><b id=cost></b></div><div class=numbers><button id=minus aria-label="Decrease quantity">−</button><b id=qty></b><button id=plus aria-label="Increase quantity">+</button><small id=unit></small></div><div class=row><span id=feeName></span><span id=fee></span></div><button class=btn id=pay></button></div><div class=notify><span class=check>✓</span><div><b id=notice></b><small id=note></small></div></div></div></main></div>
-<section id=features class=show><div class=wrap><h2>What can you do in Invoru? <span>Try these examples.</span></h2>
+<section id=features class=show><div class=wrap><h2>From order to payment. <span>Try the sample tools.</span></h2>
 <div class=tiles>
 <button class="tile wide" data-action="bill"><strong>Create an invoice</strong><i>↗</i><span class=device><small>New sale</small><b id=miniTotal></b><span id=miniImg></span><span class=confirm>Review invoice</span></span><span class="panel preview"><small>Invoice #0042</small><b id=miniShop></b><span class=lineitem id=miniLine></span><span class=lineitem id=miniFee></span><span class=lineitem id=miniDue></span></span></button>
-<button class="tile sales" data-action="report"><strong>Check this month’s sales</strong><i>↗</i><span class=panel><small>Sample sales · LKR</small><b>84,250</b><span class=bars id=columns></span><small>November</small></span></button>
-<button class="tile share" data-action="share"><strong>Share on WhatsApp</strong><i>↗</i><span class=panel><small>Message preview</small><span class=bubble id=miniText></span></span></button>
-<button class="tile tax" data-action="tax"><strong>Issue a tax invoice</strong><i>↗</i><span class=panel><small>TAX INVOICE</small><b>Kandy Hardware</b><span class=lineitem>Net　 54,100.00</span><span class=lineitem>VAT　 9,738.00</span><span class=lineitem>Rs 63,838.00</span></span></button>
+<button class="tile sales" data-action="report"><strong>Monthly sales</strong><i>↗</i><span class=panel><small>Sample sales · LKR</small><b>84,250</b><span class=bars id=columns></span><small>November</small></span></button>
+<button class="tile share" data-action="share"><strong>WhatsApp preview</strong><i>↗</i><span class=panel><small>Message preview</small><span class=bubble id=miniText></span></span></button>
+<button class="tile tax" data-action="tax"><strong>View a tax invoice</strong><i>↗</i><span class=panel><small>SAMPLE TAX INVOICE</small><b>Kandy Hardware</b><span class=lineitem>Net　 54,100.00</span><span class=lineitem>VAT　 9,738.00</span><span class=lineitem>Rs 63,838.00</span></span></button>
 <button class="tile collect" data-action="payment"><strong>See who’s paid</strong><i>↗</i><span class=panel><small>Invoice #0042</small><b id=miniStatus></b><span class=lineitem id=miniBalance></span><span class=ring></span></span></button>
-<button class="tile closeDay" data-action="close"><strong>Check the till at closing time</strong><i>↗</i><span class="panel shift"><small>Cash in drawer</small><b>Rs 48,250</b><span class=paid>✓ Matches</span></span><span class="panel ledger"><small>Sample shift · Galle</small><span class=lineitem>Opening float <b>5,000</b></span><span class=lineitem>Cash sales <b>43,250</b></span><span class=lineitem>Expected <b>48,250</b></span></span></button>
+<button class="tile closeDay" data-action="close"><strong>Check the till</strong><i>↗</i><span class="panel shift"><small>Cash in drawer</small><b>Rs 48,250</b><span class=paid>✓ Matches</span></span><span class="panel ledger"><small>Example shift · Galle</small><span class=lineitem>Opening float <b>5,000</b></span><span class=lineitem>Cash sales <b>43,250</b></span><span class=lineitem>Expected <b>48,250</b></span></span></button>
 </div></div></section>
-<section class="wrap banner"><h2>What do you make or sell?</h2><a class=btn href="#examples">Find an order like yours</a></section>
+<section class="wrap banner"><h2>What do you sell?</h2><a class=btn href="#examples">Choose a sample order</a></section>
 <section id=day><div class=wrap><h2>Payment summary</h2><p id=summary></p><div class=metrics><div><b id=units></b>Quantity</div><div><b id=gross></b>Invoice total</div><div><b id=received></b>Received</div><div><b id=owing></b>Outstanding</div></div></div>
 <div class=sky><svg viewBox="0 0 1000 280" preserveAspectRatio="xMidYMax slice" aria-hidden=true id=burst></svg><button id=toggleSky aria-label="Pause light trails">Ⅱ</button></div></section>
-<section id=examples class=wrap><div class=controls><h2>Try an invoice <span>for your kind of work.</span></h2><div class=arrows><button aria-label="Previous business" id=back>←</button><button aria-label="Next business" id=next>→</button></div></div><select id=tradeChoice aria-label="Choose a business"></select><div class=phoneCards role=region aria-label="Swipe through sample businesses"></div><div class=rail aria-label="Sample businesses"></div><div class="row storyCaption"><p aria-live=polite id=storyCopy></p><button class=go id=tryIt>Try this invoice</button></div></section>
-<section id=stories class=wrap><h2>How much is still due?</h2><div id=cases role=group aria-label="Sample orders and calculators"></div><p class=examplesNote>Try your own amounts here. This calculator won’t create an invoice. Prices are examples. <a href="#photoInfo">Photo credits</a></p></section>
-<section class=band id=vat><div class="wrap pair"><div><h2>Need a VAT invoice?</h2><p>Open a sample invoice from a hardware shop to see the buyer’s details, item prices and VAT.</p><button class=btn id=sample>View sample tax invoice</button></div><div><details open><summary>Can I make a regular invoice?</summary><p>Yes. Choose a regular invoice for a sale without VAT. If your business is registered for VAT, you can also issue tax invoices.</p></details><details><summary>Can my staff record sales?</summary><p>Yes. Each staff member can sign in with a PIN and pick items from your saved list.</p></details><details><summary>How do I check the till?</summary><p>Record payments as they come in. At closing time, count the cash in the drawer and compare it with the amount Invoru shows.</p></details><details><summary>What can I send my accountant?</summary><p>You can share a monthly report of your sales, VAT and profit as an Excel file or PDF.</p></details></div></div></section>
-<section class="wrap guide"><h2>Pricing your work</h2><div class=read><div class=cover><div><small>INVORU</small>What does it<br>cost to bake<br>one cake?</div></div><div><h3>How much do you make on a Rs 3,500 cake?</h3><p>Add up the ingredients, the box, electricity and what you’d pay yourself for the time you spent baking.</p><p>If that comes to Rs 2,800, you have Rs 700 left. Pay Rs 250 for delivery yourself and you’re down to Rs 450.</p><button class=go id=calc>Try your own figures</button></div></div></section><dialog id=tool><form method=dialog><b id=toolTitle></b><button>Close ×</button></form><div id=toolBody></div></dialog><section class=wrap id=pricing aria-labelledby=priceHeading>
-<div class=priceIntro><div><h2 id=priceHeading>Pricing<span> after beta</span></h2><p>All features are free during beta. When beta ends, you can keep using the Free plan or switch to Pro.</p></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free today</a></div>
+<section id=examples class=wrap><div class=controls><h2>Try an invoice <span>for your kind of work.</span></h2><div class=arrows><button aria-label="Previous business" id=back>←</button><button aria-label="Next business" id=next>→</button></div></div><p class=examplesNote>The names, orders and prices here are illustrative. Try changing an item or recording a payment.</p><select id=tradeChoice aria-label="Choose a business"></select><div class=phoneCards role=region aria-label="Swipe through sample businesses"></div><div class=rail aria-label="Sample businesses"></div><div class="row storyCaption"><p aria-live=polite id=storyCopy></p><button class=go id=tryIt aria-haspopup=dialog>Try this invoice</button></div></section>
+<section id=stories class=wrap><h2>How much is still due?</h2><div id=cases role=group aria-label="Sample orders and calculators"></div><p class=examplesNote>Edit the sample figures to see how much to collect. These calculations don’t create invoices. <a href="#photoInfo">Photo credits</a></p></section>
+<section class=band id=vat><div class="wrap pair"><div><h2>Need a VAT invoice?</h2><p>See how a sample hardware order shows the buyer, line items and VAT. For current requirements, check the <a href="https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx" style="text-decoration:underline">Inland Revenue Department</a>.</p><button class=btn id=sample aria-haspopup=dialog>View sample tax invoice</button></div><div><details open><summary>Can I make a regular invoice?</summary><p>Choose Normal invoice when preparing a regular bill. The Tax invoice option is for VAT-registered sellers.</p></details><details><summary>Can I save an unfinished bill?</summary><p>Choose Save draft while you’re putting the order together. In the demo, a saved draft lasts until you refresh the page.</p></details><details><summary>How do I check the till?</summary><p>Record payments as they come in. At closing time, count the cash in the drawer and compare it with the amount Invoru shows.</p></details><details><summary>What if a sale has two invoice parts?</summary><p>For a split sale, the summary shows both parts and one total. Record the payment against the whole sale.</p></details></div></div></section>
+<section class="wrap guide"><h2>Pricing your work</h2><div class=read><div class=cover><div><small>INVORU</small>What does<br>one jar<br>cost?</div></div><div><h3>How much should you charge?</h3><p>You made 21 jars of sambal. One cracked while cooling. The other 20 still have to cover the ingredients, jars and your time.</p><p>Try a sample batch costing Rs 8,000. That’s Rs 400 per jar. At Rs 500 each, you keep Rs 100 per jar after the costs you entered.</p><button class=go id=calc aria-haspopup=dialog>Work out your price</button></div></div></section><dialog id=tool aria-labelledby=toolTitle><form method=dialog><b id=toolTitle></b><button>Close ×</button></form><div id=toolBody></div></dialog><section class=wrap id=pricing aria-labelledby=priceHeading>
+<div class=priceIntro><div><h2 id=priceHeading>Pricing<span> after beta</span></h2><p>Invoru is free during beta. Here’s what we’re planning for launch.</p></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free today</a></div>
 <div class=priceDeck>
 <article class=plan><h3>Free</h3><p>For sending invoices and keeping track of sales on your own.</p><div class=rate>Rs 0 <span>/ month</span></div><h4>What’s included</h4><ul><li>Regular invoices and tax invoices</li><li>Quick sales using saved items</li><li>Monthly VAT figures for your accountant</li></ul></article>
 <article class="plan pro"><h3>Pro</h3><p>For shops that need staff logins, shift totals or profit reports.</p><div class=rate>Coming soon</div><h4>Everything in Free, plus</h4><ul><li>Individual staff PINs and permissions</li><li>Cash totals for each shift</li><li>Monthly profit reports</li></ul></article></div>
 <p class=priceNote>These plans may change. We’ll confirm what’s included and how much Pro costs at launch.</p></section>
-<section class="wrap questions" id=faq><h2>Good to know.</h2><div class=answers><div>
-<details><summary>Is Invoru free?</summary><p>Yes. All features are free during beta, and you don’t need a card. You can stay on the <a href="#pricing">Free plan</a> after launch.</p></details>
+<section class="wrap questions" id=faq><h2>Common questions</h2><div class=answers><div>
+<details><summary>Is Invoru free?</summary><p>Yes, during beta. See the <a href="#pricing">proposed plans</a> for what comes next.</p></details>
 <details><summary>Do I need VAT registration?</summary><p>You can create regular invoices without entering a VAT number. If you’re VAT registered, you can also <a href="#vat">create tax invoices</a>.</p></details>
 <details><summary>Can I use it from home?</summary><p>Yes. If you take cake orders from home, for example, you can add delivery to the same bill and send it from your phone.</p></details></div><div>
-<details><summary>Can I share invoices on WhatsApp?</summary><p>Yes. You can send the invoice straight to your customer’s WhatsApp chat from your phone.</p></details>
+<details><summary>Can I share invoices on WhatsApp?</summary><p>Choose Share PDF, then select WhatsApp from your phone’s sharing options. The demo only previews a message.</p></details>
 <details><summary>Can I correct a tax invoice?</summary><p>Once issued, a tax invoice is locked. You can create a credit note against the original invoice.</p></details>
-<details><summary>Where is my data stored?</summary><p>Invoru stores your data on Supabase in Mumbai. Each business has its own records.</p></details></div></div></section>
+<details><summary>Does the demo create a real sale?</summary><p>No. Your sample bill stays in this tab. Refreshing clears your changes. Use sample details when trying it.</p></details></div></div></section>
 <footer id=footer><div class=footInner><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><p>Made for small businesses in Sri Lanka.</p><div class=footLinks><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div></div>
 <div class="town"><img class="street" loading="lazy" alt=""></div>
 <div class="postmark"><span></span><button type="button">Pause animation</button></div>
 <script>
 (()=>{
 if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700)return
-const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo'],key='invoru.footer.city.v1'
+const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo','Nuwara Eliya','Anuradhapura','Trincomalee','Batticaloa','Ratnapura','Matara','Sigiriya','Badulla'],key='invoru.footer.city.v1'
 let n=0
 try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
 const city=places[n],town=document.querySelector('.town'),img=town.querySelector('img'),btn=document.querySelector('.postmark button')
-const h=[333,371,371,371,405,400,400][n]
+const h=[333,371,371,371,405,400,400][n]||356
 town.style.aspectRatio='1000 / '+h
-img.alt=['Highlands College and Adam’s Peak above a roadside tea stall','Galle lighthouse and a café by the fort','A flower stall by Kandy Lake','A train crossing Nine Arch Bridge','A Colombo bakery overlooking the Lotus Tower','A Jaffna fruit stall near Nallur Kandaswamy Kovil','A fish stall and an outrigger canoe on Negombo Lagoon'][n]
-img.src=n===3?'footer-bridge.svg':n===4?'footer-road.svg':city.toLowerCase()+'-footer.svg'
+if(n<7)img.alt=['Highlands College and Adam’s Peak above a roadside tea stall','Galle lighthouse and a café by the fort','A flower stall by Kandy Lake','A train crossing Nine Arch Bridge','A Colombo bakery overlooking the Lotus Tower','A Jaffna fruit stall near Nallur Kandaswamy Kovil','A fish stall and an outrigger canoe on Negombo Lagoon'][n]
+if(n<7)img.src=n===3?'footer-bridge.svg':n===4?'footer-road.svg':city.toLowerCase()+'-footer.svg'
+else {img.remove();town.classList.add('illustrated');town.setAttribute('role','img');town.setAttribute('aria-label',city+' · '+['Tea gardens in the mist','Flower stall by a stupa','Sailboats in the bay','Bridge over the lagoon','Sapphire cutting workshop','Lighthouse by the sea','Cycle hire near the rock fortress','Hill country railway'][n-7])}
 document.querySelector('.postmark span').textContent=city+', Sri Lanka'
-const mist='<g class="air" fill="url(#fog)"><ellipse cx="655" cy="154" rx="202" ry="23"/><ellipse cx="730" cy="132" rx="132" ry="14"/></g>'
+const mist='<g stroke="none" class="air" fill="url(#fog)"><ellipse cx="655" cy="154" rx="202" ry="23"/><ellipse cx="730" cy="132" rx="132" ry="14"/></g>'
 const steam=(x,y)=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"><path class="steam" d="M0 0q-13-8 0-16t0-16"/><path class="steam" style="animation-delay:-1.6s" d="M3 0q12-9 1-15t2-15"/></g>'
 const water=(x,y)=>'<g transform="translate('+x+' '+y+')" stroke="white" stroke-width="3" stroke-linecap="round"><path class="water" d="M0 0h46m12 0h10m10 6h45m-84 4h30"/><path class="water" style="animation-delay:-3s" d="M90 -6h44m-124 20h26m74 1h40"/></g>'
 const birds='<path class="birds" d="M620 58q8-3 13 4q3-7 12-6m19-15q7-2 11 4q3-6 10-5m-34 34q6-2 9 3q3-5 9-4" fill="none" stroke="#514b94" stroke-width="2" stroke-linecap="round"/>'
@@ -302,9 +326,45 @@ const lily='<g transform="translate(673 284)"><ellipse class="ringlet" rx="59" r
 const train='<g transform="scale(.9765625)"><defs><clipPath id="track"><path d="M471 215L465 209L475 202L460 191L441 156H915L912 174L922 180L906 187L915 197V230H471Z"/></clipPath><clipPath id="trainEdge"><path d="M644 205L647 186L657 181L678 181L685 183H825Q833 182 833 193V202L645 212Z"/></clipPath></defs><g clip-path="url(#track)"><g class="rail"><image href="footer-rail.svg" clip-path="url(#trainEdge)" x="640" y="177" width="196" height="38"/></g></g></g>'
 const shopLight=(x,y)=>'<ellipse class="light" fill="url(#warm)" cx="'+x+'" cy="'+y+'" rx="44" ry="40"/>'
 const cloud='<ellipse class="air" cx="637" cy="88" rx="157" ry="24" fill="url(#fog)"/>'
-const scenes=[mist+branch+steam(851,211),beam+waves+water(840,260),lily+water(487,276),mist+steam(224,214)+train,cloud+shopLight(177,230)+shopLight(232,230),cloud+shopLight(169,212)+shopLight(233,214),water(562,287)+water(815,311)+cloud]
+function postcard(i){
+ const repeat=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('');
+ const group=(x,y,scale,art)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+art+'</g>';
+ const path=(d,f='none')=>'<path d="'+d+'" fill="'+f+'"/>';
+ const lilac='#d9d5f1',milk='#fffdf6',ink='#564989',clay='#eeb7a2',sage='#a7c9c0';
+ const shrub=(x,y,k)=>group(x,y,k,path('M-38 0Q-43-20-22-17Q-12-48 5-26Q28-36 28-15Q51-10 36 0Z',sage)+path('M0 0l-12-15m10 12 15-18m-6 9 11-1'));
+ const palm=(x,y,k)=>group(x,y,k,path('M-4 0Q7-65-9-125Q11-69 4 0Z',clay)+'<g class="frond">'+repeat(7,j=>'<g transform="translate(-8 -121) rotate('+(j*35-193)+')">'+path('M0 0Q38-26 73 9L46-2L51 4L26-3L28 1Z',sage)+'</g>')+'</g>');
+ const hills=path('M0 226Q105 90 247 164T518 136Q660 25 780 124T1000 88V300H0Z','#e3e0f6')+path('M0 180Q205 90 430 202T740 168T1000 135V300H0Z','#c9c9e9');
+ const ocean=path('M0 199H1000V342H0Z','url(#lagoon)')+repeat(44,j=>path('M'+(j*139%990)+' '+(210+j*37%112)+'h'+(10+j*17%60)));
+ const boat=(x,y,k)=>group(x,y,k,'<g class="bob">'+path('M-82 0Q0 15 89-4L65 15H-53Z',clay)+path('M-5 5V-87L55-9H-5Z',milk)+path('M-10-73L-65-8H-10Z',lilac)+'</g>');
+ const stall=(x,y,k,title)=>group(x,y,k,path('M0 0V-110H205V0Z',milk)+path('M-20-102L16-149H189L225-102Z',clay)+repeat(16,j=>path('M'+(j*15-18)+'-102l'+(33-j*4)+'-46'))+path('M15-8V-82H133V-8Z',lilac)+path('M151 0V-81H191V0Z',ink)+path('M15-53H133M15-28H133M74-82V-8')+repeat(8,j=>'<rect x="'+(20+j*14)+'" y="-47" width="9" height="18" rx="2" fill="'+(j%2?milk:clay)+'"/>')+path('M-8-100H142L134-74H-14Z',milk)+'<text stroke="none" fill="'+ink+'" x="64" y="-81" font-size="16" font-family="Georgia,serif" text-anchor="middle">'+title+'</text>');
+ const dome=group(642,236,1.24,path('M-108 0V-11H-95V-21H-83Q-76-95-18-98V-117H18V-98Q76-95 83-21H95V-11H108V0Z',milk)+path('M-12-117L0-184L12-117Z',milk)+repeat(8,j=>path('M-10 '+(-120-j*5)+'h20'))+path('M-83-21H83M-95-11H95M-14-98H14'));
+ const rock=path('M409 251L450 194L477 97L506 77L586 73L617 58L719 69L761 100L790 206L844 255Z','#d7a195')+repeat(19,j=>path('M'+(500+j*13)+' '+(104+14*Math.cos(j))+'l'+(j-10)*3+' '+(85+44*Math.sin(j))))+path('M477 97L506 77L586 73L617 58L719 69L761 100Q600 67 477 97Z',sage);
+ const tower=group(796,213,1,path('M-22 0L-11-129H11L22 0Z',milk)+path('M-14-129V-150H14V-129ZM-18-150L0-168L18-150Z',clay)+path('M-18-128H18M-15-94H15M-18-57H18M0-116v11M0-77v11M0-37v11'));
+ const green=repeat(17,j=>shrub(33+j*61,244+12*Math.cos(j),.93+Math.sin(j)*.32));
+ const bridge=path('M307 221H1000V233H307Z',milk)+repeat(12,j=>path('M'+(320+j*60)+' 232v28h9v-28',lilac));
+ const ridge=path('M0 278Q184 180 418 270T1000 246V355H0Z','#c1d4c0');
+ const trainArt='<g class="hillTrain">'+repeat(3,j=>group(503+j*79,216,1,path('M0 0V-32H76V0Z',j===2?clay:ink)+repeat(5,k=>path('M'+(6+k*14)+'-24h9v12h-9Z',milk))+'<circle cx="12" r="5"/><circle cx="64" r="5"/>'))+'</g>';
+ const mountain=path('M0 285L140 110L290 162L417 95L529 170L810 83L1000 171V300Z','#d5d2eb');
+ const awning=(x,y,title,color)=>group(x,y,1,path('M0-79V0H9V-79M162-79V0H171V-79',ink)+path('M-13-68L8-106H157L184-68Z',color)+repeat(9,j=>path('M'+(j*21-11)+'-68q10 22 21 0',j%2?milk:color))+path('M-4-29H177V0H-4Z',milk)+'<text x="84" y="-9" text-anchor="middle" stroke="none" fill="#4d4273" font-family="Georgia,serif" font-size="17">'+title+'</text>');
+ const cart=(x,y)=>group(x,y,1,path('M-77-56H77V-12H-77ZM0-56V-147',clay)+path('M-112-99Q0-207 112-99Z',lilac)+path('M-53-99Q0-202 53-99Z',milk)+repeat(2,j=>'<circle cx="'+(j?55:-55)+'" cy="-9" r="16" fill="'+ink+'"/><circle cx="'+(j?55:-55)+'" cy="-9" r="8" fill="'+milk+'"/>')+repeat(8,j=>path('M'+(j*16-66)+'-56l-2-18h14l-2 18Z',milk)));
+ const scenes=[
+ ()=>hills+ridge+repeat(5,j=>path('M0 '+(285+14*j)+'Q205 '+(190+20*j)+' 524 '+(292+11*j)+'T1000 '+(260+j*14)))+repeat(10,j=>shrub(455+j*55,295+20*Math.sin(j),.72))+mist+stall(98,304,1,'Hill tea')+steam(209,218),
+ ()=>dome+green+path('M0 273Q590 223 1000 269V333H0Z','#efe2d9')+awning(184,304,'Lotus flowers','#efb6cc')+repeat(8,j=>group(202+j*18,268,1,path('M0 0q-19-15-6-13Q0-28 6-13Q19-15 0 0Z','#e690b6')))+palm(111,298,1.35),
+ ()=>ocean+boat(634,256,1.2)+boat(874,219,.56)+palm(222,303,1.48)+boat(291,296,.72)+path('M26 316h348l57 10H26Z',clay)+water(600,289)+waves,
+ ()=>ocean+bridge+palm(866,231,.81)+boat(556,288,.64)+stall(129,316,.95,'Lagoon café')+water(478,304)+lily,
+ ()=>mountain+green+ridge+stall(177,305,1.26,'Gem cutting')+palm(114,310,1.33)+mist+group(715,295,1.2,path('M-63-48L-34-76H34L63-48L0 0Z','#999edf')+path('M-63-48H63M0 0L-24-48L0-76L24-48Z')+'<path class="spark" d="M28-93l5 17 17 5-17 5-5 17-5-17-17-5 17-5Z" fill="white"/>'),
+ ()=>ocean+path('M480 231Q770 150 1000 221V246Z',sage)+tower+palm(658,211,.61)+waves+cart(234,309)+palm(86,311,1.2),
+ ()=>hills+rock+green+ridge+awning(116,310,'Cycle hire',sage)+group(371,287,1,'<circle r="23" fill="none"/><circle cx="75" r="23" fill="none"/>'+path('M0 0L29-35L46 0H0M46 0L66-32H29M75 0L61-48H73M29-35L25-42H14'))+mist,
+ ()=>hills+green+bridge+trainArt+ridge+path('M83 305V192H93V305M48 192H287V244H48Z',milk)+'<text x="166" y="227" font-size="26" letter-spacing="4" text-anchor="middle" stroke="none" fill="#534980">BADULLA</text>'+path('M199 291h174v8H199ZM209 298v18h7v-18M357 298v18h7v-18',clay)+mist
+ ];
+ return '<defs><linearGradient id="lagoon" x2="0" y2="1"><stop stop-color="#add8de"/><stop offset="1" stop-color="#f9f9f6"/></linearGradient><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#f9f9f6"/><stop offset=".64" stop-color="#fbe3da"/><stop offset="1" stop-color="#d8daf2"/></linearGradient></defs><rect width="1000" height="325" fill="url(#dawn)"/><circle cx="548" cy="118" r="50" fill="#fff5d9"/>'+cloud+'<g stroke="#655998" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">'+scenes[i]()+repeat(8,j=>shrub(4+j*28,325+3*Math.cos(j),.5))+path('M0 327H1000M48 334H389M490 332H880')+'</g>'
+}
+const scenes=[mist+branch+steam(851,211),beam+waves+water(840,260),lily+water(487,276),mist+steam(224,214)+train,cloud+water(812,331)+shopLight(177,230)+shopLight(232,230),cloud+branch+shopLight(169,212)+shopLight(233,214),water(562,287)+water(815,311)+cloud]
 if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)town.classList.add('lite')
-town.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 '+h+'"><defs><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fff1a3"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient></defs>'+birds+scenes[n]+'</svg>')
+function drawTown(){
+town.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 '+h+'"><defs><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fff1a3"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient></defs>'+(n<7?scenes[n]:postcard(n-7))+birds+'</svg>')
+}
+if('IntersectionObserver' in window){const start=new IntersectionObserver(([e])=>{if(e.isIntersecting){start.disconnect();drawTown()}},{rootMargin:'600px'});start.observe(town)}else drawTown()
 btn.onclick=()=>{btn.textContent=town.classList.toggle('paused')?'Play animation':'Pause animation'}
 function syncTown(){
  const box=town.getBoundingClientRect()
@@ -316,12 +376,12 @@ window.addEventListener('scrollend',syncTown)
 img.addEventListener('load',syncTown)
 })()
 </script>
-<details id=photoInfo><summary>Photo credits</summary><p>These photos illustrate sample orders. The people pictured are not presented as Invoru customers. We resized the photos, converted them to WebP and cropped them for different screens. Each remains under the licence shown.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lankan_Rice_and_Curry.jpg">Rice and curry</a> by Lankan Foodie · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Woman_batik_painting_Sri_Lanka.JPG">Batik painting in Kandy</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Yellowware_clay_potter_Sri_Lanka.jpg">Pottery</a> by Denish C · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3586_Colombo_sRGB_(25649986232).jpg">Pettah market</a> by Dan Lundberg · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kokis.JPG">Kokis</a> by Chamal N · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lamprais_(SL).jpg">Lamprais</a> by Dan arndt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_radiant_cut_1.15cts.jpg">Sri Lankan sapphire</a> by Wiener Edelstein Zentrum · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mal_voor_sieraden_Sri_Lanka.jpg">Jewellery mould</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Coconut_Rope_Production_Photo.jpg">Coir rope makers</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cinnamon_farmers.jpg">Peeling cinnamon</a> by Salix Oculus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pit_loom_weaving_(3).JPG">Kandyan weaving</a> by Kandyan Art Association · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Carving_wood_workshop.jpg">Wood carving workshop</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Spice_shop_in_Kandy_Market,_Sri_Lanka.jpg">Kandy spice shop</a> by McKay Savage · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Negombo_Fish_Market_(43766738174).jpg">Negombo fish market</a> by David Stanley · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_plantations_near_Nuwara_Eliya,_Picking_tea_leaves.jpg">Tea picking near Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka-Egg_hoppers.jpg">Egg hoppers</a> by Ji-Elle · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Marketwoman_on_fishing_market_Negombo_Sri_Lanka.jpg">Negombo fish seller</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bags_of_Spices_in_Market_-_Pettah_District_-_Colombo_-_Sri_Lanka_(13995169756).jpg">Pettah spice packs</a> by Adam Jones · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_leaves,_Nuwara_Eliya.jpg">Tea leaves in Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_(gem_gravel_mine,_Ratnapura_area,_Sri_Lanka)_6_(34014777754).jpg">Rough sapphire from Ratnapura</a> by James St. John · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul></details><div class=legal><span>© 2026 Invoru</span><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a><a href="./">Home ↗</a></div></footer>
-<dialog aria-label="Sample tax invoice"><form method=dialog><span>Sample invoice · Fictional details</span><button>Close ×</button></form><div class=pan><div class=sheetbox><div class=taxdoc>
-<header><strong>TAX INVOICE</strong><b>Original</b></header>
-<div class=duo><div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div><div><label>DATE OF INVOICE</label>12/18/2026</div></div>
+<details id=photoInfo><summary>Photo credits</summary><p>These photos illustrate sample orders. The people pictured are not presented as Invoru customers. Photos may be resized or cropped. The credits below link to their sources and licences.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lankan_Rice_and_Curry.jpg">Rice and curry</a> by Lankan Foodie · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Woman_batik_painting_Sri_Lanka.JPG">Batik painting in Kandy</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Yellowware_clay_potter_Sri_Lanka.jpg">Pottery</a> by Denish C · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3586_Colombo_sRGB_(25649986232).jpg">Pettah market</a> by Dan Lundberg · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kokis.JPG">Kokis</a> by Chamal N · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lamprais_(SL).jpg">Lamprais</a> by Dan arndt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_radiant_cut_1.15cts.jpg">Sri Lankan sapphire</a> by Wiener Edelstein Zentrum · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mal_voor_sieraden_Sri_Lanka.jpg">Jewellery mould</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Coconut_Rope_Production_Photo.jpg">Coir rope makers</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cinnamon_farmers.jpg">Peeling cinnamon</a> by Salix Oculus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pit_loom_weaving_(3).JPG">Kandyan weaving</a> by Kandyan Art Association · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Carving_wood_workshop.jpg">Wood carving workshop</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Spice_shop_in_Kandy_Market,_Sri_Lanka.jpg">Kandy spice shop</a> by McKay Savage · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Negombo_Fish_Market_(43766738174).jpg">Negombo fish market</a> by David Stanley · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_plantations_near_Nuwara_Eliya,_Picking_tea_leaves.jpg">Tea picking near Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka-Egg_hoppers.jpg">Egg hoppers</a> by Ji-Elle · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Marketwoman_on_fishing_market_Negombo_Sri_Lanka.jpg">Negombo fish seller</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bags_of_Spices_in_Market_-_Pettah_District_-_Colombo_-_Sri_Lanka_(13995169756).jpg">Pettah spice packs</a> by Adam Jones · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_leaves,_Nuwara_Eliya.jpg">Tea leaves in Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_(gem_gravel_mine,_Ratnapura_area,_Sri_Lanka)_6_(34014777754).jpg">Rough sapphire from Ratnapura</a> by James St. John · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul><p>Additional images are illustrative. Some were taken outside Sri Lanka. Photos from <a href="https://unsplash.com/license">Unsplash</a>. Locations and people illustrate the examples.</p><ul><li><a href="https://unsplash.com/photos/many-colorful-fishing-boats-docked-in-a-harbor-P6w-Vuh6JiU">Lagoon tours · ELISA KERSCHBAUMER</a></li><li><a href="https://unsplash.com/photos/tuk-tuk-and-cars-on-a-busy-city-street-IFfDAfUIcJU">Tuk-tuk hire · Matthew Dlr</a></li><li><a href="https://unsplash.com/photos/beach-with-light-blue-water-and-cloudy-skies-jCGcWa6y4yc">Surf lessons · Manun Thakur</a></li><li><a href="https://unsplash.com/photos/tea-plantations-on-a-misty-hillside-zDpRFX2n1Pw">Tea walks · Anatoly Maltsev</a></li><li><a href="https://unsplash.com/photos/hands-exchanging-a-basket-of-green-leaves-near-coconuts-uampzM88bqU">Fresh coconuts · Thilina Alagiyawanna</a></li><li><a href="https://unsplash.com/photos/a-person-riding-a-bicycle-on-a-dirt-road-surrounded-by-trees-RD0In5IZdpc">Bike rental · Nilantha Sanjeewa</a></li><li><a href="https://unsplash.com/photos/a-train-traveling-over-a-bridge-in-the-middle-of-a-forest-yJYDdlhjoRY">Guesthouse · Kerafa Hussain Aiman</a></li><li><a href="https://unsplash.com/photos/sri-lankan-masks-and-elephant-carvings-zqYVvE---NA">Souvenir shop · Thilina Alagiyawanna</a></li><li><a href="https://unsplash.com/photos/rows-of-colorful-spices-in-plastic-bags-at-a-market-fZWqI5fxOoU">Homemade sambal · Thilina Alagiyawanna</a></li><li><a href="https://unsplash.com/photos/happy-indian-bride-in-red-saree-with-garlands-and-jewelry-ElUQrERZolU">Bridal attire · Jose Nicdao</a></li><li><a href="https://unsplash.com/photos/a-carpenter-is-using-a-saw-to-cut-wood-tvoxfUSV_fg">Carpentry · Saad Ahmad</a></li><li><a href="https://unsplash.com/photos/construction-workers-on-a-building-site-with-solar-panels-J1-WHtIO4qs">Building site · Ben Koorengevel</a></li><li><a href="https://unsplash.com/photos/wall-display-of-assorted-tools-and-hardware-in-a-store-ciY4tc7539I">Hardware · Darien Attridge</a></li></ul></details><div class=legal><span>© 2026 Invoru</span><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a><a href="./">Home ↗</a></div></footer>
+<dialog id=taxExample aria-label="Sample tax invoice"><form method=dialog><span>Illustrative invoice · Not valid for tax purposes</span><button>Close ×</button></form><div class=pan><div class=sheetbox><div class=taxdoc>
+<header><strong>TAX INVOICE</strong><b>Sample</b></header>
+<div class=duo><div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div><div><label>DATE OF INVOICE</label>18/12/2026</div></div>
 <div class=duo><div><label>SUPPLIER</label><b>Kandy Hardware (sample)</b><br>TIN: 123456789<br>VAT No: 123456789-7000<br>12 Peradeniya Road, Kandy<br>081 000 0000</div><div><label>PURCHASER</label><b>Lanka Builders (sample)</b><br>TIN: 987654321<br>VAT No: 987654321-7000<br>5 Main Street, Kandy</div></div>
-<div class=duo><div><label>DATE OF SUPPLY</label>12/18/2026</div><div><label>PLACE OF SUPPLY</label>Kandy</div><div><label>MODE OF PAYMENT</label>Bank transfer</div></div>
+<div class=duo><div><label>DATE OF SUPPLY</label>18/12/2026</div><div><label>PLACE OF SUPPLY</label>Kandy</div><div><label>MODE OF PAYMENT</label>Bank transfer</div></div>
 <table><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Value excl. VAT</th><th>VAT rate</th><th>VAT</th><th>Total</th></tr></thead><tbody><tr><td>1</td><td>Cement 50kg (bag)</td><td>20</td><td>1,000.00</td><td>20,000.00</td><td>18%</td><td>3,600.00</td><td>23,600.00</td></tr><tr><td>2</td><td>Steel bar 12mm (length)</td><td>10</td><td>2,450.00</td><td>24,500.00</td><td>18%</td><td>4,410.00</td><td>28,910.00</td></tr><tr><td>3</td><td>PVC pipe 1" (length)</td><td>12</td><td>800.00</td><td>9,600.00</td><td>18%</td><td>1,728.00</td><td>11,328.00</td></tr></tbody></table>
 <div class=amounts><div>Total value excl. VAT <b>Rs 54,100.00</b></div><div>VAT <b>Rs 9,738.00</b></div><div>Total amount incl. VAT <b>Rs 63,838.00</b></div></div>
 <b>Rupees Sixty Three Thousand Eight Hundred Thirty Eight Only</b>
@@ -329,12 +389,20 @@ img.addEventListener('load',syncTown)
 <label>Made with Invoru. Document check code: SAMPLE-NOT-REAL</label></div></div>
 </div></dialog><script>
 document.querySelector('.examplesNote a').addEventListener('click',()=>{document.getElementById('photoInfo').open=true})
-const el=id=>document.getElementById(id),rail=document.querySelector('.rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const el=id=>document.getElementById(id),rail=document.querySelector('#examples .rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const lighter=matchMedia('(any-pointer:coarse), (max-width:1024px)').matches||navigator.maxTouchPoints>0;
 const strandsCount=lighter?62:124;
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>el('strands').style.animationPlayState=e.isIntersecting?'running':'paused').observe(el('strands').ownerSVGElement);
 for(let i=0;i<strandsCount;i++){const t=i/(strandsCount-1),path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M-60 '+(380+260*t)+' C235 '+(750-420*t)+' 435 '+(-110+820*t)+' 910 '+(70+260*t));path.setAttribute('stroke-width',1.7);path.setAttribute('opacity',.38+.54*Math.sin(Math.PI*t));el('strands').append(path)}
-const photo=id=>typeof id==='string'?'photos/local-'+id+'.svg':'photos/'+id+'.webp';
+const photo=id=>String(id).startsWith('photo-')?'https://images.unsplash.com/'+id+'?auto=format&w=900&fit=crop&q=72':typeof id==='string'?'photos/local-'+id+'.svg':'photos/'+id+'.webp';
+document.addEventListener('error',e=>{
+ const im=e.target;
+ if(im.tagName==='IMG'&&im.src.startsWith('https://images.unsplash.com/')){
+  const storyFallback={"photo-1779475534697-008594eecd87":4,"photo-1753185234794-e3b41b94a352":26,"photo-1777919407084-7cfe99f8461e":15,"photo-1759200165738-6366977a73c6":12};
+  const fallback=storyFallback[im.src.split('/').pop().split('?')[0]]??[25,19,7,'tea1','market',26,21,'wood','spices'][reserve.findIndex(r=>im.src.includes(r[0]))-17];
+  im.src=photo(fallback??'market')
+ }
+},true);
 const catalogue=[
 ['sapphire','Gem cutting','Cut and polish a customer’s sapphire','Kandy Lapidary','Cutting · 1 stone',1,6000,'Polishing',1500],
 ['kok','Home baking','Two boxes of kokis for Avurudu','Amma’s Kitchen','Kokis · box of 12',2,900,'Delivery',250],
@@ -355,8 +423,11 @@ const catalogue=[
 [21,'Freelance photography','A product shoot for a new café','Light Room','Studio hour',2,6500,'Editing',3000],
 [13,'Tailoring','Three blouses with alterations','Nila Studio','Cotton blouse',3,2400,'Alterations',800],
 [10,'Handmade jewellery','A pair of custom bracelets','Thread & Bead','Beaded bracelet',2,1800,'Gift box',300]];
+const reserve=[[0,"Bread orders","Supply six loaves to a neighbourhood café","Oven Door","Sandwich loaf",6,360,"Transport",200,"Bread roll",90,"Bun",120,"food",3],[3,"Skin care","Pack ten small jars for a gift shop","Lake Road Naturals","Body butter",10,780,"Labels",350,"Lip balm",350,"Hand cream",550,"craft",5],[4,"Bridal dressing","Dress a bride and two attendants","Nimali Bridal","Bridesmaid dressing",2,5500,"Bridal dressing",18000,"Hair styling",2500,"Travel",1200,"service",2],[7,"Office catering","Send lunch boxes to a training session","Lunch Break","Lunch box",18,680,"Delivery",500,"Fruit cup",180,"Juice",150,"food",3],[9,"Pottery classes","Reserve three places at a wheel workshop","Clay Room","Workshop seat",3,2800,"Kiln firing",900,"Extra clay",600,"Glazing",400,"service",5],[12,"Secondhand books","Post four used novels to a reader","Old Pages","Paperback",4,550,"Postage",420,"Hardback",950,"Bookmark",70,"retail",7],[14,"School uniforms","Sew two uniforms from supplied fabric","Needle House","Uniform stitching",2,1650,"Buttons and zip",280,"Hemming",250,"Pocket",180,"textile",2],[15,"Private tuition","Bill for four individual maths lessons","Study Desk","One-hour lesson",4,1500,"Printed papers",300,"Revision lesson",1200,"Workbook",450,"service",7],[17,"Embroidery","Personalise six towels for a guesthouse","Stitch Works","Monogram",6,450,"Design setup",700,"Extra colour",100,"Towel",900,"textile",2],[19,"Bookkeeping","Reconcile two accounts and prepare a sales report","Ledger Desk","Bank reconciliation",2,3500,"Sales report",2500,"Payroll summary",3000,"Expense review",1500,"service",7],[20,"Illustration","Draw three labels for a small tea brand","Paper Studio","Label illustration",3,4000,"Print-ready files",1500,"Revision",750,"Box design",6000,"service",7],[22,"Art commissions","Paint two portraits for a family","Brush Studio","Watercolour portrait",2,5500,"Framing",2800,"Extra figure",1200,"Gift wrap",300,"craft",7],[25,"Evening catering","Prepare kottu for a night shift","Night Kitchen","Chicken kottu",8,920,"Delivery",450,"Vegetable kottu",650,"Extra egg",90,"food",3],[26,"Workshop repairs","Repair loose joints on four dining chairs","Timber Care","Chair repair",4,1250,"Collection",800,"Polishing",700,"Seat board",1500,"service",7],[27,"Dessert cups","Supply chilled desserts for a birthday","Sweet Table","Dessert cup",24,260,"Cold delivery",600,"Pudding",220,"Fruit cup",180,"food",0],[28,"Cane products","Weave six gift baskets for a shop","Cane House","Small cane basket",6,1200,"Transport",500,"Large basket",2100,"Fabric lining",320,"craft",5],[29,"Crochet","Make three baby hats to order","Soft Loops","Crochet hat",3,950,"Postage",350,"Booties",850,"Blanket",4800,"textile",2],["photo-1760020498267-48b8cf62fc71","Lagoon tours","Book a morning boat trip for four","Lagoon Trips","Passenger",4,2200,"Hotel pickup",1000,"Lunch",900,"Extra hour",1600,"travel",3],["photo-1757439828721-5466c86dbbb8","Tuk-tuk hire","Collect guests twice from the station","Station Rides","Station transfer",2,750,"Waiting time",300,"Town trip",500,"Additional stop",200,"travel",7],["photo-1742874220123-491cb2239559","Surf lessons","Teach two beginners on the south coast","South Coast Surf","Beginner lesson",2,4500,"Board hire",2000,"Extra hour",1800,"Photo pack",1200,"travel",7],["photo-1754557178022-a6333073ac07","Tea walks","Guide three visitors around a tea garden","Hatton Walks","Guided walk",3,1800,"Tea tasting",1200,"Pickup",900,"Snack pack",350,"travel",6],["photo-1783255166301-e32964e553ed","Fresh coconuts","Drop off thirty coconuts at a café","Garden Supply","Coconut",30,155,"Transport",450,"Husking",25,"Coconut oil",980,"farm",5],["photo-1666289085822-44a3c40ca558","Bike rental","Hire out two bicycles for the day","Cycle Stop","Day hire",2,1600,"Drop-off",600,"Child seat",300,"Extra hour",250,"travel",7],["photo-1723661585939-d4c92865675d","Guesthouse","Host a couple for two nights in Ella","Bridge View Rooms","Double room per night",2,8500,"Breakfast for two",1800,"Laundry",700,"Station pickup",850,"travel",7],["photo-1786468539077-c4687cbc16a0","Souvenir shop","Pack three painted masks for a visitor","Island Crafts","Painted mask",3,2500,"Protective packing",450,"Carved elephant",1800,"Key ring",350,"retail",7],["photo-1783309240089-38b91f551079","Homemade sambal","Send twelve jars of maasi sambal to a shop","Kitchen Batch","Maasi sambal · 200 g",12,650,"Delivery",450,"Lime pickle",480,"Chilli paste",590,"food",5]];
+catalogue.push(...reserve.map(row=>row.slice(0,9)));
+const sectors=['craft','food','textile','retail','textile','farm','food','craft','craft','farm','farm','craft','food','food','food','food','service','textile','craft',...reserve.map(r=>r[13])];
 // Keep a shuffled queue across visits. The phone preview wrapper does not consume a draw.
-const deckKey='invoru.examples.v1';
+const deckKey='invoru.examples.v2';
 const ids=catalogue.map(row=>row[0]);
 let queue=[],previous=[];
 try{
@@ -364,12 +435,21 @@ try{
  if(Array.isArray(state.last))previous=state.last.filter(id=>ids.includes(id)).slice(0,6);
  if(Array.isArray(state.left))queue=[...new Set(state.left.filter(id=>ids.includes(id)&&!previous.includes(id)))];
 }catch{}
-if(queue.length<6){
+if(new Set(queue.map(id=>sectors[ids.indexOf(id)])).size<6){
  const pool=ids.filter(id=>!previous.includes(id)&&!queue.includes(id));
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  queue.push(...pool)
 }
-const draw=queue.splice(0,6);
+const draw=[],seenSectors=new Set();
+for(const distinct of [true,false]){
+ for(const id of queue){
+  if(draw.length===6)break;
+  const sector=sectors[ids.indexOf(id)];
+  if(draw.includes(id)||(distinct&&seenSectors.has(sector)))continue;
+  draw.push(id);seenSectors.add(sector)
+ }
+}
+queue=queue.filter(id=>!draw.includes(id));
 if(!(window.self===window.top&&location.search.startsWith('?phone')&&innerWidth>700)){
  try{localStorage.setItem(deckKey,JSON.stringify({last:draw,left:queue}))}catch{}
 }
@@ -379,7 +459,7 @@ let k=0,n=jobs[0][5],paid=false;
 function render(){
 const [img,,,name,item,,price,label,rate]=jobs[k],base=price*n,fees=rate<1?Math.round(base*rate):rate,amount='Rs '+money(base+fees);
 set('miniImg',n+' × '+item);
-set('miniTotal',amount);set('miniShop',name);set('miniLine',item+' × '+n+' · '+money(base));set('miniFee',label+' · '+money(fees));set('miniDue','Total · '+amount);set('miniStatus',paid?'Paid':'Awaiting payment');set('miniBalance',paid?'Balance · Rs 0':'Due · '+amount);set('miniText',paid?'Hi Amaya, we’ve received '+amount+' for invoice #0042. Thank you!':'Hi Amaya, the total is '+amount+'. Thanks!');set('summary',name+' · Sample invoice #0042');set('units',n);set('gross',amount);set('received',paid?amount:'Rs 0');set('owing',paid?'Rs 0':amount);
+set('miniTotal',amount);set('miniShop',name);set('miniLine',item+' × '+n+' · '+money(base));set('miniFee',label+' · '+money(fees));set('miniDue','Total · '+amount);set('miniStatus',paid?'Paid':'Awaiting payment');set('miniBalance',paid?'Balance · Rs 0':'Due · '+amount);set('miniText',paid?'We’ve received '+amount+' for invoice #0042. Thank you!':'Invoice #0042 comes to '+amount+'. Thank you!');set('summary',name+' · Sample invoice #0042');set('units',n);set('gross',amount);set('received',paid?amount:'Rs 0');set('owing',paid?'Rs 0':amount);
 set('thumb',name.split(' ').map(w=>w[0]).join('').slice(0,2));set('shop',name);set('item',item);set('qty',n);set('cost',money(base));set('unit','× Rs '+money(price));set('feeName',label);set('fee',money(fees));set('total',amount);set('caption',paid?'Amount received':'Amount due');set('state',paid?'Paid':'Unpaid');el('state').classList.toggle('paid',paid);set('pay',paid?'Reset example':'Mark as paid');el('minus').disabled=paid||n===1;el('plus').disabled=paid||n>=99;set('notice',paid?'Payment recorded':'Ready to share');set('note',paid?'Outstanding balance · Rs 0':'Invoice PDF · '+amount);
 }
 function pop(node){if(!reduced.matches)node.animate([{transform:'translateY(12px)',opacity:.3},{transform:'translateY(0)',opacity:1}],{duration:370,easing:'ease-out'})}
@@ -393,13 +473,15 @@ const [,,desc,name,item,quantity,rate,label,fee]=jobs[active];el('storyCopy').in
 }
 const sampleDrafts=new Map();
 const demoCurrency=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function use(i){
- const job=jobs[i], [id,trade,,shop,item,count,price,fee,extra]=job;
+function use(i,custom){
+ const job=custom||jobs[i], [id,trade,,shop,item,count,price,fee,extra]=job;
+ const sector=sectors[catalogue.indexOf(job)];
+ const buyer=({farm:'Nimal Stores',retail:'Kavindi Perera',service:'Dilan Fernando',textile:'Ayesha Iqbal',travel:'Maya Joseph',craft:'Nisha Kumar',food:'Amaya Silva'})[sector]||'Amaya Silva';
  const extras=[
  ['Stone inspection',800,'Re-cutting',3200],['Aluwa · box of 10',750,'Kavum · dozen',1200],['Table runner',1900,'Cotton shawl',2500],['Cinnamon · 100 g',850,'Pepper · 100 g',450],['Batik sarong',3900,'Cotton wrap',2200],['Prawns · kg',3200,'Squid · kg',2300],['Watalappan',250,'Vegetable packet',650],['Carved bowl',2100,'Wooden mask',3800],['Clay mug',950,'Serving bowl',1600],['Green tea · 100 g',600,'Tea tin',450],['Bananas · kg',320,'Limes · kg',620],['Coir pot',160,'Husk chips · bag',450],['Fish curry',350,'Dhal',180],['Plain hopper',80,'Lunu miris',150],['Americano',550,'Cappuccino',700],['Ribbon cake',4200,'Cupcake',250],['Retouching',850,'Extra print',400],['Hemming',450,'Lining',600],['Beaded necklace',3400,'Earrings',850]
- ][catalogue.indexOf(job)];
- const products=[[item,price],...(extra>=1?[[fee,extra]]:[]),[extras[0],extras[1]],[extras[2],extras[3]],['Courier',450]];
- const customers=['Amaya Silva','Little Stars Day Care','Nimal Stores','Sea Breeze Guest House (Pvt) Ltd','Cash customer'];
+ ][catalogue.indexOf(job)]||reserve[catalogue.indexOf(job)-19]?.slice(9,13)||['Packaging',100,'Local delivery',350];
+ const products=[[item,price],...(extra>=1?[[fee,extra]]:[]),[extras[0],extras[1]],[extras[2],extras[3]],...(extra>=1&&/delivery|postage|transport|drop-off/i.test(fee)?[]:[['Courier',450]])];
+ const customers=[buyer,'Little Stars Day Care',buyer==='Nimal Stores'?'Lake Road Café':'Nimal Stores','Sea Breeze Guest House (Pvt) Ltd','Cash customer'];
  const line=(j,q=1)=>({j,q,p:products[j][1],tax:'18%',d:0,unit:'%'});
  let state={rows:[line(0,count),...(extra>=1?[line(1)]:[])],tax:extra<1,customer:extra<1?customers[3]:customers[0],discount:0};
  let issued=false,paidAmount=0,history=[],saved=false;
@@ -410,6 +492,9 @@ function use(i){
  dialog::backdrop{background:#0f183565;backdrop-filter:blur(5px)}
  button,input,select,a{font:inherit;min-width:0;min-height:42px;padding:9px 12px;border:var(--b);border-radius:10px;background:white;color:inherit}
  button,a{cursor:pointer;font-weight:600;text-decoration:none;text-align:center}
+ .row,.box,.amount{overflow-wrap:anywhere}
+ #sheet [hidden]{display:none!important}
+ :focus-visible{outline:3px solid #7467e1;outline-offset:2px}
  button:hover{border-color:var(--v)}button:disabled{opacity:.48;cursor:default}
  input,select{width:100%;border-color:#8894a6;font-size:16px}
  .primary{background:var(--v);color:white;border:0}.text{border:none;background:none;color:var(--v);padding:5px}
@@ -470,21 +555,21 @@ function use(i){
  demo.onclose=()=>{document.documentElement.classList.remove('invoice-open');document.documentElement.style.overflow=prev;mobile.removeEventListener('change',draw);host.remove()};
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const fmt=c=>demoCurrency.format(c/100),rs=c=>'Rs '+fmt(c);
- const net=r=>{const base=Math.round(r.p*100*r.q);return base-Math.round(r.unit==='%'?base*r.d/100:r.d*100)};
+ const net=r=>{const base=Math.round(Math.round(r.p*100)*Math.round(r.q*100)/100);return base-Math.round(r.unit==='%'?base*r.d/100:r.d*100)};
  function calc(){
  let total=0,vat=0,base=0,off=0;
  const lines=state.rows.map(r=>{
- const n=net(r);base+=n;const disc=Math.round(base*state.discount/100)-off;off+=disc;
+ const n=net(r);base+=n;const disc=Math.round(base*Math.round(state.discount*100)/10000)-off;off+=disc;
  const value=n-disc,tax=state.tax&&r.tax==='18%'?Math.round(value*18/100):0;
  total+=value+tax;vat+=tax;return {...r,value,taxAmount:tax};
  });
- return {total,vat,lines,off:state.rows.reduce((a,r)=>a+Math.round(r.p*100*r.q),0)-total+vat};
+ return {total,vat,lines,off:state.rows.reduce((a,r)=>a+Math.round(Math.round(r.p*100)*Math.round(r.q*100)/100),0)-total+vat};
  }
- const btn=(action,label,cls='')=>`<button type="button" class="${cls}" ${action==='exit'?'aria-label="Close demo"':''} data-a="${action}">${label}</button>`;
+ const btn=(action,label,cls='')=>`<button type="button" class="${cls}" ${/^(plus:|minus:|less|more)/.test(action)?'aria-label="'+(/^(plus:|more)/.test(action)?'Increase':'Decrease')+' quantity"':''} ${action==='exit'?'aria-label="Close demo"':''} data-a="${action}">${label}</button>`;
  const pair=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
  const tabs=(opts,val,key)=>'<div class="tabs">'+opts.map(x=>btn(key+':'+x,x,x===val?'on':'')).join('')+'</div>';
  const name=r=>esc(products[r.j][0]);
- const number=(key,v,min,max,step='.01')=>`<input type="number" inputmode="decimal" id="${key}" required min="${min}" max="${max}" step="${step}" value="${v}">`;
+ const number=(key,v,min,max,step='.01')=>`<input type="number" inputmode="decimal" id="${key}" aria-label="${({qty:"Quantity",price:"Price each in rupees",disc:"Line discount",amount:"Amount received",pct:"Bill discount percent"})[key]}" required min="${min}" max="${max}" step="${step}" value="${v}">`;
  const open=(title,body)=>{sheet.innerHTML='<div class="stack"><div class="row"><strong>'+title+'</strong>'+btn('cancel','Close ×','text')+'</div>'+body+'</div>';sheet.showModal()};
  const close=()=>{if(sheet.open)sheet.close()};
  const catalog=()=>`<div class="stack"><div class="row"><b>Items (${state.rows.length})</b><small>Tap a line to change it</small></div><input id="findItem" type="search" aria-label="Find an item" placeholder="Add item by name"><div class="grid">${products.map(([p,v],j)=>{const row=state.rows.find(r=>r.j===j);return btn('add:'+j,esc(p)+'<small>'+rs((row?.p??v)*100)+(row?' · × '+row.q:'')+'</small>',row?'chosen':'')}).join('')}</div></div>`;
@@ -541,7 +626,7 @@ function use(i){
  case 'save':sampleDrafts.set(id,structuredClone(state));saved=true;return draw();
  case 'restore':state=structuredClone(sampleDrafts.get(id));break;
  case 'customer':
- open('Customer','<input id="who" maxlength="60" placeholder="Search or enter a sample name">'+customers.map((c,l)=>btn('pick:'+l,c)).join('')+btn('custom','Use this name','primary'));
+ open('Customer','<input id="who" aria-label="Sample customer name" maxlength="60" placeholder="Search or enter a sample name">'+customers.map((c,l)=>btn('pick:'+l,c)).join('')+btn('custom','Use this name','primary'));
  $('#who').oninput=e=>sheet.querySelectorAll('[data-a^="pick"]').forEach(t=>t.hidden=!t.textContent.toLowerCase().includes(e.target.value.toLowerCase()));return;
  case 'pick':state.customer=customers[j];break;
  case 'custom':if(!$('#who').value.trim())return;state.customer=$('#who').value.trim();break;
@@ -549,7 +634,8 @@ function use(i){
  case 'minus':if(r.q<=1)state.rows.splice(j,1);else r.q=+(r.q-1).toFixed(2);break;
  case 'plus':r.q=Math.min(9999,+(r.q+1).toFixed(2));break;
  case 'edit':return editor(j);
- case 'tax':case 'unit':temp[a]=x;for(const t of b.parentNode.children)t.classList.toggle('on',t===b);return updateLine();
+ case 'bill':use(k);break;
+case 'tax':case 'unit':temp[a]=x;for(const t of b.parentNode.children)t.classList.toggle('on',t===b);return updateLine();
  case 'less':case 'more':$('#qty').value=Math.max(.01,+$('#qty').value+(a==='less'?-1:1)).toFixed(2);return updateLine();
  case 'done':state.rows[editing]=temp;break;
  case 'remove':state.rows.splice(editing,1);break;
@@ -579,11 +665,11 @@ el('back').onclick=()=>selectExample(active-1);el('next').onclick=()=>selectExam
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectExample(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}};selectExample(0);
 const smallScreen=matchMedia('(max-width:700px)');
 const situations=[
- ['Setting a stone','gold','Jewellery tools on a workbench','The customer brought the sapphire.','Charge for the silver and the work to set the stone. Enter what the customer paid upfront to see what’s left to collect.',['Silver (Rs)','Setting fee (Rs)','Advance paid (Rs)'],[6500,4000,3000],(a,b,c)=>a+b-c],
- ['Selling by weight','fish','Fish landing at Negombo','The fish is sold by the kilo.','Enter the weight on the scale. Add the cost of ice once for the whole delivery.',['Weight (kg)','Price per kg (Rs)','Ice (Rs)'],[4.5,1800,150],(a,b,c)=>a*b+c],
- ['Bulk discount','bags','Spice packets at Pettah market','A shop wants a wholesale price.','The shop wants 30 spice packs. Try a discount and see how it changes the total.',['Packs','Price per pack (Rs)','Discount (%)'],[30,450,10],(a,b,c)=>a*b*(1-c/100)],
- ['Tea orders','tea2','Tea leaves in Nuwara Eliya','The customer will collect the tea.','You quoted a price for delivery. Set the courier charge to zero to give the customer the pickup total.',['Tea packs','Price per pack (Rs)','Courier (Rs)'],[6,850,400],(a,b,c)=>a*b+c],
- ['Gem cutting','rough','Rough sapphire from the Ratnapura area','Two stones came in. Only one needed cutting.','You checked both stones but cut only one. Enter the total inspection fee for the pair and charge cutting only for the work you did.',['Stones cut','Cutting per stone (Rs)','Inspection (Rs)'],[1,6000,1500],(a,b,c)=>a*b+c]
+ ['Wedding','photo-1779475534697-008594eecd87','A bride in a red sari','','The bride paid a deposit when she booked. Add the agreed travel fee and deduct the deposit once.',['Dressing (Rs)','Travel (Rs)','Deposit (Rs)'],[25000,2500,10000],(a,b,c)=>a+b-c],
+ ['Furniture','photo-1753185234794-e3b41b94a352','A carpenter cutting timber','','The quote covers timber and labour. Enter the amount paid for materials at the start of the job.',['Timber (Rs)','Labour (Rs)','Paid (Rs)'],[32000,18000,20000],(a,b,c)=>a+b-c],
+ ['Wholesale','bags','Packets of spices on display','','A retailer is collecting the order. Apply the agreed discount to the full order before collecting payment.',['Packs','Per pack (Rs)','Discount (%)'],[30,450,10],(a,b,c)=>a*b*(1-c/100)],
+ ['Building work','photo-1777919407084-7cfe99f8461e','Workers on a building site','','The owner approved extra work after the first payment. Count only work completed so far and deduct payments already received.',['Work (Rs)','Extras (Rs)','Paid (Rs)'],[85000,12500,60000],(a,b,c)=>a+b-c],
+ ['Shop sale','photo-1759200165738-6366977a73c6','Tools displayed in a shop','','This example adds 18% only to the standard-rated amount. Enter it before VAT. Add the exempt amount once and deduct the payment from the whole sale.',['Before VAT (Rs)','Exempt (Rs)','Paid (Rs)'],[10000,3500,5000],(a,b,c)=>a+Math.round(a*18)/100+b-c]
 ];
 function whenNear(element,run){
  if(!('IntersectionObserver' in window))return run();
@@ -608,8 +694,8 @@ function openCase(index){
   edit.tabIndex=on?0:-1;
  });
 }
-const billHeads=['A jeweller sets a customer’s sapphire','A fish seller charges by weight','A spice shop gives a bulk discount','A tea order changes from delivery to pickup','A gem cutter inspects two stones and cuts one'];
-const billUnits=[['Silver','Setting fee','Advance'],['Weight','Price per kg','Ice'],['Packs','Price per pack','Discount'],['Tea packs','Price per pack','Courier'],['Stones cut','Cutting per stone','Inspection']];
+const billHeads=['A bride has already paid a booking deposit','A customer paid for the timber upfront','A shop gets a wholesale discount','The owner added work after the first payment','One payment covers taxable and exempt items'];
+const billUnits=[['Bridal dressing','Travel','Deposit received'],['Timber','Labour','Advance received'],['Packs','Per pack','Trade discount'],['Work completed','Approved extras','Payments received'],['Before VAT at 18%','Exempt sales','Payment received']];
 // Keep the entire bill reachable before the following story covers it.
 const storySizes=new ResizeObserver(entries=>{
  for(const {target} of entries) target.style.setProperty('--story-height',target.offsetHeight+'px');
@@ -623,7 +709,7 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  card.style.setProperty('--order',i);
  card.innerHTML='<div class=folioHead><button type=button class=folioToggle id="case'+i+'" aria-controls="detail'+i+'" aria-expanded="false"><img decoding="async" data-photo="'+src+'" alt="">'+billHeads[i]+'</button><button class="billLink editTop" type=button>Edit amounts →</button></div>'+
  '<div role=region aria-labelledby="case'+i+'" id="detail'+i+'" class=folioPanel><div class=inside><img decoding="async" data-photo="'+src+'" alt="'+alt+'">'+
- '<div class=tradeDesk><div class=figures></div><div class=tradeInputs hidden>'+labels.map((label,j)=>'<label>'+label+'<input type=number min=0 step="'+(j===0&&i!==1&&i!==0?'1':'0.01')+'" '+(i===2&&j===2?'max=100':'')+' required value="'+initial[j]+'"></label>').join('')+'</div>'+
+ '<div class=tradeDesk><div class=figures></div><div class=tradeInputs hidden>'+labels.map((label,j)=>'<label>'+label+'<input type=number min=0 step="'+(j===0&&i===2?'1':'0.01')+'" '+(i===2&&j===2?'max=100':'')+' required value="'+initial[j]+'"></label>').join('')+'</div>'+
  '<div class=tradeResult><output aria-live=polite></output><button class=resetTrade type=button hidden>Reset</button></div></div><p class=calcHint hidden>'+body+'</p><button type=button class="billLink editPhone">Edit amounts →</button></div></div>';
  const toggle=card.querySelector('.folioToggle'),panel=card.querySelector('.folioPanel'),desk=card.querySelector('.tradeDesk'),edit=card.querySelector('.editTop'),phone=card.querySelector('.editPhone');
  toggle.onclick=()=>openCase(i);
@@ -633,13 +719,13 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  panelSizes.observe(inside);
  storySizes.observe(card,{box:"border-box"});
  const inputs=Array.from(desk.querySelectorAll('input')),out=desk.querySelector('output'),stats=desk.querySelector('.figures'),fields=desk.querySelector('.tradeInputs'),reset=desk.querySelector('.resetTrade'),hint=card.querySelector('.calcHint');
- const valid=()=>inputs.every(e=>e.validity.valid);
+ const valid=()=>inputs.every(e=>e.validity.valid&&e.valueAsNumber<=1e10);
  function refresh(){
   if(!valid()){out.textContent='Check the amounts above';return}
   const values=inputs.map(input=>input.valueAsNumber);
   const due=Math.round(formula(...values)*100)/100;
   stats.innerHTML=values.map((v,j)=>'<span><b>'+(labels[j].includes('(Rs)')?'Rs ':'')+money(v)+(labels[j].includes('(kg)')?' kg':labels[j].includes('(%)')?'%':'')+'</b> '+billUnits[i][j]+'</span>').join('');
-  out.textContent=(due<0?'Overpaid':due===0?'Paid in full':'Balance due')+' · Rs '+money(Math.abs(due));
+  out.textContent=(i===4?'VAT Rs '+money(Math.round(values[0]*18)/100)+' · ':'')+(due<0?'Overpaid':due===0?'Nothing due':'Balance due')+' · Rs '+money(Math.abs(due));
  }
  function switchEdit(){
   const editing=fields.hidden;
@@ -662,9 +748,10 @@ const phoneRail=document.querySelector('.phoneCards');
 const originalMarks=['M18 68V46Q28 53 38 46T58 46T82 46V68ZM12 75H88M32 44V32H68V44M50 32V20M50 14Q43 9 50 3Q57 9 50 14','M50 10L83 38L50 88L17 38ZM17 38H83M50 10L36 38L50 88L64 38Z','M50 45V35C32 26 51 10 59 24Q62 32 50 35M50 45L10 73H90ZM27 73L27 63M73 73V63','M12 62H88M18 61C18 20 82 20 82 61M50 29V21M38 75H62M16 70H84','M10 34H30L36 24H64L70 34H90V79H10ZM66 55A16 16 0 1 0 34 55A16 16 0 1 0 66 55ZM78 42H79','M34 14H66L60 33C103 68 58 85 58 85H42C42 85 -3 68 40 33ZM25 55H75M27 66H73','M15 38H68V55Q68 77 42 77Q15 77 15 55ZM68 41H76Q94 51 69 61M10 84H82M34 27Q24 18 34 8M52 27Q42 18 52 8','M16 16H84V84H16ZM16 68L40 42L60 65L70 54L84 70M69 33A7 7 0 1 0 55 33A7 7 0 1 0 69 33'];
 const m=originalMarks,icons=['M50 50C-1 22 59-15 50 50C78-1 115 59 50 50C101 78 41 115 50 50C22 101-15 41 50 50Z','M12 41H88L76 81H24ZM28 41L45 16M72 41L55 16M40 54V68M60 54V68',m[2],m[3],m[4],m[5],m[6],m[3],m[0],m[2],m[1]];
 const marks=[m[1],icons[0],m[2],icons[1],m[2],'M14 52Q45 9 75 44L90 30V70L75 56Q45 89 14 52ZM30 47H31',m[3],m[7],m[5],m[6],icons[1],'M18 52A32 32 0 1 0 82 52A32 32 0 1 0 18 52M33 52A17 17 0 1 0 67 52A17 17 0 1 0 33 52',m[3],m[3],m[6],m[0],m[4],m[2],m[1]];
+marks.push(...reserve.map(row=>m[row[14]]));
 jobs.forEach(([img,category,desc,name],i)=>{
  const card=document.createElement('div');card.className='mobileCard';card.setAttribute('role','group');card.setAttribute('aria-label',(i+1)+' of '+jobs.length);
- card.innerHTML='<button class=visual aria-label="Try '+category+' invoice"><img loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><svg aria-hidden=true viewBox="0 0 100 100"><path fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="'+marks[ids.indexOf(img)]+'"/></svg><b>'+name+'</b></button><p>'+desc+'.</p><button class=go>Try this invoice</button>';
+ card.innerHTML='<button class=visual aria-label="Try '+category+' invoice"><img loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><svg aria-hidden=true viewBox="0 0 100 100"><path fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="'+marks[ids.indexOf(img)]+'"/></svg><b>'+name+'</b></button><p>'+desc+'.</p><button class=go aria-haspopup=dialog>Try this invoice</button>';
  card.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{selectExample(i);use(i)});phoneRail.append(card)
 });
 picker.onchange=()=>{
@@ -687,21 +774,70 @@ svg.insertAdjacentHTML('beforeend',art);
 });
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>svg.parentElement.classList.toggle('sleep',!entry.isIntersecting)).observe(svg);
 el('toggleSky').hidden=reduced.matches;el('toggleSky').onclick=()=>{let off=svg.parentElement.classList.toggle('paused');set('toggleSky',off?'▶':'Ⅱ');el('toggleSky').setAttribute('aria-label',off?'Resume light trails':'Pause light trails')};
-function tool(title,body){set('toolTitle',title);el('toolBody').innerHTML=body;el('tool').showModal()}
-function calculate(isPricing){tool(isPricing?'Price a single item':'Check a cash drawer','<label class=row>'+(isPricing?'Cost per item':'Expected cash')+'<input type=number min=0 step=.01 id=first value='+(isPricing?2800:48250)+'></label><label class=row>'+(isPricing?'Selling price':'Counted cash')+'<input type=number min=0 step=.01 id=second value='+(isPricing?3500:48250)+'></label><output aria-live=polite id=result></output><small>Amounts in Sri Lankan rupees</small>');function update(){const a=el('first').valueAsNumber,b=el('second').valueAsNumber,d=Math.round((b-a)*100)/100;set('result',!Number.isFinite(d)||a<0||b<0?'Enter two valid amounts':(isPricing?(d<0?'Loss':'Left after costs'):d<0?'Short':d>0?'Over':'Matches')+' · Rs '+money(Math.abs(d)))}el('first').oninput=el('second').oninput=update;update()}
-el('calc').onclick=()=>calculate(true);
+function tool(title,body){set('toolTitle',title);el('toolBody').innerHTML=body;el('tool').showModal();el('tool').scrollTop=0}
+function calculate(){
+ tool('Check the cash drawer','<label class=row>Expected cash<input type=number min=0 step=.01 id=first value=48250></label><label class=row>Counted cash<input type=number min=0 step=.01 id=second value=48250></label><output aria-live=polite id=result></output><small>Sample amounts in Sri Lankan rupees</small>');
+ function update(){const a=el('first').valueAsNumber,b=el('second').valueAsNumber,d=Math.round((b-a)*100)/100;set('result',!Number.isFinite(d)||a<0||b<0?'Enter two valid amounts':(d<0?'Short':d>0?'Over':'Matches')+' · Rs '+money(Math.abs(d)))}
+ el('first').oninput=el('second').oninput=update;update()
+}
+const presets=[
+ ['Home bakery','Butter cake','cake',4200,400,3,500,300,0,10000,20,2,0,4500,20],
+ ['Homemade food','Maasi sambal','jar',4500,1200,3,500,400,0,8000,20,21,1,500,20],
+ ['Tailoring','Cotton blouse','blouse',3000,150,5,600,100,250,12000,24,2,0,4500,25],
+ ['Pottery','Glazed mug','mug',2100,600,5,500,900,300,9000,15,12,2,950,25],
+ ['Photography','Studio session','job',0,0,4,1500,300,1200,24000,12,1,0,12500,30]
+];
+function estimate(v){
+ const [materials,pack,hours,wage,power,travel,monthly,runs,made,lost,price,target]=v;
+ const units=made-lost,labour=hours*wage,share=monthly/runs;
+ const production=materials+pack+labour+power;
+ const batch=production+travel+share,unit=batch/units;
+ return {units,labour,share,batch,unit,gross:price-production/units,profit:price-unit,
+ margin:price?(price-unit)*100/price:null,markup:unit?(price-unit)*100/unit:null,
+ quote:Math.ceil(unit*100/(100-target)-1e-8)};
+}
+function costing(){
+ const fields=['Materials or ingredients','Packaging','Hours worked','Pay per hour','Gas and electricity','Delivery you pay','Monthly overheads','Batches per month','Units made','Units lost','Selling price per unit','Target margin (%)'];
+ tool('How much should you charge?',`<div id="costing"><label>Example<select id="industry">${presets.map(([p],j)=>'<option value="'+j+'">'+p+'</option>').join('')}</select></label>
+ <p>Sample amounts in rupees, before VAT. Enter costs for one batch or job, including your time.</p>
+ <div id="costFields"></div>
+ <p id="costNote"></p><details><summary>How the estimate works</summary><p>Include the full materials cost, even for units lost. Count packaging actually used. Divide rent and other shared costs by a typical month’s batches of similar size. For uneven jobs, enter your own allocation as overheads and set batches to 1. Leave out costs already counted.</p><p>Gross profit here deducts materials, packaging, labour and energy. Estimated profit also deducts delivery and allocated overheads. Margin divides that profit by price, markup divides it by cost. The suggested price divides unit cost by one minus your target margin and rounds up to a whole rupee. Check what customers will pay before quoting.</p></details>
+ <div id="costOut" aria-live="polite"></div><button id="quote" class="btn">Try suggested price in an invoice →</button><button class="go" id="costReset">Reset example</button></div>`);
+ const loadPreset=()=>{
+ const index=+el('industry').value,[label,item,unit,...values]=presets[index],job=index===4;
+ const labels=fields.slice();
+ if(job){labels[7]='Jobs per month';labels[8]='Jobs completed';labels[9]='Unbillable jobs';labels[10]='Price per job'}
+ el('costFields').innerHTML=labels.map((l,j)=>'<label>'+l+'<input type="number" required inputmode="decimal" min="'+([7,8].includes(j)?1:0)+'" max="'+(j===11?99:j===8?9999:10000000)+'" step="'+([7,8,9].includes(j)?1:0.01)+'" value="'+values[j]+'"></label>').join('');
+ const inputs=[...el('costFields').querySelectorAll('input')],button=el('quote');
+ function update(){
+ const v=inputs.map(t=>t.valueAsNumber);
+ button.disabled=true;
+ if(inputs.some(t=>!t.validity.valid)||v[9]>=v[8]){
+ set('costNote','Check the amounts. You need at least one saleable unit and a target margin from 0 to 99%.');set('costOut','');return}
+ const z=estimate(v),rs=n=>'Rs '+demoCurrency.format(n),pct=n=>n===null?'—':n.toFixed(1)+'%';
+ set('costNote','Labour '+rs(z.labour)+' · Overheads '+rs(z.share)+' · '+z.units+' billable '+unit+(z.units===1?'':'s'));
+ el('costOut').innerHTML=[['Total cost',rs(z.batch)],['Cost per '+unit,rs(z.unit)],['Gross profit per '+unit,rs(z.gross)],['Estimated profit per '+unit,rs(z.profit)],['Margin / markup',pct(z.margin)+' / '+pct(z.markup)],['Price for '+v[11]+'% margin',rs(z.quote)]].map(([l,t])=>'<div class="row"><span>'+l+'</span><b>'+t+'</b></div>').join('');
+ button.disabled=z.quote<=0||z.quote>9999999;
+ button.onclick=()=>{el('tool').close();use(0,['cost-'+index,label,item,'Sample · '+label,item,z.units,z.quote,'',0])}
+ }
+ el('costFields').oninput=update;update()
+ };
+ el('industry').value='1';el('industry').onchange=el('costReset').onclick=loadPreset;loadPreset()
+}
+el('calc').onclick=costing;
+
 document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{
 switch(t.dataset.action){
 case 'tax':el('sample').click();break;
-case 'close':calculate(false);break;
+case 'close':calculate();break;
 case 'share':tool('WhatsApp message preview','<p id=notePreview></p><button class=btn id=copyMsg>Copy message</button>');set('notePreview',el('miniText').textContent+' — '+jobs[k][3]);el('copyMsg').onclick=async()=>{try{await navigator.clipboard.writeText(el('notePreview').textContent);set('copyMsg','Copied')}catch{window.prompt('Copy this message',el('notePreview').textContent)}};break;
 case 'report':tool('November · Sample sales','<p>Four weekly totals in Sri Lankan rupees.</p>'+[18750,21000,19400,25100].map((v,i)=>'<div class="row lineitem">Week '+(i+1)+'<b>'+money(v)+'</b></div>').join('')+'<p>Total · Rs 84,250</p><a class=go download="Invoru-November.csv" href="data:text/csv,Week%2CLKR%0A1%2C18750%0A2%2C21000%0A3%2C19400%0A4%2C25100%0ATotal%2C84250">Download CSV</a>');break;
 default:el('product').scrollIntoView({block:'center'});el(t.dataset.action==='bill'?'plus':'pay').focus({preventScroll:true});pop(document.querySelector('.bill'))
 }});
-const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.onclick=()=>{const on=links.classList.toggle('open');menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'};links.onclick=()=>{if(links.classList.contains('open'))menu.click()};el('sample').onclick=()=>document.querySelector('dialog').showModal()
+const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.onclick=()=>{const on=links.classList.toggle('open');menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'};links.onclick=()=>{if(links.classList.contains('open'))menu.click()};el('sample').onclick=()=>el('taxExample').showModal()
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
 if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=compact4'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(['?phone=366','?phone=368'].includes(location.search))frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=studio45'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(['?phone=366','?phone=368'].includes(location.search))frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
