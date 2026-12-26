@@ -332,16 +332,16 @@ el('back').onclick=()=>selectExample(active-1);el('next').onclick=()=>selectExam
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectExample(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}};selectExample(0);
 const smallScreen=matchMedia('(max-width:700px)');
 const situations=[
- ['Setting a stone','gold','Jewellery tools on a workbench','The customer brought the sapphire.','You supplied the silver and set the stone. Leave the sapphire off the bill and deduct the advance the customer paid when they placed the order.',['Silver (Rs)','Setting fee (Rs)','Advance paid (Rs)'],[6500,4000,3000],(a,b,c)=>a+b-c],
- ['Selling by weight','fish','Fish landing at Negombo','The catch weighs 4.5 kg.','The restaurant pays by the kilo. Use the weight on the scale, then add the cost of ice once for the whole delivery.',['Weight (kg)','Price per kg (Rs)','Ice (Rs)'],[4.5,1800,150],(a,b,c)=>a*b+c],
- ['Bulk discount','bags','Spice packets at Pettah market','A shop wants a wholesale price.','You agreed to take 10% off the spice order. Change the number of packs or the discount to see what the shop pays.',['Packs','Price per pack (Rs)','Discount (%)'],[30,450,10],(a,b,c)=>a*b*(1-c/100)],
+ ['Setting a stone','gold','Jewellery tools on a workbench','The customer brought the sapphire.','Charge for the silver and the work to set the stone. Enter what the customer paid upfront to see what’s left to collect.',['Silver (Rs)','Setting fee (Rs)','Advance paid (Rs)'],[6500,4000,3000],(a,b,c)=>a+b-c],
+ ['Selling by weight','fish','Fish landing at Negombo','The fish is sold by the kilo.','Enter the weight on the scale. Add the cost of ice once for the whole delivery.',['Weight (kg)','Price per kg (Rs)','Ice (Rs)'],[4.5,1800,150],(a,b,c)=>a*b+c],
+ ['Bulk discount','bags','Spice packets at Pettah market','A shop wants a wholesale price.','The shop wants 30 spice packs. Try a discount and see how it changes the total.',['Packs','Price per pack (Rs)','Discount (%)'],[30,450,10],(a,b,c)=>a*b*(1-c/100)],
  ['Tea orders','tea2','Tea leaves in Nuwara Eliya','The customer will collect the tea.','You quoted a price for delivery. Set the courier charge to zero to give the customer the pickup total.',['Tea packs','Price per pack (Rs)','Courier (Rs)'],[6,850,400],(a,b,c)=>a*b+c],
  ['Gem cutting','rough','Rough sapphire from the Ratnapura area','Two stones came in. Only one needed cutting.','You checked both stones but cut only one. Enter the total inspection fee for the pair and charge cutting only for the work you did.',['Stones cut','Cutting per stone (Rs)','Inspection (Rs)'],[1,6000,1500],(a,b,c)=>a*b+c]
 ];
 const picks=el('cases'),desk=document.createElement('div');
 desk.className='tradeDesk';
 picks.after(desk);
-const saved=situations.map(s=>s[5].slice());
+const saved=situations.map(s=>s[6].slice());
 function showTrade(i){
  const [tag,pic,alt,title,body,labels,initial,formula]=situations[i];
  Array.from(picks.children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
@@ -399,6 +399,6 @@ const menu=document.querySelector('.menu'),links=document.querySelector('.links'
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
 if(window.self===window.top&&/^\?phone(?:=(320|360|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=trades1'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=trades2'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
