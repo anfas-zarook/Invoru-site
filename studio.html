@@ -238,6 +238,11 @@ footer{display:block;margin:0;padding:0}
 
 @media(prefers-reduced-motion:reduce){#cases .folioPanel{transition:none}#cases .folio{position:relative;top:auto}}
 @media(any-pointer:coarse) and (prefers-reduced-transparency:no-preference){.glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(250,250,248,.93)}}
+@media(min-width:781px){
+ #tryIt{touch-action:manipulation}
+ html.invoice-open .sky line,html.invoice-open #strands{animation-play-state:paused!important}
+ @supports(scrollbar-gutter:stable){html{scrollbar-gutter:stable}}
+}
 </style>
 </head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
 <svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
@@ -387,6 +392,7 @@ Array.from(rail.children).forEach((btn,j)=>{const distance=Math.abs(j-active);bt
 const [,,desc,name,item,quantity,rate,label,fee]=jobs[active];el('storyCopy').innerHTML='<b>'+desc+'.</b> '+quantity+' × Rs '+money(rate)+(fee<1?' plus VAT.':' + Rs '+money(fee)+' for '+label.toLowerCase()+'.');pop(el('storyCopy'))
 }
 const sampleDrafts=new Map();
+const demoCurrency=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function use(i){
  const job=jobs[i], [id,trade,,shop,item,count,price,fee,extra]=job;
  const extras=[
@@ -398,7 +404,7 @@ function use(i){
  let state={rows:[line(0,count),...(extra>=1?[line(1)]:[])],tax:extra<1,customer:extra<1?customers[3]:customers[0],discount:0};
  let issued=false,paidAmount=0,history=[],saved=false;
  const host=document.createElement('div'),root=host.attachShadow({mode:'open'});
- document.body.append(host);
+
  root.innerHTML=`<style>
  *{box-sizing:border-box}dialog{font:15px/1.4 Inter,system-ui,sans-serif;color:#171e32;border:0;padding:0;width:min(1150px,95vw);height:min(810px,92dvh);max-width:none;max-height:none;border-radius:16px;background:#f8fafc;overflow:hidden;box-shadow:0 20px 80px #0c173642;--v:#4338ca;--b:1px solid #e1e6ed}
  dialog::backdrop{background:#0f183565;backdrop-filter:blur(5px)}
@@ -444,14 +450,23 @@ function use(i){
  }
  @media(max-width:365px){.billrow{grid-template-columns:1fr auto}.billrow .step{grid-row:2;grid-column:1/-1}.badge{font-size:11px}}
  @media(prefers-reduced-motion:no-preference){dialog[open],.success{animation:up .24s ease-out}@keyframes up{from{opacity:0;transform:translateY(26px)}}}
+ @media(min-width:781px){
+  dialog::backdrop{background:rgba(15,24,53,.52);backdrop-filter:none}
+  #demo{box-shadow:0 10px 30px #0c173632}
+  button{touch-action:manipulation}
+ }
+ @media(min-width:781px) and (prefers-reduced-motion:no-preference){
+  #demo[open]{animation:invoiceEnter 120ms ease-out}
+  @keyframes invoiceEnter{from{transform:translateY(5px);opacity:.85}}
+ }
  </style><dialog id="demo" aria-label="Invoru invoice demo"><div id="screen"></div><dialog id="sheet" aria-label="Invoice options"></dialog></dialog>`;
  const $=s=>root.querySelector(s),demo=$('#demo'),sheet=$('#sheet'),screen=$('#screen'),mobile=matchMedia('(max-width:780px)');
  demo.addEventListener('cancel',e=>{if(sheet.open){e.preventDefault();sheet.close()}});
  const prev=document.documentElement.style.overflow;
- document.documentElement.style.overflow='hidden';
- demo.onclose=()=>{document.documentElement.style.overflow=prev;mobile.removeEventListener('change',draw);host.remove()};
+
+ demo.onclose=()=>{document.documentElement.classList.remove('invoice-open');document.documentElement.style.overflow=prev;mobile.removeEventListener('change',draw);host.remove()};
  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const fmt=c=>(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),rs=c=>'Rs '+fmt(c);
+ const fmt=c=>demoCurrency.format(c/100),rs=c=>'Rs '+fmt(c);
  const net=r=>{const base=Math.round(r.p*100*r.q);return base-Math.round(r.unit==='%'?base*r.d/100:r.d*100)};
  function calc(){
  let total=0,vat=0,base=0,off=0;
@@ -495,7 +510,7 @@ function use(i){
  </div><div class="foot stack">${off?pair('Discount before VAT','−'+rs(off)):''}${state.tax?pair('VAT',rs(vat)):''}
  <div class="row"><div aria-live="polite"><small>Total${state.tax?' incl. VAT':''}</small><strong>${rs(total)}</strong></div>${btn('issue',state.tax?'Issue tax invoice':'Issue invoice','primary')}</div></div></div></div>`;
  $('[data-a="issue"]').disabled=!lines.length;
- $('.right .scroll').scrollTop=scroll;
+ if(scroll) $('.right .scroll').scrollTop=scroll;
  $('#findItem').oninput=e=>root.querySelectorAll('.grid button').forEach((b,j)=>b.hidden=!products[j][0].toLowerCase().includes(e.target.value.toLowerCase()));
  }
  let editing,temp;
@@ -546,7 +561,13 @@ function use(i){
  change()
  };
  sheet.onclose=()=>sheet.oninput=null;
- mobile.addEventListener('change',draw);draw();demo.showModal();
+ // Compose the initial editor off-document before locking page scroll.
+ draw();
+ document.body.append(host);
+ document.documentElement.classList.add('invoice-open');
+ document.documentElement.style.overflow='hidden';
+ mobile.addEventListener('change',draw);
+ demo.showModal();
 }
 let startX=0,swiped=false;
 jobs.forEach(([img,category],i)=>{const btn=document.createElement('button');btn.className='slice';btn.innerHTML='<img draggable=false loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><span>'+category+'</span>';btn.onclick=e=>{if(!swiped||!e.detail)selectExample(i)};rail.append(btn)});
