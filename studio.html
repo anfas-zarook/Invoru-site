@@ -167,7 +167,7 @@ footer{display:block;margin:0;padding:0}
 #faq summary:hover,#faq details[open] summary,.examplesNote a,#photoInfo a,#faq a{color:var(--violet)}
 #faq details p{margin:0 0 18px;line-height:1.6}
 .examplesNote,#photoInfo{font-size:14px;color:#4a5a72}
-.examplesNote{margin-top:18px}
+.examplesNote{margin-top:18px}.examplesNote a{display:inline-block;white-space:nowrap;padding-block:6px;text-decoration:underline;text-underline-offset:3px}
 #photoInfo{margin:16px var(--gap) 0}
 #photoInfo ul{padding-left:20px;line-height:1.95}
 #photoInfo summary{padding:12px 24px 12px 0}
@@ -347,6 +347,6 @@ const menu=document.querySelector('.menu'),links=document.querySelector('.links'
 
 // A narrow, same-page preview for reviewing the responsive design on desktop.
 if(window.self===window.top&&/^\?phone(?:=(320|360|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=makers1'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
+ const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=makers2'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
 }
 </script></html>
