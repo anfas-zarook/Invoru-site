@@ -161,7 +161,44 @@ main h1{overflow-wrap:break-word;text-wrap:balance}.market figcaption{flex-wrap:
 .town .passenger{width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){.town:has(.rail) svg{display:block}.town svg *{animation:none!important}.town .birds,.town .steam,.town .air,.town .light{display:none}}
 .town.lite :is(.birds,.ringlet,.air,.light){display:none}
-.town .spark{animation:gemShine 3s ease-in-out infinite}@keyframes gemShine{0%,65%,100%{opacity:.05}78%{opacity:1}}.foot .town,.foot .postmark{grid-column:1/-1;min-width:0}.foot .postmark{display:flex;flex-wrap:wrap}.foot .town{display:block;scroll-margin-top:80px}</style><script src="photos.js" onerror="document.addEventListener('DOMContentLoaded',()=>document.querySelector('.market img').src='photos/1.webp')"></script><div class=progress aria-hidden=true></div>
+.town .spark{animation:gemShine 3s ease-in-out infinite}@keyframes gemShine{0%,65%,100%{opacity:.05}78%{opacity:1}}.foot .town,.foot .postmark{grid-column:1/-1;min-width:0}.foot .postmark{display:flex;flex-wrap:wrap}.foot .town{display:block;scroll-margin-top:80px}
+.town.teaTown{aspect-ratio:auto!important;mask-image:none;mix-blend-mode:normal}
+.teaTown .hattonScene{position:relative;display:block;width:100%;aspect-ratio:3/1;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 5% 94%,transparent)}
+.teaTown .hattonScene img.street{position:absolute;inset:0;width:100%;height:400%;max-height:none;transform:translateY(calc(-25% * var(--row,0)));object-fit:fill;opacity:0}
+.teaTown .hattonScene img:first-child{opacity:1}
+.teaTown .teaSlip{position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 0;width:fit-content;max-width:100%;background:white;border:1px solid #dedfee;border-radius:9px;gap:0;padding:10px 14px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:#202944;box-shadow:0 4px 14px #31377609}
+.teaTown .teaBrand{display:block;flex:none;padding-right:12px;border-right:1px solid #dee1ee}
+.teaTown .teaBrand svg{display:block;position:static;width:72px;height:auto}
+.teaTown .teaSteps{display:grid;gap:0;padding-left:12px;text-align:center}
+.teaSteps span{grid-area:1/1;opacity:0}
+.teaSteps span:first-child{opacity:1}
+.teaSteps span:nth-child(3){color:#246247}
+.teaTown .teaPing{opacity:0;transform-box:fill-box;transform-origin:center}
+p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgia,serif;color:#49447e}
+@media(max-width:480px){.teaTown .teaSlip{font-size:12px;padding:9px}.teaTown .teaBrand svg{width:58px}p.hattonLine{font-size:15px}}
+@keyframes teaFrame{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
+@keyframes teaArrival{0%,50%,59%,100%{opacity:0;transform:scale(.4)}52%{opacity:1}58%{opacity:0;transform:scale(2)}}
+@media(prefers-reduced-motion:no-preference){
+ .teaReady .hattonScene img.street,.teaReady .teaSteps span{animation:teaFrame 20s linear infinite;animation-delay:calc(var(--row,0) * 5s - 20s)}
+ .teaReady .teaSteps span:nth-child(2){--row:1}
+ .teaReady .teaSteps span:nth-child(3){--row:2}
+ .teaReady .teaSteps span:nth-child(4){--row:3}
+ .teaReady .teaPing{animation:teaArrival 20s linear infinite}
+ .teaTown:is(.paused,.offscreen) *{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .teaReady .hattonScene img.street:first-child,.teaReady .teaSteps span:first-child{opacity:0}
+ .teaReady .hattonScene img.street:nth-child(3),.teaReady .teaSteps span:nth-child(2){opacity:1}
+}
+
+.teaTown .teaReceipt{display:none}
+@media(min-width:850px) and (prefers-reduced-motion:no-preference){
+ .teaTown.teaReady .teaReceipt{display:grid;position:absolute;top:46%;right:51%;padding:12px 16px;background:#fffe;box-shadow:0 4px 16px #26215c21;border:1px solid #dbdaf2;border-radius:9px;text-align:left;gap:5px;font:13px/1.35 Inter,system-ui;color:#182346;animation:teaInvoice 20s ease-in-out infinite;opacity:0}
+ .teaTown .teaReceipt svg{position:static;width:70px;height:auto}
+ .teaReceipt b:last-child{border-top:1px solid #dedfee;padding-top:5px;color:#4338ca}
+}
+@keyframes teaInvoice{0%,26%,70%,100%{opacity:0;transform:translateY(9px)}29%,66%{opacity:1;transform:none}}
+</style><script src="photos.js" onerror="document.addEventListener('DOMContentLoaded',()=>document.querySelector('.market img').src='photos/1.webp')"></script><div class=progress aria-hidden=true></div>
 <nav id=top><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=actions><a href="#features">Try an order</a><a href="#fix">What it does</a><a href="#who">Who it’s for</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><button class=navtoggle aria-label="Toggle navigation" aria-expanded=false aria-controls=mobilelinks>☰</button></nav><div id=mobilelinks></div>
 <main><div class=intro><div class=welcome>ආයුබෝවන් · வணக்கம் · Welcome</div><h1>A bill book that<br><span>fits in your <span class=ink>pocket.<svg aria-hidden="true" viewBox="0 0 200 17" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q76 0 197 7 Q153 6 112 14" stroke="#6355dc" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></span></h1><p>Taking orders on WhatsApp? Turn a message into a clear bill, share it from your phone and keep track of who’s paid. Made for small businesses in Sri Lanka.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="#features">Try an order ↓</a></div><div class=signals><span><b>✓</b> Free during beta</span><span><b>✓</b> No card needed</span></div></div><figure class=market><img class="documentary" fetchpriority="high" alt="Small business at work"><figcaption>Cake decorating <a href="https://unsplash.com/photos/SJGv--pDqeg">Muneer Ahmed Ok</a></figcaption></figure><noscript><style>.market{display:none}main{display:block}</style></noscript></main><section id=features><div class=chapter><div><small>A DAY IN THE BUSINESS</small><h2>It starts with a message.</h2></div><button class=motion aria-label="Pause motion">Ⅱ</button></div>
 <div class=choose role=group aria-label="Choose your business"><button>Home bakery</button><button>Handmade</button><button>Home food</button><button>Freelance</button><button>Shop</button></div>
@@ -193,6 +230,7 @@ const preview=places.findIndex(p=>p.toLowerCase().replaceAll(" ","-")===new URLS
 if(preview>=0)n=preview;else try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
 const city=places[n],town=document.querySelector('.town'),img=town.querySelector('img'),btn=document.querySelector('.postmark button')
 const h=[333,371,371,371,405,400,400][n]||356
+if(n===0)town.classList.add('teaTown')
 town.style.aspectRatio='1000 / '+h
 if(n<7)img.alt=['Highlands College and Adam’s Peak above a roadside tea stall','Galle lighthouse and a café by the fort','A flower stall by Kandy Lake','A train crossing Nine Arch Bridge','A Colombo bakery overlooking the Lotus Tower','A Jaffna fruit stall near Nallur Kandaswamy Kovil','A fish stall and an outrigger canoe on Negombo Lagoon'][n]
 const artURL=n===3?'footer-bridge.svg':n===4?'footer-road.svg':n<7?city.toLowerCase()+'-footer.svg':'footers/'+city.toLowerCase().replaceAll(' ','-')+'.webp'
@@ -224,6 +262,43 @@ scenes.push(
 )
 if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)town.classList.add('lite')
 function drawTown(){
+if(n===0){
+ const scene=document.createElement('div');
+ scene.className='hattonScene';
+ town.append(scene);
+ scene.setAttribute('aria-hidden','true');
+ img.alt='At a tea shop near Highlands College in Hatton, a merchant uses Invoru to send a customer an invoice for two packets of tea. Adam’s Peak rises behind them.';
+ scene.append(img);
+ const strip=document.createElement('div');
+ strip.className='teaSlip';
+ strip.innerHTML='<div class="teaBrand"></div><div class="teaSteps"><span>Ceylon tea · 2 × Rs 650</span><span>Invoice #0042 · Rs 1,300</span><span>Invoice sent ✓</span><span>Two packets to go</span></div>';
+ strip.setAttribute('aria-hidden','true');
+ const logo=document.querySelector('.brand svg').cloneNode(true);
+ strip.firstElementChild.append(logo);
+ town.append(strip);
+ const receipt=document.createElement('div');
+ receipt.className='teaReceipt';
+ receipt.setAttribute('aria-hidden','true');
+ receipt.innerHTML='<b>Invoice #0042</b><span>Ceylon tea · 2 × Rs 650</span><b>Total &nbsp; Rs 1,300</b>';
+ receipt.prepend(logo.cloneNode(true));
+ scene.append(receipt);
+ town.insertAdjacentHTML('afterend','<p class="hattonLine">From the hills of Hatton, invoiced with Invoru.</p>');
+ img.onload=()=>{
+  for(let j=1;j<4;j++){
+   const frame=document.createElement('img');
+   frame.src=img.src;frame.alt='';frame.className='street';
+   frame.style.setProperty('--row',j);
+   scene.insertBefore(frame,receipt);
+  }
+  scene.removeAttribute('aria-hidden');
+  scene.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 333"><defs><radialGradient id="warm"><stop stop-color="#ffe793"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs><g transform="translate(-110 -38)">'+mist+'</g>'+steam(770,146)+shopLight(899,81)+'<g transform="translate(-150 -26)">'+birds+'</g><circle class="teaPing" cx="650" cy="191" r="18" stroke="#5140cb" stroke-width="3" fill="none"/></svg>');
+  town.classList.add('teaReady');
+  syncTown();
+ };
+ img.onerror=()=>{img.onerror=null;img.onload=null;img.classList.remove('street');scene.replaceWith(img);strip.remove();town.classList.remove('teaTown');img.className='street';img.alt='Highlands College and Adam’s Peak in Hatton';img.src=artURL};
+ img.src='footers/hatton-sale.webp';
+ return;
+}
 img.src=artURL
 town.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 '+h+'"><defs><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#fff1a3"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient></defs>'+scenes[n]+birds+'</svg>')
 }
