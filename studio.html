@@ -269,7 +269,7 @@ footer{display:block;margin:0;padding:0}
 #day{text-align:center;background:linear-gradient(#f6f9fd,white 28%);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--edge);scroll-margin-top:60px}
 #day h2{margin:0 5%}#day h2 span{display:block}
 #day p{font-size:16px;line-height:1.5;color:#50627a;margin:10px auto 0;max-width:440px}
-#day>p{width:90%}
+#day .flowIntro p{width:90%}
 .flowStage{padding-top:32px;background:radial-gradient(ellipse 22% 41% at 50% 60%,#ffe2bc,transparent),radial-gradient(ellipse 56% 59% at 50% 60%,#cbcaff,#e2f2ff 60%,transparent)}
 .flowBill{width:min(330px,86%);margin:auto;background:white;box-shadow:0 10px 30px #26376e14,0 0 0 1px #1324540d;border-radius:9px;padding:18px 20px;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
 .flowBill div{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
@@ -300,7 +300,12 @@ footer{display:block;margin:0;padding:0}
 
 #flowTrack{background:#fff;overflow-anchor:none}
 #flowTrack.tracking::after{content:"";display:block;height:clamp(660px,128svh,1320px)}
-#flowTrack.tracking #day{position:sticky;top:var(--pin);scroll-margin-top:0}
+#flowTrack.tracking #day{position:sticky;top:var(--pin);scroll-margin-top:0;display:flex;flex-direction:column;justify-content:space-evenly;min-height:calc(100vh - var(--pin));min-height:calc(100dvh - var(--pin))}
+#flowTrack.tracking #day>*{flex:none}
+#flowTrack.tracking .flowDetail{margin-inline:auto}
+#flowTrack #day .flowLines{height:clamp(54px,calc(22svh - 96px),140px)}
+@media(max-height:680px){#flowTrack #day .flowLines{height:48px}}
+
 .flowTabs button{position:relative;padding-bottom:9px}
 .flowTabs button:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:2px;background:#e1e6f3}
 .flowTabs button.reached:after{background:#9386ef}
@@ -311,11 +316,11 @@ footer{display:block;margin:0;padding:0}
 @media(max-height:1020px){
  #day{padding-block:20px}#day .flowStage{padding-top:16px}
  #day .flowLines{height:clamp(52px,9svh,85px)}
- #day>p{margin-top:6px}
+ #day .flowIntro p{margin-top:6px}
 }
 @media(max-height:610px){#day h2{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}#day .flowStage{padding-top:0}#day .flowLines{height:45px}}
 @media(max-height:780px){
- #day{padding-block:14px}#day>p{display:none}
+ #day{padding-block:14px}#day .flowIntro p{display:none}
  #day .flowBill{padding:11px 15px}
  #day .flowBill div{margin-top:5px}
  #day .flowBill div:first-child{margin-top:0}
@@ -343,8 +348,8 @@ footer{display:block;margin:0;padding:0}
 </div></div></section>
 <section class="wrap banner"><h2>What do you sell?</h2><a class=btn href="#examples">Choose a sample order</a></section>
 <div id="flowTrack"><section id=day aria-labelledby=flowTitle>
-<h2 id=flowTitle>One invoice. <span>Four records to follow.</span></h2>
-<p>See how a print order appears in your records.</p>
+<div class=flowIntro><h2 id=flowTitle>One invoice. <span>Four records to follow.</span></h2>
+<p>See how a print order appears in your records.</p></div>
 <div class=flowStage>
 <div class=flowBill>
 <div><b>Hill Country Print</b><small>Sample #0043</small></div>
@@ -848,7 +853,7 @@ function measure(){
  const bar=document.querySelector('.glass').offsetHeight;
  const available=document.documentElement.clientHeight-bar;
  const height=root.offsetHeight;
- const enabled=!reduced.matches && available>=height;
+ const enabled=!reduced.matches && available+1>=height;
  track.classList.toggle('tracking',enabled);
  pin=bar;
  root.style.setProperty('--pin',pin+'px');
