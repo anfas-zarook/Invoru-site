@@ -299,12 +299,11 @@ footer{display:block;margin:0;padding:0}
 @media(max-width:520px){#day p{font-size:15px}.flowStage{padding-top:22px}.flowDetail{margin-top:19px}#day .flowDetail p{min-height:4.5em}.flowBill{padding:15px}.flowBill b{font-size:16px}#day h2{font-size:clamp(26px,7.7vw,33px)}}
 
 #flowTrack{background:#fff;overflow-anchor:none}
-#flowTrack.tracking::after{content:"";display:block;height:clamp(660px,128svh,1320px)}
-#flowTrack.tracking #day{position:sticky;top:var(--pin);scroll-margin-top:0;display:flex;flex-direction:column;justify-content:space-evenly;min-height:calc(100vh - var(--pin));min-height:calc(100dvh - var(--pin))}
+#flowTrack.tracking::after{content:"";display:block;height:var(--travel)}
+#flowTrack.tracking #day{position:sticky;top:var(--pin);scroll-margin-top:0;display:flex;flex-direction:column;justify-content:space-evenly;min-height:var(--room)}
 #flowTrack.tracking #day>*{flex:none}
 #flowTrack.tracking .flowDetail{margin-inline:auto}
-#flowTrack #day .flowLines{height:clamp(54px,calc(22svh - 96px),140px)}
-@media(max-height:680px){#flowTrack #day .flowLines{height:48px}}
+#flowTrack #day .flowLines{height:var(--line-height)}
 
 .flowTabs button{position:relative;padding-bottom:9px}
 .flowTabs button:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:2px;background:#e1e6f3}
@@ -313,21 +312,21 @@ footer{display:block;margin:0;padding:0}
 #day .flowDetail{margin-top:13px;border-top:none;padding-top:0}
 #day .flowArrows{top:0}
 #day #flowInfo p{min-height:4.5em}
-@media(max-height:1020px){
- #day{padding-block:20px}#day .flowStage{padding-top:16px}
- #day .flowLines{height:clamp(52px,9svh,85px)}
- #day .flowIntro p{margin-top:6px}
-}
-@media(max-height:610px){#day h2{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}#day .flowStage{padding-top:0}#day .flowLines{height:45px}}
-@media(max-height:780px){
- #day{padding-block:14px}#day .flowIntro p{display:none}
- #day .flowBill{padding:11px 15px}
- #day .flowBill div{margin-top:5px}
- #day .flowBill div:first-child{margin-top:0}
- #day .flowBill div:last-child{padding-top:6px}
- #day .flowDetail p{margin:2px 0 6px;font-size:14px}
- #day .flowTabs svg{margin-bottom:4px;width:40px;height:40px;padding:8px}
-}
+
+ .short1020 #day{padding-block:20px}.short1020 #day .flowStage{padding-top:16px}
+ .short1020 #day .flowLines{height:clamp(52px,9svh,85px)}
+ .short1020 #day .flowIntro p{margin-top:6px}
+
+.short610 #day h2{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}.short610 #day .flowStage{padding-top:0}.short610 #day .flowLines{height:45px}
+
+ .short780 #day{padding-block:14px}.short780 #day .flowIntro p{display:none}
+ .short780 #day .flowBill{padding:11px 15px}
+ .short780 #day .flowBill div{margin-top:5px}
+ .short780 #day .flowBill div:first-child{margin-top:0}
+ .short780 #day .flowBill div:last-child{padding-top:6px}
+ .short780 #day .flowDetail p{margin:2px 0 6px;font-size:14px}
+ .short780 #day .flowTabs svg{margin-bottom:4px;width:40px;height:40px;padding:8px}
+
 @media(prefers-reduced-motion:no-preference){
  .flowTabs svg,.flowTabs button:after{transition:background-color .23s,color .23s}
  .flowLines path:not(.pulse){transition:stroke .23s}
@@ -839,25 +838,45 @@ function selectRecord(i){
  pulse.setAttribute('d',lines[index].getAttribute('d'));
  root.querySelector('strong').textContent=records[index][1];
  root.querySelector('#flowInfo p').textContent=records[index][2];
- if(!reduced.matches && root.querySelector('#flowInfo').animate)
- root.querySelector('#flowInfo').animate([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+
 }
 function update(){
  frame=0;
  if(!distance)return;
  const progress=(pin-track.getBoundingClientRect().top)/distance;
- selectRecord(Math.max(0,Math.min(3,Math.floor(progress*4))));
+ // Allow a small reversal without repeatedly crossing a record boundary.
+ const next=Math.max(0,Math.min(3,Math.floor(progress*4)));
+ const margin=14/distance;
+ if(progress<index/4-margin || progress>(index+1)/4+margin)selectRecord(next);
 }
 function requestUpdate(){if(active&&distance&&!frame)frame=requestAnimationFrame(update)}
-function measure(){
- const bar=document.querySelector('.glass').offsetHeight;
- const available=document.documentElement.clientHeight-bar;
- const height=root.offsetHeight;
- const enabled=!reduced.matches && available+1>=height;
- track.classList.toggle('tracking',enabled);
- pin=bar;
+let lastWidth=0,lastHeight=0;
+function measure(force=false){
+ const width=document.documentElement.clientWidth;
+ const height=document.documentElement.clientHeight;
+ // Mobile browser chrome can resize the viewport during a gesture.
+ if(!force && width===lastWidth && (height===lastHeight ||
+    (matchMedia('(pointer: coarse)').matches && Math.abs(height-lastHeight)<150)))return;
+ lastWidth=width;lastHeight=height;
+ pin=document.querySelector('.glass').offsetHeight;
+ for(const h of [610,780,1020])track.classList.toggle('short'+h,height<=h);
+ track.style.setProperty('--line-height',(height<=680?48:Math.max(54,Math.min(140,height*.22-96)))+'px');
+ track.style.setProperty('--travel',Math.round(Math.min(1320,Math.max(660,height*1.28)))+'px');
  root.style.setProperty('--pin',pin+'px');
- distance=enabled?track.offsetHeight-height:0;
+ root.style.setProperty('--room',height-pin+'px');
+ // Reserve space for the longest copy before enabling sticky positioning.
+ const paragraph=root.querySelector('#flowInfo p');
+ const probe=paragraph.cloneNode(false);
+ probe.style.cssText='position:absolute;visibility:hidden;width:100%;left:0;top:0';
+ paragraph.after(probe);
+ let linesHeight=0;
+ for(const record of records){probe.textContent=record[2];linesHeight=Math.max(linesHeight,probe.offsetHeight)}
+ probe.remove();
+ paragraph.style.minHeight=linesHeight+'px';
+ track.classList.remove('tracking');
+ const enabled=!reduced.matches && root.offsetHeight<=height-pin;
+ track.classList.toggle('tracking',enabled);
+ distance=enabled?track.offsetHeight-root.offsetHeight:0;
  if(distance)update();
 }
 function choose(i){
@@ -872,9 +891,9 @@ tabs.forEach((btn,i)=>btn.onclick=()=>choose(i));
 root.querySelectorAll('.flowArrows button').forEach((btn,i)=>btn.onclick=()=>choose(index+(i?1:-1)));
 selectRecord(0);
 measure();
-new ResizeObserver(measure).observe(root);
-window.addEventListener('resize',measure);
-reduced.addEventListener('change',measure);
+window.addEventListener('resize',()=>measure());
+reduced.addEventListener('change',()=>measure(true));
+document.fonts.ready.then(()=>measure(true));
 window.addEventListener('scroll',requestUpdate,{passive:true});
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
  active=e.isIntersecting;
