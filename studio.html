@@ -401,6 +401,33 @@ p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgi
 #cases .tradeDesk{padding-bottom:12px}
 #costSummary{padding:12px;background:#eef1ff;color:#182948;border-radius:6px}
 @media(prefers-reduced-motion:reduce){#examples .slice,#examples .slice span{transition:none!important}}
+</style><style>#tool:has(#costing){width:min(96vw,970px);overscroll-behavior:contain}
+.cwGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.cwGrid>div{min-width:0}
+#costing details{border-top:1px solid #dfe4ed;padding:12px 0}
+#costing summary{font-weight:550;color:#202d47}
+#costing summary b{float:right;color:#473ccd}
+.cwFields,.cwMaterial>div,.cwScenario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.cwMaterial{padding:4px 0;border-bottom:1px solid #e2e6ee}
+.cwMaterial>div:first-child{grid-template-columns:minmax(0,1fr) 66px auto 30px;align-items:center;font-size:13px}
+.cwMaterial .cwFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cwMaterial button{font-size:22px;min-height:40px}
+#toolBody #costing input[type=range]{accent-color:#4637c8;padding:0;margin:6px 0 16px}
+.cwScenario{grid-template-columns:minmax(0,1fr) 110px;align-items:center}
+#toolBody #costing .cwScenario label{flex-direction:row;justify-content:start;align-items:center;font-size:14px;gap:8px}
+#toolBody #costing input[type=checkbox]{width:18px;height:18px;accent-color:#473ccd}
+#costing :disabled{opacity:.55;cursor:default}
+#costBar:not([hidden]){display:flex;height:9px;border-radius:5px;overflow:hidden;margin:16px 0 8px}
+#costBar i{background:#483bcb;transition:width .25s}
+#costBar i+i{background:#9caef9}
+#costBar i:last-child{background:#0b967d}
+#legend{font-size:13px;line-height:1.6}
+#costSummary{font-size:17px;font-weight:500}
+#costing #quote{width:100%;margin-top:12px;justify-content:center;color:white;background:#4637c8;white-space:normal}
+#costing .go{font-size:14px;min-height:38px}
+#costing #costOut .row{gap:5px;flex-wrap:wrap}
+@media(max-width:790px){.cwGrid{grid-template-columns:100%;gap:8px}.cwMaterial>div:first-child{grid-template-columns:minmax(0,1fr) 64px 34px}.cwMaterial b{grid-row:2;grid-column:1/4;text-align:right}.cwMaterial>div{margin:6px 0}}
+@media(prefers-reduced-motion:reduce){#costBar i{transition:none}}
 </style></head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
 <svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
 <main class=wrap><div class=intro><div class=kicker>Free during beta</div><h1>Invoicing for<br>Sri Lanka’s <br><span>small businesses.</span></h1><p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a><a class=go href="#examples">Try an example</a></div></div>
@@ -435,7 +462,7 @@ p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgi
 
 <section id=stories class=wrap><h2>How much is still due?</h2><div id=cases role=group aria-label="Sample orders and calculators"></div><p class=examplesNote>Edit the sample figures to see how much to collect. These calculations don’t create invoices. <a href="#photoInfo">Photo credits</a></p></section>
 <section class=band id=vat><div class="wrap pair"><div><h2>Need a VAT invoice?</h2><p>See how a sample hardware order shows the buyer, line items and VAT. For current requirements, check the <a href="https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx" style="text-decoration:underline">Inland Revenue Department</a>.</p><button class=btn id=sample aria-haspopup=dialog>View sample tax invoice</button></div><div><details open><summary>Can I make a regular invoice?</summary><p>Choose Normal invoice when preparing a regular bill. The Tax invoice option is for VAT-registered sellers.</p></details><details><summary>Can I save an unfinished bill?</summary><p>Choose Save draft while you’re putting the order together. In the demo, a saved draft lasts until you refresh the page.</p></details><details><summary>How do I check the till?</summary><p>Record payments as they come in. At closing time, count the cash in the drawer and compare it with the amount Invoru shows.</p></details><details><summary>What if a sale has two invoice parts?</summary><p>For a split sale, the summary shows both parts and one total. Record the payment against the whole sale.</p></details></div></div></section>
-<section class="wrap guide"><h2>Pricing your work</h2><div class=read><div class=cover><div><small>INVORU</small>What does<br>one jar<br>cost?</div></div><div><h3>How much should you charge?</h3><p>You made 21 jars of sambal. One cracked while cooling. The other 20 still have to cover the ingredients, jars and your time.</p><p>Try a sample batch costing Rs 8,000. That’s Rs 400 per jar. At Rs 500 each, you keep Rs 100 per jar after the costs you entered.</p><button class=go id=calc aria-haspopup=dialog>Work out your price</button></div></div></section><dialog id=tool aria-labelledby=toolTitle><form method=dialog><b id=toolTitle></b><button>Close ×</button></form><div id=toolBody></div></dialog><section class=wrap id=pricing aria-labelledby=priceHeading>
+<section class="wrap guide" id="cost-guide"><h2>Pricing your work</h2><div class=read><div class=cover><div><small>INVORU</small>What does<br>one jar<br>cost?</div></div><div><h3>How much should you charge?</h3><p>You made 21 jars of sambal. One cracked while cooling. The other 20 still have to cover the ingredients, jars and your time.</p><p>At Rs 500 a jar, you could earn Rs 2,000 on this batch. What happens if a shop asks for 15% off? Try your own costs and see.</p><button class=go id=calc aria-haspopup=dialog>Work out your price</button></div></div></section><dialog id=tool aria-labelledby=toolTitle><form method=dialog><b id=toolTitle></b><button>Close ×</button></form><div id=toolBody></div></dialog><section class=wrap id=pricing aria-labelledby=priceHeading>
 <div class=priceIntro><div><h2 id=priceHeading>Pricing<span> after beta</span></h2><p>Invoru is free during beta. Here’s what we’re planning for launch.</p></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free today</a></div>
 <div class=priceDeck>
 <article class=plan><h3>Free</h3><p>For sending invoices and keeping track of sales on your own.</p><div class=rate>Rs 0 <span>/ month</span></div><h4>What’s included</h4><ul><li>Regular invoices and tax invoices</li><li>Quick sales using saved items</li><li>Monthly VAT figures for your accountant</li></ul></article>
@@ -895,52 +922,107 @@ function calculate(){
  function update(){const a=el('first').valueAsNumber,b=el('second').valueAsNumber,d=Math.round((b-a)*100)/100;set('result',!Number.isFinite(d)||a<0||b<0?'Enter two valid amounts':(d<0?'Short':d>0?'Over':'Matches')+' · Rs '+money(Math.abs(d)))}
  el('first').oninput=el('second').oninput=update;update()
 }
-const presets=[
- ['Home bakery','Butter cake','cake',4200,400,3,500,300,0,10000,20,2,0,4500,20],
- ['Homemade food','Maasi sambal','jar',4500,1200,3,500,400,0,8000,20,21,1,500,20],
- ['Tailoring','Cotton blouse','blouse',3000,150,5,600,100,250,12000,24,2,0,4500,25],
- ['Pottery','Glazed mug','mug',2100,600,5,500,900,300,9000,15,12,2,950,25],
- ['Photography','Studio session','job',0,0,4,1500,300,1200,24000,12,1,0,12500,30]
-];
-function estimate(v){
- const [materials,pack,hours,wage,power,travel,monthly,runs,made,lost,price,target]=v;
- const units=made-lost,labour=hours*wage,share=monthly/runs;
- const production=materials+pack+labour+power;
- const batch=production+travel+share,unit=batch/units;
- return {units,labour,share,batch,unit,gross:price-production/units,profit:price-unit,
- margin:price?(price-unit)*100/price:null,markup:unit?(price-unit)*100/unit:null,
- quote:Math.ceil(unit*100/(100-target)-1e-8)};
-}
 function costing(){
- const demoCurrency=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
- const fields=['Materials or ingredients','Packaging','Hours worked','Pay per hour','Gas and electricity','Delivery you pay','Monthly overheads','Batches per month','Units made','Units lost','Selling price per unit','Target margin (%)'];
- tool('How much should you charge?',`<div id="costing"><label>Example<select id="industry">${presets.map(([p],j)=>'<option value="'+j+'">'+p+'</option>').join('')}</select></label>
- <p>Sample amounts in rupees, before VAT. Enter costs for one batch or job, including your time.</p>
- <div id="costFields"></div>
- <p id="costSummary" aria-live="polite"></p><p id="costNote"></p><details><summary>How the estimate works</summary><p>Include the full materials cost, even for units lost. Count packaging actually used. Divide rent and other shared costs by a typical month’s batches of similar size. For uneven jobs, enter your own allocation as overheads and set batches to 1. Leave out costs already counted.</p><p>Gross profit here deducts materials, packaging, labour and energy. Estimated profit also deducts delivery and allocated overheads. Margin divides that profit by price, markup divides it by cost. The suggested price divides unit cost by one minus your target margin and rounds up to a whole rupee. Check what customers will pay before quoting.</p></details>
- <div id="costOut" aria-live="polite"></div><button id="quote" class="btn">Try suggested price in an invoice →</button><button class="go" id="costReset">Reset example</button></div>`);
- const loadPreset=()=>{
- const index=+el('industry').value,[label,item,unit,...values]=presets[index],job=index===4;
- const labels=fields.slice();
- if(job){labels[7]='Jobs per month';labels[8]='Jobs completed';labels[9]='Unbillable jobs';labels[10]='Price per job'}
- el('costFields').innerHTML=labels.map((l,j)=>'<label>'+l+'<input type="number" required inputmode="decimal" min="'+([7,8].includes(j)?1:0)+'" max="'+(j===11?99:j===8?9999:10000000)+'" step="'+([7,8,9].includes(j)?1:0.01)+'" value="'+values[j]+'"></label>').join('');
- const inputs=[...el('costFields').querySelectorAll('input')],button=el('quote');
- function update(){
- const v=inputs.map(t=>t.valueAsNumber);
- button.disabled=true;
- if(inputs.some(t=>!t.validity.valid)||v[9]>=v[8]){
- set('costSummary','');set('costNote','Check the amounts. You need at least one saleable unit and a target margin from 0 to 99%.');set('costOut','');return}
- const z=estimate(v),rs=n=>'Rs '+demoCurrency.format(n),pct=n=>n===null?'—':n.toFixed(1)+'%';
- const net=Math.round((v[10]*z.units-z.batch)*100)/100;
- set('costSummary','At '+rs(v[10])+' per '+unit+', selling all '+z.units+' would bring in '+rs(v[10]*z.units)+'. '+(net===0?'You would break even.':net>0?'Estimated profit is '+rs(net)+'.':'You would lose '+rs(-net)+'.')+' Break-even price per '+unit+' is '+rs(Math.ceil(z.unit*100-1e-7)/100)+'.');
- set('costNote','Labour '+rs(z.labour)+' · Overheads '+rs(z.share)+' · '+z.units+' billable '+unit+(z.units===1?'':'s'));
- el('costOut').innerHTML=[['Total cost',rs(z.batch)],['Cost per '+unit,rs(z.unit)],['Gross profit per '+unit,rs(z.gross)],['Estimated profit per '+unit,rs(z.profit)],['Margin / markup',pct(z.margin)+' / '+pct(z.markup)],['Price for '+v[11]+'% margin',rs(z.quote)]].map(([l,t])=>'<div class="row"><span>'+l+'</span><b>'+t+'</b></div>').join('');
- button.disabled=z.quote<=0||z.quote>9999999;
- button.onclick=()=>{el('tool').close();use(0,['cost-'+index,label,item,'Sample · '+label,item,z.units,z.quote,'',0])}
+ // Purchase price, purchased quantity and amount used share a row's unit.
+ const templates=[
+ ['Homemade food','Maasi sambal','jar',[['Maldive fish',4000,1000,500,'g'],['Onions',300,1000,2000,'g'],['Chilli flakes',1800,1000,250,'g'],['Lime, salt and oil',350,1,1,'lot'],['Jars and labels',60,1,20,'pc']],[3,500,400,0,30000,20,21,1,500,20]],
+ ['Home bakery','Butter cake','cake',[['Butter',1300,250,500,'g'],['Flour and sugar',600,1,1,'lot'],['Eggs',50,1,12,'pc'],['Boxes',150,1,2,'pc']],[3,500,300,0,10000,20,2,0,4500,20]],
+ ['Tailoring','Cotton blouse','blouse',[['Cotton fabric',900,1,3,'m'],['Buttons',25,1,12,'pc'],['Thread',150,1,1,'lot']],[5,600,100,250,12000,24,2,0,4500,25]],
+ ['Handmade pottery','Glazed mug','mug',[['Clay',300,1,5,'kg'],['Glaze',1200,1,.5,'L'],['Boxes',60,1,10,'pc']],[5,500,900,300,9000,15,12,2,950,25]],
+ ['Retail','Tea packet','packet',[['Tea packets',12000,50,50,'pc'],['Carry bags',10,1,50,'pc']],[1,400,0,300,20000,40,50,0,350,20]],
+ ['Photography','Studio session','session',[['Prints',80,1,5,'pc'],['Studio hire',2000,1,1,'lot']],[4,1500,300,1200,24000,12,1,0,15000,30]]
+ ];
+ const fmt=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const rs=x=>'Rs '+fmt.format(x),round=x=>Math.round((x+1e-9)*100)/100;
+ tool('How much should you charge?',`<div id="costing"><label>Example<select id="industry">${templates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')}</select></label><div id="workbench"></div></div>`);
+ const root=el('workbench');
+ function load(){
+ const index=+el('industry').value,[label,item,unit,rows,defaults]=templates[index];
+ const service=index===5;
+ const field=(id,title,value,step='.01',min=0,max=9999999)=>`<label>${title}<input type="number" id="${id}" min="${min}" max="${max}" step="${step}" required inputmode="${step==='1'?'numeric':'decimal'}" value="${value}"></label>`;
+ const names=['Hours worked','Pay per hour','Energy','Transport','Monthly overheads',service?'Jobs per month':'Batches per month',service?'Sessions booked':index===4?'Stock received':'Units made',service?'Cancelled':'Units lost','Selling price per '+unit,'Target margin (%)'];
+ const entry=i=>field('cv'+i,names[i],defaults[i],i>=5&&i<=7?'1':'.01',i===5||i===6?1:0,i===9?99:i>=5&&i<=7?9999:9999999);
+ root.innerHTML=`<p>Sample figures in rupees, before VAT. Change them to match your ${service?'booking':'batch'}.</p>
+ <div class="cwGrid"><div>
+ <details open><summary>${index<2?'Ingredients and packaging':service?'Direct expenses':'Materials and supplies'} <b id="matSum"></b></summary>
+ <p>Enter the price you paid and how much you used. Use the same unit for both quantities.</p>
+ <div id="materialRows"></div><button class="go" id="addMat">+ Add a cost</button></details>
+ <details><summary>Time and overheads <b id="otherSum"></b></summary><p>Enter costs for this order. Split monthly costs across similar ${service?'jobs':'batches'}. Count each expense once.</p><div class="cwFields">${[0,1,2,3,4,5].map(entry).join('')}</div></details>
+ <details open><summary>${service?'Bookings':'Quantity'} and losses</summary><div class="cwFields">${entry(6)+entry(7)}</div></details>
+ </div><div>
+ <div class="cwFields">${entry(8)+entry(9)}</div>
+ <input id="slidePrice" type="range" aria-label="Adjust selling price" min="0" step="1" max="${defaults[8]*2}" value="${defaults[8]}">
+ <h4>What if…</h4>
+ ${[['Costs rise',10,'%'],[index===5?'Client discount':'Retailer discount',15,'%'],[service?'Unbilled sessions':'Unsold units',Math.min(3,Math.max(1,defaults[6]-defaults[7]-1)),''],[service?'I cover travel':'I cover delivery',350,'Rs']].map(([title,value,suffix],i)=>`<div class="cwScenario"><label><input type="checkbox" id="apply${i}">${title}</label>${field('change'+i,suffix,value,i===2?'1':'.01',0,[999,100,9999,9999999][i])}</div>`).join('')}
+ <p>Cost increases apply to the itemised list. Extra delivery or travel is added once. Unsold stock earns nothing in this estimate and keeps its share of costs.</p>
+ <div id="costSummary" aria-live="polite"></div>
+ <div id="costBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="legend"></div>
+ <div id="costOut"></div><button id="targetPrice" class="go">Use target price</button>
+ <button id="quote" class="btn">Try this price in an invoice →</button>
+ <button id="costReset" class="go">Reset example</button>
+ </div></div>`;
+ const list=el('materialRows');
+ let seq=0;
+ function add([name,price,bought,used,measure]){
+ const r=document.createElement('div'),key='mat'+seq++;
+ r.className='cwMaterial';
+ r.innerHTML=`<div><input aria-label="Cost name" placeholder="Cost name"><select aria-label="Quantity unit">${['g','kg','ml','L','m','pc','lot','hr'].map(u=>'<option>'+u+'</option>').join('')}</select><b></b><button aria-label="Remove cost">×</button></div><div class="cwFields">${field(key+'p','Price paid',price)+field(key+'b','Bought',bought,'.001',.001)+field(key+'u','Used',used,'.001')}</div>`;
+ r.querySelector('input').value=name;r.querySelector('select').value=measure;
+ r.querySelector('button').onclick=()=>{r.remove();update()};
+ list.append(r);return r
  }
- el('costFields').oninput=update;update()
- };
- el('industry').value='1';el('industry').onchange=el('costReset').onclick=loadPreset;loadPreset()
+ rows.forEach(add);
+ el('addMat').onclick=()=>{add(['',0,1,1,'pc']).querySelector('input').focus();update()};
+ if(innerWidth<791)root.querySelector('details').open=false;
+ const slide=el('slidePrice'),price=el('cv8'),quote=el('quote'),target=el('targetPrice');
+ const value=id=>el(id).valueAsNumber;
+ function update(){
+ const changes=[0,1,2,3].map(i=>{
+ const input=el('change'+i);input.disabled=!el('apply'+i).checked;
+ return input.disabled?0:input.valueAsNumber
+ });
+ const [rise,discount,unsold,delivery]=changes;
+ let materials=0;
+ for(const r of list.children){
+ const inputs=[...r.querySelectorAll('input[type=number]')];
+ const [p,b,u]=inputs.map(x=>x.valueAsNumber);
+ const cost=inputs.every(x=>x.validity.valid)?round(p*u/b):NaN;
+ r.querySelector('b').textContent=Number.isFinite(cost)?rs(cost):'—';materials+=cost
+ }
+ const [hours,wage,power,travel,month,runs,made,lost,sell,margin]=defaults.map((_,i)=>value('cv'+i));
+ const overhead=round(month/runs),other=round(hours*wage+power+travel+overhead);
+ set('matSum',Number.isFinite(materials)?rs(materials):'—');set('otherSum',Number.isFinite(other)?rs(other):'—');
+ const units=made-lost,sold=units-unsold;
+ const invalid=root.querySelector('input:invalid');if(invalid?.closest('details'))invalid.closest('details').open=true;
+ quote.disabled=target.disabled=true;quote.textContent='Check your figures';
+ if(invalid||units<=0||sold<0){
+ set('costSummary',invalid?'Check '+(invalid.closest('label')?.textContent.trim()||'the highlighted amount')+'.':units<=0?'Leave at least one usable unit.':'Unsold units exceed the available quantity.');
+ for(const id of ['costOut','legend'])set(id,'');
+ el('costBar').hidden=true;return
+ }
+ if(document.activeElement!==slide){slide.max=Math.max(defaults[8]*2,Math.ceil(sell));slide.value=sell}
+ const direct=round(materials*(1+rise/100)),total=round(direct+other+delivery);
+ const net=round(sell*(1-discount/100)),sales=round(net*sold),profit=round(sales-total);
+ const base=round(sell*units-materials-other),delta=round(profit-base);
+ const needed=sold?Math.ceil(total*100/sold-1e-7)/100:null;
+ const suggested=sold&&discount<100?Math.ceil(total/sold/(1-margin/100)/(1-discount/100)-1e-8):null;
+ const pct=x=>x.toFixed(1)+'%';
+ set('costSummary',(profit<0?'Estimated loss':profit>0?'Estimated profit':'Break-even')+' · '+rs(Math.abs(profit))+(delta?' ('+rs(Math.abs(delta))+(delta>0?' more':' less')+' than the original estimate)':''));
+ const bar=el('costBar');bar.hidden=false;
+ const parts=[direct,other+delivery,Math.max(0,profit)];
+ [...bar.children].forEach((node,i)=>node.style.width=100*parts[i]/(Math.max(total,sales)||1)+'%');
+ set('legend','Itemised costs '+rs(direct)+' · Other costs '+rs(other+delivery)+(profit>0?' · Profit '+rs(profit):''));
+ el('costOut').innerHTML=[['Total cost',rs(total)],['Cost per usable '+unit,rs(total/units)],['Sold at '+rs(net),sold+' of '+units],['Revenue',rs(sales)],['Profit per sold '+unit,sold?rs(profit/sold):'—'],['Profit margin',sales?pct(profit*100/sales):'—'],['Markup on cost',total?pct(profit*100/total):'—'],['Break-even per sale',sold?rs(needed):'—'],['List price for '+margin+'% margin',suggested===null?'—':rs(suggested)]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+ target.disabled=!suggested||suggested>9999999;
+ target.onclick=()=>{price.value=suggested;update()};
+ quote.disabled=!sold||!net;
+ quote.textContent=quote.disabled?'Enter a positive sale to try an invoice':'Try '+sold+' × '+rs(net)+' in an invoice →';
+ quote.onclick=()=>{el('tool').close();use(0,['cost-'+index,label,item,'Sample · '+label,item,sold,net,'',0])}
+ }
+ root.oninput=e=>{if(e.target===slide)price.value=slide.value;update()};
+ el('costReset').onclick=load;update()
+ }
+ el('industry').onchange=load;load()
 }
 el('calc').onclick=costing;
 
