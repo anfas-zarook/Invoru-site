@@ -572,6 +572,8 @@ function use(i,custom){
  .row,header,.step,.tabs{display:flex;align-items:center;justify-content:space-between;gap:9px}
  .fill{flex:1;min-width:0}.stack{display:grid;gap:12px;align-content:start;grid-template-columns:100%}
  header,.foot{background:white;border-bottom:var(--b);padding:9px 18px}
+ .demoExit{display:grid;place-items:center;width:42px;height:42px;padding:0;flex:none;background:#f1f3fb;color:#36415d;font:26px/1 system-ui;border:none}
+ .demoExit:hover{color:var(--v);background:#e6e6ff}
  header svg{width:103px;display:block}small,label{display:block;color:#526073;font-size:13px;font-weight:400}
  strong{font-size:19px}b,button{overflow-wrap:anywhere}
  #screen{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -647,7 +649,7 @@ function use(i,custom){
  function draw(){
  const {total,vat,lines,off}=calc(),due=total-paidAmount;
  const scroll=$('.right .scroll')?.scrollTop||0;
- const head=`<header><span class="desktop">${document.querySelector('.brand svg').outerHTML}</span>${btn('exit','←','text')}<b class="fill">${issued?'Invoice':'New invoice'}</b><span class="badge">Demo mode</span>${issued?btn('exit','Close','text'):btn('save',saved?'Saved ✓':'Save draft','text')}</header>`;
+ const head=`<header><span class="desktop">${document.querySelector('.brand svg').outerHTML}</span>${btn('exit','←','text')}<b class="fill">${issued?'Invoice':'New invoice'}</b><span class="badge">Demo mode</span>${issued?btn('exit','Close','text mobile'):btn('save',saved?'Saved ✓':'Save draft','text')}${btn('exit','×','desktop demoExit')}</header>`;
  if(issued){
  const groups=[lines.filter(r=>state.tax&&r.tax!=='Exempt'),lines.filter(r=>!state.tax||r.tax==='Exempt')].filter(g=>g.length);
  screen.innerHTML=head+`<div class="layout preview"><div class="scroll stack">
@@ -687,7 +689,21 @@ function use(i,custom){
  $('output').textContent=ok?rs(net(temp)):'Check values';$('[data-a="done"]').disabled=!ok;
  }
  function change(){close();saved=false;draw()}
+ // Dismiss only the top dialog when the entire click is on its backdrop.
+ let pressedOutside=null;
+ function backdrop(e){
+   if(mobile.matches)return null;
+   const top=sheet.open?sheet:demo;
+   if(e.target!==top)return null;
+   const box=top.getBoundingClientRect();
+   return e.clientX<box.left||e.clientX>=box.right||e.clientY<box.top||e.clientY>=box.bottom?top:null;
+ }
+ demo.onpointerdown=e=>{pressedOutside=e.button===0?backdrop(e):null};
+ demo.onpointercancel=()=>{pressedOutside=null};
  demo.onclick=e=>{
+ const start=pressedOutside;
+ pressedOutside=null;
+ if(start && e.detail && backdrop(e)===start)return start.close();
  const b=e.target.closest('[data-a]');if(!b)return;
  const [a,x]=b.dataset.a.split(':'),j=Number(x),r=state.rows[j];
  switch(a){
