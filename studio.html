@@ -1,1055 +1,779 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Try Invoru for Sri Lankan small businesses. Build a sample invoice, estimate a selling price and track payments in rupees."><meta name=robots content=noindex><title>Invoru — Invoicing for Sri Lanka’s small businesses</title>
-<link rel=preconnect href="https://fonts.gstatic.com" crossorigin><link rel=stylesheet media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..650&display=swap">
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;--ink:#102342;--violet:#5039ce;--edge:#dce4ef;--gap:max(5vw,(100vw - 1160px)/2);color:var(--ink);background:#fff;letter-spacing:-.018em}
-button,select,input{color:inherit;font:inherit;letter-spacing:inherit}button,a{cursor:pointer;text-decoration:none;background:none;border:none;padding:0;color:inherit;font-weight:500}button:hover,a:hover{color:var(--violet)}button:disabled{cursor:default;opacity:.32}a:focus-visible,button:focus-visible{outline:3px solid #52b7ff;outline-offset:3px}
-nav,.row,.actions,.arrows,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand svg{width:108px;display:block}nav,footer,.wrap{margin-inline:var(--gap)}nav{position:relative;height:82px;font-size:14px;z-index:3;border-bottom:1px solid #8293bc35}.links{display:flex;gap:30px;margin-right:auto;margin-left:42px}.btn{display:inline-flex;align-items:center;gap:13px;background:var(--violet);color:white;padding:11px 19px;border-radius:24px;font-size:15px;transition:.2s}.btn:hover{background:#172444;color:white}.btn:after,.go:after{content:'→';display:inline-block;transition:transform .25s}.btn:hover:after,.go:hover:after{transform:translateX(3px)}nav .btn{font-size:14px;padding:8px 15px}.go{color:var(--violet)}.go:after{margin-left:7px}
-.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(108deg,#f9f9f6 24%,#f8faff 52%,#e9ecff)}.mesh{position:absolute;inset:0 0 0 auto;width:65%;height:100%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 40%)}.hero:before{content:'';position:absolute;z-index:-3;inset:0;background:radial-gradient(ellipse 43% 46% at 102% 42%,#92cbff94,transparent),radial-gradient(ellipse 34% 46% at 82% 80%,#b491ff6b,transparent)}
-main{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;min-height:570px;padding:72px 0 96px}.intro{position:relative;z-index:1}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(47px,4.85vw,69px);line-height:1.065;letter-spacing:-.05em;margin:22px 0 24px}h1 span{color:#5541cc}h2{font-size:clamp(32px,3.35vw,49px)}h3{font-size:28px}p{color:#4c6079;font-size:17px;line-height:1.64;max-width:460px}.intro p{font-size:clamp(17px,1.38vw,20px)}.intro .actions{justify-content:start;margin-top:28px;gap:26px}.kicker{font-size:14px;color:var(--violet);font-weight:550;display:flex;align-items:center;gap:9px}.kicker:before{content:'';width:15px;height:12px;background:repeating-linear-gradient(90deg,#664af6 0 3px,transparent 3px 6px);transform:skew(-20deg)}
-.product{position:relative;display:grid;place-items:center;min-width:0}.bill{background:#fff;border-radius:13px;padding:26px;width:min(82%,378px);box-shadow:0 38px 90px #19296228,0 5px 12px #203c8110;outline:1px solid #3b419508;font-size:14px;font-variant-numeric:tabular-nums}.bill .row{gap:10px}.bill img{width:42px;height:42px;border-radius:9px;object-fit:cover}.merchant{flex:1}.muted,small{color:#657791;font-size:13px}.tag{background:#fff3d8;color:#885309;padding:4px 9px;border-radius:5px;font-size:12px;font-weight:550}.paid{background:#d6f8eb;color:#10624a}.amount{font-size:34px;font-weight:450;letter-spacing:-.045em}.line{border-top:1px solid var(--edge);margin:18px 0}.numbers{display:flex;gap:10px;align-items:center;margin:9px 0 14px}.numbers button,.arrows button{border:1px solid #c9d4e3;border-radius:50%;display:grid;place-items:center;width:32px;height:32px;font-size:19px}.numbers small{margin-left:4px}.bill .btn{width:100%;justify-content:center;border-radius:7px;margin-top:19px;font-size:14px}.bill .btn:after{display:none}.notify{position:absolute;bottom:-48px;right:0;background:#faffffff;border-radius:9px;box-shadow:0 15px 40px #13285628;display:flex;align-items:center;gap:11px;padding:13px 18px;font-size:13px}.check{display:grid;place-items:center;width:32px;height:32px;background:#d7f8ea;color:#086345;border-radius:50%;font-size:18px}.notify small{display:block;font-size:12px}
-section{padding:76px 0}.controls{align-items:end;margin-bottom:28px}.controls h2{max-width:630px}.arrows{gap:9px}.arrows button{width:42px;height:42px;background:white}.arrows button:enabled:hover{border-color:var(--violet)}.rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gap);padding-inline:var(--gap);scrollbar-width:none;overscroll-behavior-inline:contain}.rail::-webkit-scrollbar{display:none}.card{flex:0 0 clamp(302px,26vw,395px);min-width:0;text-align:left;scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;background:#f4f7fb;border-radius:3px;transition:background .3s}.card:focus-visible{outline-offset:-4px}.picture{width:100%;aspect-ratio:1.27;overflow:hidden;position:relative}.picture img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.65,.25,1)}.card:hover img{transform:scale(1.05)}.card:hover{background:#eeedff}.label{display:block;padding:22px 23px 12px;font-weight:400;font-size:21px;letter-spacing:-.035em;line-height:1.28}.card .go{padding:4px 23px 22px;font-size:14px;margin-top:auto}.card small{display:block;margin-bottom:10px;font-weight:500;letter-spacing:0}.indexline{height:2px;background:#e7ebf2;margin-top:25px}.indexline i{display:block;height:100%;background:#5646d9;transition:width .25s}
-.band{background:#101e3a;color:#fff}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}.band p{color:#c9d2e8;margin:18px 0 26px}.band .btn{background:white;color:#302b83}.band h3{font-size:24px}.band details{border-color:#ffffff38}.band summary{font-size:18px}.band details p{font-size:16px;margin-top:0}.band summary:after{color:#b5acff}
-#pricing p{margin-top:16px}.plans{border-top:1px solid var(--edge)}.plans .row{padding:19px 0;border-bottom:1px solid var(--edge);align-items:start}.plans .row div{flex:1}.plans small{display:block;margin-top:6px;font-size:14px}.plans strong{font-weight:550}.plans a{white-space:nowrap}.questions{border-top:1px solid var(--edge)}details{border-bottom:1px solid var(--edge)}summary{cursor:pointer;list-style:none;padding:18px 24px 18px 0;position:relative;font-weight:500}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:0;color:var(--violet)}details[open] summary:after{content:'−'}details p{font-size:15px;margin-bottom:18px}footer{border-top:1px solid var(--edge);padding:32px 0;flex-wrap:wrap;font-size:14px}.menu{display:none}.sheetbox{container-type:inline-size}
-.taxdoc{padding:4cqw 5cqw;font:1.73cqw/1.55 Inter,Arial,sans-serif;color:#0f172a;font-variant-numeric:tabular-nums}
-.taxdoc header,.duo,.amounts div,dialog form{display:flex;align-items:center;justify-content:space-between}.taxdoc header strong{font-size:3.3cqw}.taxdoc header b{background:#eef2ff;padding:.5cqw 1.6cqw;color:#3730a3}
-.duo{align-items:start;padding:1.7cqw 0;border-top:1px solid #e2e8f0;margin-top:1cqw}.duo>div{flex:1}.taxdoc label{display:block;color:#59657e;font-size:1.38cqw;font-weight:600;letter-spacing:.04em}.taxdoc table{width:100%;border-collapse:collapse;text-align:right;font-size:1.48cqw}.taxdoc th{background:#eef2ff;color:#312e81}.taxdoc :is(td,th){padding:1.1cqw .48cqw;border-bottom:1px solid #e2e8f0}.taxdoc :is(td,th):nth-child(2){text-align:left}.amounts{margin:1.5cqw 0 1.6cqw auto;width:49%}.amounts div{padding:.5cqw}.amounts div:last-child{background:#eef2ff;color:#312e81;font-weight:bold;font-size:1.95cqw}.enlarge{color:#4338ca;font-size:14px;padding:18px 0;width:100%}.showcase .sheetbox{cursor:zoom-in}
-dialog{padding:0;border:none;border-radius:12px;width:min(96vw,830px);max-height:92dvh;max-width:96vw}dialog::backdrop{background:#0f172ab5}dialog form{padding:14px 18px;font-size:13px;position:sticky;top:0;background:white;z-index:3}dialog button{color:#4338ca}.pan{overflow:auto}.pan .sheetbox{min-width:695px}
-@keyframes breeze{to{transform:translateY(-18px) scaleY(1.06)}}.mesh g{transform-origin:center;animation:breeze 6s ease-in-out alternate infinite}
-@media(max-width:900px){.links{display:none}.menu{display:block;font-size:22px}.links.open{display:grid;position:absolute;top:100%;background:white;width:100%;margin:0;box-shadow:0 14px 26px #12205018;padding:22px;gap:16px}nav .actions{margin-left:auto}main{gap:12px}.bill{width:96%;padding:20px}.intro .actions{gap:14px;font-size:14px}.pair{gap:5%}}
-@media(max-width:740px){nav{height:68px;gap:12px}.brand svg{width:93px}nav .actions{gap:12px}nav .btn{padding:7px 11px;font-size:13px}.hero{background:linear-gradient(180deg,#f9f9f6 36%,#edf2ff)}main{display:block;padding:42px 0 76px}h1{font-size:clamp(39px,10.8vw,62px);margin:16px 0 18px}.intro p{font-size:16px}.intro .actions{margin-top:21px;gap:18px}.mesh{top:auto;width:122%;height:60%;mask-image:linear-gradient(transparent,#000 30%)}.product{margin-top:45px}.bill{width:min(96%,380px);padding:20px}.notify{bottom:-44px;right:0;padding:10px 14px}.numbers button{width:38px;height:38px}section{padding:48px 0}.controls{align-items:end;gap:9px;margin-bottom:22px}.controls h2{font-size:29px;letter-spacing:-.04em}.arrows{gap:5px}.arrows button{width:35px;height:35px}.card{flex-basis:min(79vw,345px)}.pair{display:block}.pair>div+div{margin-top:28px}footer{font-size:12px}.label{font-size:20px}.plans .row{font-size:14px}dialog{padding:0}}
-@media(max-width:370px){nav .actions>a:first-child{display:none}.intro .actions{gap:10px}.intro .btn{padding:10px 14px}.bill{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-h2 span{color:#748196}#examples h2 span{display:block}.show{background:#f6f9fc}.show h2,#stories h2{max-width:780px;margin-bottom:40px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{isolation:isolate;position:relative;text-align:left;overflow:hidden;height:345px;border-radius:6px;border:1px solid #e3e9f2;background:white}.tile strong,.tile i{position:absolute;top:23px;left:24px;font-size:23px;font-weight:400;line-height:1.14;letter-spacing:-.035em;max-width:70%;z-index:2}.tile i{left:auto;right:15px;top:15px;font:18px/34px Inter,sans-serif;width:34px;text-align:center;background:#f4f5ff;color:#4934ce;border-radius:4px}.tile:hover i,.arrows button:hover:enabled{background:#5139ce;color:white}.tile:before{content:'';position:absolute;inset:0;z-index:-1;transition:transform .7s;background:var(--art)}.tile:hover:before{transform:scale(1.1)}.wide{grid-column:span 2;--art:radial-gradient(ellipse at 96% 60%,#ff9054,transparent 57%),linear-gradient(152deg,#fff 36%,#ffc6cd 63%,#8652fa 94%)}.sales{--art:linear-gradient(160deg,#fff 35%,#ffce97 57%,#c08bf6 76%,#7164f5)}.share{--art:radial-gradient(ellipse at 30% 108%,#57dcc9,transparent 66%)}.tax{--art:conic-gradient(from 60deg at 20% 70%,white,#fdb29b,#b796ff,white 64%)}.collect{--art:radial-gradient(ellipse at 90% 95%,#9083ff,transparent 63%)}.panel,.device{position:absolute;display:grid;gap:10px;width:76%;left:12%;bottom:12%;padding:18px;border-radius:7px;box-shadow:0 9px 36px #1e305328;background:#fff;color:var(--ink);font-size:14px;font-weight:400;transition:translate .45s}.tile:hover .panel,.tile:hover .device{translate:0 -6px}.panel b,.device b{font-weight:550}.panel small,.device small{font-size:11px}.device{width:28%;left:10%;bottom:-7%;border:6px solid #142039;border-radius:23px;z-index:1;padding:20px 12px 34px}.device img{width:100%;height:77px;object-fit:cover;border-radius:4px}.confirm{background:#4939c7;color:white;text-align:center;font-size:11px;padding:6px;border-radius:4px}.preview{width:51%;left:41%;bottom:7%}.lineitem{display:flex;justify-content:space-between;border-top:1px solid #e6eaf4;padding-top:9px;font-size:13px;gap:6px}.bars{display:flex;gap:3px;align-items:end;height:81px}.bars em{background:#7058e7;flex:1;transform-origin:bottom;transition:scale .5s}.sales:hover em:nth-child(odd){scale:1 1.2}.bubble{padding:12px;background:#e2f6eb;border-radius:0 12px 12px;line-height:1.4}.tax .panel{transform:rotate(-6deg)}.ring{height:47px;width:47px;border:7px solid #e4dffe;border-right-color:#5740cb;border-radius:50%}.closeDay{grid-column:1/-1;height:240px;--art:linear-gradient(130deg,#fff 24%,#dedaff 54%,#a6ccff 80%,#8164f4)}.ledger{width:35%;left:60%;bottom:9%}.shift{width:24%;left:39%;z-index:1;bottom:19%}.shift b,.sales .panel b{font-size:22px}.shift .paid{width:fit-content;padding:4px 8px;font-size:12px}
-.banner{background:linear-gradient(90deg,#081735ed,#08173577 52%,#08173510),url(photos/local-cinnamon.svg) center 50%/cover;color:white;margin-block:68px;padding:5%;min-height:335px;border-radius:5px}.banner h2{max-width:520px;margin-bottom:32px}.banner .btn{background:white;color:#3d2bb3}
-#examples .rail{padding:0;gap:clamp(4px,.8vw,12px);height:clamp(260px,34vw,460px);overflow:hidden;touch-action:pan-y;scroll-snap-type:none}.rail .slice{position:relative;overflow:hidden;min-width:0;flex:var(--w) 1 0%;transition:flex-grow .72s cubic-bezier(.22,.72,.16,1);border-radius:5px;background:#0c2037;color:white}.slice img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.91}.slice span{position:absolute;bottom:0;left:0;width:100%;padding:70px 24px 22px;text-align:left;white-space:nowrap;background:linear-gradient(transparent,#0a102cba);font-size:25px;opacity:0;transition:opacity .18s}.slice[aria-pressed=true] span{opacity:1;transition-delay:.33s}.slice:focus-visible{outline-offset:-4px}.storyCaption{margin-top:24px;align-items:start}.storyCaption p{max-width:690px;font-size:18px}.storyCaption b{color:var(--ink);font-weight:500}.storyCaption button,.arrows button,.case button{border-radius:4px;background:#eeefff;border:0;color:#4933c6}.storyCaption button,.case button{padding:10px 15px;white-space:nowrap;font-size:14px}.case summary{display:flex;align-items:center;gap:16px;font-size:19px;font-weight:400}.case summary img{width:36px;height:36px;object-fit:cover;border-radius:4px}.case summary:after{background:#eef0ff;width:30px;text-align:center;line-height:30px}.case summary{padding-right:38px}.case>img{width:100%;height:clamp(220px,32vw,420px);object-fit:cover;border-radius:4px}.case .row{padding:17px 0 25px}.case p{margin:0;max-width:720px}.case[open]>img{animation:op .45s ease-out}@keyframes op{from{opacity:.35;clip-path:inset(0 0 35%)}}
-#stories{border-top:1px solid var(--edge)}.read{display:grid;grid-template-columns:40% 60%;margin-top:30px;background:#f6f8fc}.read>div{padding:10%}.read p{margin:20px 0;font-size:16px}.cover{background:#2a2464;display:grid;place-items:center}.cover div{width:clamp(190px,19vw,265px);aspect-ratio:.74;background:repeating-radial-gradient(circle at 95% 100%,#ff9850 0 2px,transparent 3px 10px) bottom/100% 44% no-repeat,#ffd39f;color:#322451;padding:10%;font:500 clamp(22px,2.4vw,35px)/1.07 Inter,sans-serif;letter-spacing:-.05em;box-shadow:-4px 2px 0 #eeaa70,-12px 21px 32px #0b082666;transform:rotate(-4deg)}.cover small{display:block;color:inherit;font:10px monospace;letter-spacing:0;margin-bottom:22%}.cover span{display:block;margin-top:20%;font-size:19px}#pricing{border-top:1px solid var(--edge)}#tool{width:min(92vw,510px);color:var(--ink)}#toolBody{padding:18px 24px 32px}#toolBody p{margin:12px 0}#toolBody input{width:125px;padding:9px;border:1px solid #ccd3e0}#toolBody label{margin:12px 0}#toolBody output{display:block;font-size:24px;margin-top:20px}
-@media(max-width:900px){.tiles{gap:9px}.tile strong{font-size:19px;left:15px;top:15px}.tile i{right:8px;top:8px}.panel{width:88%;left:6%;padding:12px}.preview{width:55%;left:40%}.device{left:4%;width:34%}.shift{width:29%;left:26%;bottom:7%}.ledger{width:42%;left:55%}.closeDay strong{max-width:30%}}
-@media(max-width:700px){.tiles{grid-template-columns:1fr 1fr}.tile{height:255px}.tile strong{font-size:16px;left:10px;max-width:71%}.tile i{width:23px;line-height:23px;font-size:14px}.wide,.closeDay,.collect{grid-column:span 2}.wide{height:295px}.device{bottom:-8%;font-size:12px;padding:10px 6px 32px;border-width:4px}.panel{font-size:12px;gap:6px;padding:9px}.lineitem{font-size:11px}.tile small{font-size:10px}.collect{height:165px}.collect strong{max-width:33%}.collect .panel{width:54%;left:42%;bottom:9%}.ring{height:31px;width:31px}.bubble{padding:7px;font-size:11px}.shift{left:3%;width:40%;bottom:16%}.ledger{left:41%;width:57%;bottom:10%}.closeDay strong{max-width:85%}.shift b,.sales .panel b{font-size:17px}.banner{margin-block:34px;min-height:265px;padding:30px 22px}.storyCaption,.case .row{align-items:start;flex-direction:column}.storyCaption p{font-size:16px}.slice span{font-size:18px;padding:40px 9px 12px}.case summary{font-size:16px;gap:10px}.read{display:block}.cover div{padding:18px}.read>div{padding:28px 20px}.cover{min-height:315px}.show h2,#stories h2{margin-bottom:24px}#examples h2 span{font-size:21px;margin-top:6px}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Try Invoru for Sri Lankan small businesses. Build a sample invoice, estimate a selling price and track payments in rupees."
+    />
+    <meta name="robots" content="noindex" />
+    <title>Invoru — Invoicing for Sri Lanka’s small businesses</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="
+        this.onload = null;
+        this.media = 'all';
+      "
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..650&display=swap"
+    />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="shared.css" />
+  </head>
+  <body id="top">
+    <header class="glass">
+      <nav>
+        <a class="brand" href="#top"
+          ><svg aria-label="Invoru" role="img" viewBox="0 0 392 100">
+            <path
+              fill="#4338CA"
+              d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"
+            />
+            <path
+              fill="white"
+              d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"
+            />
+            <g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd">
+              <path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z" />
+              <path
+                transform="translate(39 0)"
+                d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"
+              />
+              <path
+                transform="translate(119.5 0)"
+                d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"
+              />
+              <path
+                transform="translate(201 0)"
+                d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"
+              />
+              <path
+                transform="translate(293.5 0)"
+                d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"
+              />
+              <path
+                transform="translate(351.2 0)"
+                d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"
+              />
+            </g></svg
+        ></a>
+        <div class="links">
+          <a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a
+          ><a href="#faq">FAQs</a>
+        </div>
+        <div class="actions">
+          <a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a
+          ><a class="btn" href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a>
+        </div>
+        <button class="menu" aria-expanded="false" aria-label="Navigation">☰</button>
+      </nav>
+    </header>
+    <div class="hero">
+      <svg class="mesh" viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wave" x2="1" y2=".25">
+            <stop stop-color="#fff" />
+            <stop offset=".28" stop-color="#68ddff" />
+            <stop offset=".58" stop-color="#5941ed" />
+            <stop offset=".85" stop-color="#9671f5" />
+            <stop offset="1" stop-color="#ed8dea" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#wave)" id="strands"></g>
+      </svg>
+      <main class="wrap">
+        <div class="intro">
+          <div class="kicker">Free during beta</div>
+          <h1>Invoicing for<br />Sri Lanka’s <br /><span>small businesses.</span></h1>
+          <p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p>
+          <div class="actions">
+            <a class="btn" href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a
+            ><a class="go" href="#examples">Try an example</a>
+          </div>
+        </div>
+        <div class="product" id="product">
+          <div class="bill">
+            <div class="row">
+              <span id="thumb" aria-hidden="true"></span>
+              <div class="merchant">
+                <b id="shop"></b>
+                <div class="muted">Sample invoice · 0042</div>
+              </div>
+              <span class="tag" id="state"></span>
+            </div>
+            <div class="line"></div>
+            <small id="caption">Amount due</small>
+            <div class="amount" id="total" aria-live="polite"></div>
+            <div class="line"></div>
+            <div class="row"><span id="item"></span><b id="cost"></b></div>
+            <div class="numbers">
+              <button id="minus" aria-label="Decrease quantity">−</button><b id="qty"></b
+              ><button id="plus" aria-label="Increase quantity">+</button><small id="unit"></small>
+            </div>
+            <div class="row"><span id="feeName"></span><span id="fee"></span></div>
+            <button class="btn" id="pay"></button>
+          </div>
+          <div class="notify">
+            <span class="check">✓</span>
+            <div><b id="notice"></b><small id="note"></small></div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <section id="features" class="show">
+      <div class="wrap">
+        <h2>From order to payment. <span>Try the sample tools.</span></h2>
+        <div class="tiles">
+          <button class="tile wide" data-action="bill">
+            <strong>Create an invoice</strong><i>↗</i
+            ><span class="device"
+              ><small>New sale</small><b id="miniTotal"></b><span id="miniImg"></span
+              ><span class="confirm">Review invoice</span></span
+            ><span class="panel preview"
+              ><small>Invoice #0042</small><b id="miniShop"></b><span class="lineitem" id="miniLine"></span
+              ><span class="lineitem" id="miniFee"></span><span class="lineitem" id="miniDue"></span
+            ></span>
+          </button>
+          <button class="tile sales" data-action="report">
+            <strong>Monthly sales</strong><i>↗</i
+            ><span class="panel"
+              ><small>Sample sales · LKR</small><b>84,250</b><span class="bars" id="columns"></span
+              ><small>November</small></span
+            >
+          </button>
+          <button class="tile share" data-action="share">
+            <strong>WhatsApp preview</strong><i>↗</i
+            ><span class="panel"
+              ><small>Message preview</small><span class="bubble" id="miniText"></span
+            ></span>
+          </button>
+          <button class="tile tax" data-action="tax">
+            <strong>View a tax invoice</strong><i>↗</i
+            ><span class="panel"
+              ><small>SAMPLE TAX INVOICE</small><b>Kandy Hardware</b
+              ><span class="lineitem">Net　 54,100.00</span><span class="lineitem">VAT　 9,738.00</span
+              ><span class="lineitem">Rs 63,838.00</span></span
+            >
+          </button>
+          <button class="tile collect" data-action="payment">
+            <strong>See who’s paid</strong><i>↗</i
+            ><span class="panel"
+              ><small>Invoice #0042</small><b id="miniStatus"></b
+              ><span class="lineitem" id="miniBalance"></span><span class="ring"></span
+            ></span>
+          </button>
+          <button class="tile closeDay" data-action="close">
+            <strong>Check the till</strong><i>↗</i
+            ><span class="panel shift"
+              ><small>Cash in drawer</small><b>Rs 48,250</b><span class="paid">✓ Matches</span></span
+            ><span class="panel ledger"
+              ><small>Example shift · Galle</small><span class="lineitem">Opening float <b>5,000</b></span
+              ><span class="lineitem">Cash sales <b>43,250</b></span
+              ><span class="lineitem">Expected <b>48,250</b></span></span
+            >
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="wrap banner">
+      <h2>What do you sell?</h2>
+      <a class="btn" href="#examples">Choose a sample order</a>
+    </section>
+    <div id="flowTrack">
+      <div class="flowGroup">
+        <section id="day" aria-labelledby="flowTitle">
+          <div class="flowIntro">
+            <h2 id="flowTitle">One invoice. <span>Four records to follow.</span></h2>
+            <p>See how a print order appears in your records.</p>
+          </div>
+          <div class="flowStage">
+            <div class="flowBill">
+              <div><b>Hill Country Print</b><small>Sample #0043</small></div>
+              <small>12 Dec · Billed to Nimal Stores</small>
+              <div>500 product labels <span>Rs 10,000</span></div>
+              <div>VAT (18%) <span>Rs 1,800</span></div>
+              <div><b>Invoice total</b><b>Rs 11,800</b></div>
+            </div>
+            <div class="flowMap">
+              <svg class="flowLines" viewBox="0 0 800 120" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M400 0 C400 62 100 40 100 120" pathLength="100" />
+                <path d="M400 0 C400 62 300 40 300 120" pathLength="100" />
+                <path d="M400 0 C400 62 500 40 500 120" pathLength="100" />
+                <path d="M400 0 C400 62 700 40 700 120" pathLength="100" />
+                <path class="pulse" pathLength="100" d="M400 0 C400 62 100 40 100 120" />
+              </svg>
+              <div class="flowTabs" role="group" aria-label="Invoice records">
+                <button type="button" aria-controls="flowInfo" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8M8 12h6" /></svg
+                  >Sales</button
+                ><button type="button" aria-controls="flowInfo" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM2 10h20M6 15h4" /></svg
+                  >Payments</button
+                ><button type="button" aria-controls="flowInfo" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 21v-2a7 6 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0" /></svg
+                  >Balance</button
+                ><button type="button" aria-controls="flowInfo" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 3v18h16M9 16v-5M14 16V5M19 16V8" /></svg
+                  >VAT report
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flowDetail">
+            <div id="flowInfo" aria-live="polite" aria-atomic="true">
+              <strong>Rs 11,800 billed</strong>
+              <p>
+                The December sales list shows the full invoice amount, even while part of the bill is unpaid.
+              </p>
+            </div>
+            <div class="flowArrows">
+              <button type="button" aria-label="Previous record">←</button
+              ><button type="button" aria-label="Next record">→</button>
+            </div>
+          </div>
+        </section>
+        <div class="flowNote">Sample transaction · VAT-registered seller</div>
+      </div>
+    </div>
+    <section id="examples" class="wrap">
+      <div class="controls">
+        <h2>Try an invoice <span>for your kind of work.</span></h2>
+        <div class="arrows">
+          <button aria-label="Previous business" id="back">←</button
+          ><button aria-label="Next business" id="next">→</button>
+        </div>
+      </div>
+      <p class="examplesNote">
+        The names, orders and prices here are illustrative. Try changing an item or recording a payment.
+      </p>
+      <select id="tradeChoice" aria-label="Choose a business"></select>
+      <div class="phoneCards" role="region" aria-label="Swipe through sample businesses"></div>
+      <div class="rail" aria-label="Sample businesses"></div>
+      <div class="row storyCaption">
+        <p aria-live="polite" id="storyCopy"></p>
+        <button class="go" id="tryIt" aria-haspopup="dialog">Try this invoice</button>
+      </div>
+    </section>
 
-#cases{border-top:1px solid var(--edge)}.folio{border-bottom:1px solid var(--edge);overflow-anchor:none}.folioHead,.folioToggle,.factsRow{display:flex;align-items:center;gap:15px}.folioHead{padding:16px 0;min-height:74px}.folioToggle{flex:1;text-align:left;font-size:18px;line-height:1.35;font-weight:450}.folioToggle img{width:34px;height:34px;border-radius:5px;object-fit:cover}.folioToggle:after{content:'+';margin-left:auto;flex:none;background:#efefff;color:#4934cb;width:32px;text-align:center;font:22px/32px Inter,sans-serif;border-radius:4px}.folioToggle[aria-expanded=true]:after{display:none}.folioToggle[aria-expanded=true]{cursor:default;color:var(--ink)}.folioToggle[aria-expanded=true]+button{display:block}.billLink{display:none;color:#382da7;border:1px solid #c6cae1;padding:8px 13px;border-radius:4px;font-size:14px;white-space:nowrap}.folioPanel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.65,0,.35,1),visibility 0s .5s}.folioPanel.open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}.inside{overflow:hidden;min-height:0}.inside>img{width:100%;aspect-ratio:2.34;object-fit:cover;border-radius:6px;display:block;transform:scale(1.045);transition:transform .7s ease}.open .inside>img{transform:none}.factsRow{align-items:start;justify-content:space-between;padding:22px 0 30px}.factsRow div{display:grid;font-size:14px;color:#61708a}.factsRow b{color:var(--ink);font-size:18px;font-weight:500}.factsRow p{font-size:15px;max-width:48%}.phoneCards,.inside .billLink{display:none}
-@media(max-width:700px){
-#examples .rail,#examples .storyCaption,#examples .arrows{display:none}#examples h2 span{font-size:inherit}#examples{--gutter:var(--gap);padding-bottom:32px}
-.phoneCards{display:flex;gap:9px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
-.phoneCards::-webkit-scrollbar{display:none}.mobileCard{scroll-snap-align:center;flex:0 0 100%;min-width:0;overflow:hidden;position:relative}.mobileCard .visual{position:relative;display:block;width:100%;aspect-ratio:336/350;overflow:hidden;border-radius:6px;transform:translateX(calc(var(--p,0) * -7px)) scale(calc(1 - var(--d,0) * .05));background:#18253f;will-change:transform;color:white}
-.visual img{width:calc(100% + 68px);height:100%;position:absolute;top:0;left:-34px;object-fit:cover;transform:translateX(calc(var(--p,0) * -32px));will-change:transform}.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b122214,#0c173139 52%,#060e24bd)}
-.visual svg{position:absolute;width:29%;height:29%;top:34%;left:35.5%;z-index:1;filter:drop-shadow(0 2px 12px #141a3050)}.visual b{position:absolute;left:20px;bottom:18px;font-size:24px;letter-spacing:-.045em;z-index:1}.mobileCard p,.mobileCard .go{opacity:calc(1 - var(--d,0));transform:translateX(calc(var(--p,0) * 36px));font-size:16px;line-height:1.4;color:var(--ink);margin-top:16px}.mobileCard .go{color:var(--violet);transform:translateX(calc(var(--p,0) * 58px));margin:13px 0 6px;padding:5px 0}.mobileCard:focus-within .go{opacity:1}.folioHead{padding:13px 0;min-height:62px}.folioToggle{font-size:16px;gap:11px}.folioToggle img{width:30px;height:30px}.folioHead .billLink,.folioToggle[aria-expanded=true]+button{display:none}.folioToggle[aria-expanded=true]:after{display:block;content:'✓';font-size:16px}.inside>img{aspect-ratio:1.66}.inside .billLink{display:inline-block;margin-bottom:20px;width:100%;padding:11px}.factsRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0}.factsRow p{grid-column:span 2;max-width:none;line-height:1.5}.factsRow b{font-size:17px}.factsRow div{font-size:13px}.folioPanel{scroll-margin:0}.mobileCard .visual:focus-visible{outline-offset:-4px}
-}
-@media(prefers-reduced-motion:reduce){.mobileCard .visual,.visual img,.mobileCard p,.mobileCard .go{transform:none!important;opacity:1!important}}
-
-@media(max-width:700px){
-#cases{isolation:isolate;background:white;overflow:visible}
-#stories{overflow:visible}
-.folio{position:sticky;top:calc(8px + 16px * var(--order));background:#fff;z-index:var(--order);overflow-anchor:auto;border-top:1px solid #e3e9f3;border-bottom:0}
-.folioHead{min-height:65px;padding-block:16px}
-.folioToggle:disabled{cursor:default;opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
-.folioToggle[aria-expanded=true]:after,.folioToggle:after{display:none}
-.folioPanel,.folioPanel.open{display:block;visibility:visible;transition:none}
-.inside>img,.open .inside>img{transform:none;transition:none;aspect-ratio:2.32}
-.factsRow{gap:8px;padding-block:16px}
-.factsRow p{font-size:14px}
-.inside .billLink{width:auto;padding:9px 13px;margin-bottom:28px}
-.phoneCards{overflow-y:hidden;touch-action:pan-x pan-y pinch-zoom;scroll-behavior:auto}
-.mobileCard{contain:layout style;scroll-snap-align:center;overflow:clip}
-.mobileCard .visual,.mobileCard .visual img,.mobileCard p,.mobileCard .go{will-change:auto;transition:none;transform:none;opacity:1}
-.mobileCard .visual svg{filter:none}
-
-
-
-.mesh g{animation:none}
-}
-
-@supports (animation-timeline:view(inline)){
-@media(max-width:700px) and (prefers-reduced-motion:no-preference){
-.mobileCard{view-timeline-name:--business;view-timeline-axis:inline}
-.mobileCard .visual,.mobileCard .visual img,.mobileCard p,.mobileCard .go{animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--business;animation-range:cover 0% cover 100%}
-.mobileCard .visual{animation-name:slideScale}
-.mobileCard .visual img{animation-name:slidePhoto}
-.mobileCard p,.mobileCard .go{animation-name:slideCopy}
-@keyframes slideScale{0%{transform:translate3d(-6px,0,0) scale(.95)}49%,51%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(6px,0,0) scale(.95)}}
-@keyframes slidePhoto{0%{transform:translate3d(-28px,0,0)}50%{transform:translate3d(0,0,0)}100%{transform:translate3d(28px,0,0)}}
-@keyframes slideCopy{0%{opacity:0;transform:translate3d(36px,0,0)}46%,54%{opacity:1;transform:translate3d(0,0,0)}100%{opacity:0;transform:translate3d(-36px,0,0)}}
-}}
-
-
-.priceIntro,.priceDeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.priceIntro{grid-template-columns:1fr auto;align-items:end;margin-bottom:34px}
-.priceIntro .btn{margin-bottom:5px}
-#pricing .priceIntro p{max-width:570px}
-.plan{display:flex;flex-direction:column;background:white;border:1px solid #dce4ef;border-radius:10px;padding:clamp(24px,3vw,42px);box-shadow:0 7px 22px #14264a08}
-.plan h3{font-weight:500;font-size:25px;color:#4230bc}.plan.pro{background:linear-gradient(150deg,#1b2653,#181c3c 75%);color:#fff;border-color:#242750;position:relative;overflow:hidden}.plan.pro:before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(100deg,#64daef,#8066ff,#ea98e2)}
-.plan.pro h3{color:#c5c2ff}#pricing .plan p{font-size:16px;line-height:1.5;min-height:3em;margin:10px 0 0}.plan.pro p,.pro .rate span{color:#c7d2ef}
-.rate{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap;font-weight:400;font-size:clamp(32px,3vw,43px);letter-spacing:-.045em;line-height:1.2;margin:26px 0;border-bottom:1px solid #dce4ef;padding-bottom:24px}.pro .rate{border-color:#ffffff30}.rate span{font-size:14px;font-weight:400;letter-spacing:0;color:#526582}.plan h4{margin:0;font-size:15px;font-weight:600}.plan ul{list-style:none;padding:0;margin:15px 0 0;display:grid;gap:12px;font-size:15px;line-height:1.5}.plan li{display:flex;gap:11px}.plan li:before{content:'✓';font-weight:600;color:#5740d0}.pro li:before{color:#7de6d6}#pricing .priceNote{max-width:none;font-size:14px}
-@media(max-width:700px){
-.priceIntro,.priceDeck{grid-template-columns:minmax(0,1fr);gap:16px}.priceIntro .btn{justify-self:start}.priceIntro{margin-bottom:20px}#pricing .plan p{min-height:0}.rate{margin:20px 0;padding-bottom:19px}.plan{padding:23px}
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile:not(.wide):not(.closeDay){display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;grid-column:auto;height:auto;min-height:252px;padding:14px 10px 22px;gap:20px}
-.tile:not(.wide):not(.closeDay) strong{position:static;max-width:none;padding-right:22px;font-size:clamp(15px,4vw,18px);line-height:1.22;overflow-wrap:break-word}
-.tile:not(.wide):not(.closeDay) .panel{position:relative;inset:auto;width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px;font-size:12px;overflow-wrap:anywhere}
-.tile.tax .panel{transform:rotate(-2deg)}.tile .bars{gap:2px;height:62px}.tile.sales .panel b{font-size:18px}.tile.collect .ring{width:34px;height:34px}.tile i{top:10px;right:7px}.tile .lineitem{font-variant-numeric:tabular-nums}.wide,.closeDay{grid-column:1/-1}.tile .preview,.tile .device,.tile .ledger,.tile .shift{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}.tile .ledger{width:55%;left:43%}.tile .shift{left:3%;width:37%}.tile .shift b{font-size:15px}.tile.closeDay{height:248px}.tile.wide{height:296px}.tile .preview{bottom:6%}.tile .device{bottom:-6%}.tile .confirm{padding-inline:3px}
-}
-@media(max-width:365px){.tiles{gap:7px}.tile:not(.wide):not(.closeDay){padding:12px 7px 18px}.tile:not(.wide):not(.closeDay) .panel{padding:8px}.tile .lineitem{font-size:10px}.tile .ledger .lineitem{flex-wrap:wrap}.tile .bars{gap:1px}.tile .device{padding-inline:4px}.tile .device img{height:62px}.tile .device b{font-size:11px}.tile .bubble{padding:5px}.tile.closeDay{height:268px}}
-@media(max-width:319px){.tile:not(.wide):not(.closeDay){grid-column:1/-1;min-height:210px}}
-
-html{--bar:82px;scroll-padding-top:calc(var(--bar) + 14px)}
-body,#cases,.folio,footer{background:#f9f9f6}
-.glass{position:sticky;top:0;z-index:100;background:#f9f9f6;box-shadow:0 1px 0 #14254717}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-.glass{background:rgba(250,250,248,.8);-webkit-backdrop-filter:blur(14px) saturate(135%);backdrop-filter:blur(14px) saturate(135%)}}
-nav{height:var(--bar);border:0}
-footer{display:block;margin:0;padding:0}
-.footInner,.legal{margin-inline:var(--gap)}
-.footInner{padding-top:36px}
-.footInner p{margin:12px 0;color:#52627a;font-size:16px}
-.footLinks,.legal{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
-.footLinks{font-size:15px}
-.street{display:block;width:min(100%,960px);height:auto;margin:16px auto 0;mix-blend-mode:multiply}
-.legal{padding:18px 0 28px;color:#465571}
-.legal span{margin-right:auto}
-@media(min-width:961px){.street{mask-image:linear-gradient(to right,transparent,black 7% 93%,transparent)}.footInner{text-align:center}.footLinks{justify-content:center}.footInner .brand{display:inline-flex}}
-@media(max-width:900px){html{--bar:68px}.links.open{max-height:calc(100dvh - var(--bar));overflow:auto;left:0}}
-@media(max-width:700px){.folio{top:calc(var(--bar) + 16px * var(--order))}.legal{gap:12px 16px}.legal a:last-child{flex-basis:100%}.footLinks{gap:18px}.footInner p{font-size:14px}}
-@media(prefers-reduced-transparency:reduce){.glass{background:#f9f9f6;backdrop-filter:none;-webkit-backdrop-filter:none}}
-
-.footInner{display:grid;justify-items:center;text-align:center}
-.footInner p{margin:12px auto}
-.footLinks{justify-content:center}
-.town{position:relative;width:min(100%,1160px);margin:12px auto 0;aspect-ratio:3/1;mix-blend-mode:multiply;overflow:hidden}
-.town .street,.town svg{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;mask-image:none}
-.town svg{pointer-events:none}
-@media(min-width:961px){.town{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}}
-.postmark{display:flex;align-items:center;justify-content:center;gap:12px;color:#485675;font-size:14px;margin-top:6px}
-.postmark button{font:inherit;color:#5039ce;border:1px solid #dedfe9;background:transparent;min-height:40px;padding:6px 12px;border-radius:20px;cursor:pointer}
-.postmark button:hover{background:#ecebff}
-.town .air{animation:valley 12s ease-in-out infinite alternate}
-.town .steam{animation:kettle 3.2s ease-out infinite}
-.town .birds{animation:glide 17s linear infinite}
-.town .water{animation:glitter 3.6s ease-in-out infinite alternate}
-.town .light{animation:lamp 4s ease-in-out infinite alternate}
-@keyframes valley{from{transform:translateX(-90px);opacity:.45}to{transform:translateX(84px);opacity:.95}}
-@keyframes kettle{0%{opacity:0}30%{opacity:.96}100%{opacity:0;transform:translate(15px,-42px)}}
-@keyframes glide{0%{transform:translate(-155px,23px);opacity:0}12%,82%{opacity:1}50%{transform:translate(0,-7px)}100%{transform:translate(206px,4px);opacity:0}}
-@keyframes glitter{from{opacity:.18;transform:translateX(-10px)}to{opacity:1;transform:translateX(12px)}}
-@keyframes lamp{from{opacity:.18}to{opacity:.82}}
-.town.offscreen svg *,.town.paused svg *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.town svg,.postmark button{display:none}}
-
-
-.town .rail{animation:crossing 17s linear infinite -5s;transform-origin:738px 207px}
-
-@keyframes crossing{
- 0%{transform:translate(270px,-12px) scale(.8) rotate(2deg)}
- 39%{transform:translate(0,-6px)}
- 67%{transform:translate(-196px,5px) rotate(-2deg)}
- 100%{transform:translate(-417px,27px) rotate(-5deg)}
-}
-.town .beam{animation:sweep 6s ease-in-out infinite;transform-origin:659px 63px}
-@keyframes sweep{0%,100%{transform:scaleX(.03);opacity:.2}50%{transform:scaleX(1);opacity:.95}}
-.town .sprig{transform-origin:0 0;animation:breeze 4.8s ease-in-out infinite alternate}
-@keyframes breeze{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
-.town .swell{animation:surf 4s ease-out infinite}
-@keyframes surf{0%{opacity:0;transform:translate(20px,-7px)}45%{opacity:1}100%{opacity:0;transform:translate(-18px,7px)}}
-.town .lotus{animation:floatLotus 6s ease-in-out infinite alternate}
-@keyframes floatLotus{from{transform:translate(-13px,-2px)}to{transform:translate(18px,2px)}}
-.town .ringlet{animation:ripple 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ripple{from{transform:scale(.2);opacity:1}to{transform:scale(1.55);opacity:0}}
-.town .birds{opacity:.7}
-.town .passenger{width:100%;height:100%}
-@media(prefers-reduced-motion:reduce){.town:has(.rail) svg{display:block}.town svg *{animation:none!important}.town .birds,.town .steam,.town .air,.town .light{display:none}}
-.town.lite :is(.birds,.ringlet,.air,.light){display:none}
-@media(min-width:741px){
-  #faq{display:block;padding-block:44px 36px}
-  #faq details p{max-width:74ch;margin-top:0}
-}
-
-#faq .answers{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;border-top:1px solid var(--edge)}
-#faq summary{transition:color .18s}
-#faq summary:hover,#faq details[open] summary,.examplesNote a,#photoInfo a,#faq a{color:var(--violet)}
-#faq details p{margin:0 0 18px;line-height:1.6}
-.examplesNote,#photoInfo{font-size:14px;color:#4a5a72}
-.examplesNote{margin-top:18px}.examplesNote a{display:inline-block;white-space:nowrap;padding-block:6px;text-decoration:underline;text-underline-offset:3px}
-#photoInfo{margin:16px var(--gap) 0}
-#photoInfo ul{padding-left:20px;line-height:1.95}
-#photoInfo summary{padding:12px 24px 12px 0}
-@media(max-width:740px){#faq .answers{grid-template-columns:1fr}.banner{background-image:linear-gradient(90deg,#081735dd,#08173555),url(photos/local-cinnamon.svg)}}
-@media(prefers-reduced-motion:no-preference){#faq details[open] p{animation:showAnswer .22s ease-out}@keyframes showAnswer{from{transform:translateY(-4px);opacity:0}}}
-
-#thumb{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#eeedff;color:#4938bd;font-weight:600;font-size:15px}
-#miniImg{display:grid;align-items:center;min-height:66px;padding:5px;border-block:1px solid #e6e6ee;font-size:12px;line-height:1.4}
-#stories h2{margin-bottom:24px}
-.tradeDesk{padding:20px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 40px;align-items:center}
-.tradeDesk p{font-size:16px;line-height:1.55;margin:0;grid-row:span 2}
-.folioToggle img{flex-shrink:0}
-.folioToggle:not(:disabled):hover{color:var(--violet)}
-#stories .tradeResult{margin-top:0;padding-top:8px}
-#stories .inside>img{max-height:420px}
-@media(max-width:700px){#stories .tradeDesk{display:block;padding:14px 0 20px}#stories .tradeDesk p{margin:0 0 14px;font-size:14px}#stories .tradeResult{margin-top:14px}#stories .folio:focus-within{scroll-margin-top:calc(var(--bar) + 70px)}}
-
-.tradeInputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
-.tradeInputs label{font-size:14px;line-height:1.3}
-.tradeInputs input,#tradeChoice{border:1px solid #cdd4e3;background:white;color:#152949;border-radius:5px;font:inherit;font-size:16px;padding:10px}
-.tradeInputs input{width:100%;min-width:0;display:block;margin-top:7px}
-.tradeResult{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #d9deec;margin-top:22px;padding-top:14px}
-.tradeResult output{font-size:clamp(18px,1.7vw,24px);font-weight:500;overflow-wrap:anywhere}
-.tradeResult button{color:#4836bb;padding:10px}
-#tradeChoice{max-width:100%;margin:0 0 18px}
-#examples .rail{gap:clamp(3px,.45vw,7px)}
-#examples .slice img[src$="sapphire.svg"],.visual img[src$="sapphire.svg"]{object-fit:contain;background:white}
-#examples .slice:not([aria-pressed=true]) img{object-fit:cover}
-#examples .slice img[src$="loom.svg"]{object-position:50% 36%}
-.visual:has(img[src$="sapphire.svg"]) svg{display:none}
-@media(max-width:800px){.tradeDesk{grid-template-columns:minmax(0,1fr);gap:18px}.tradeInputs{gap:8px}.tradeInputs label{font-size:13px}.tradeInputs input{padding:10px 6px}.tradeDesk p{font-size:15px}#tradeChoice{width:100%}}
-
-#cases [hidden]{display:none!important}
-#cases .folio{overflow-anchor:auto}
-#cases .folioHead{min-height:72px;padding:16px 0}
-#cases .folioToggle{letter-spacing:-.02em;font-size:clamp(17px,1.55vw,21px);font-weight:400}
-#cases .folioToggle img{width:40px;height:40px;border-radius:5px}
-#cases .folioToggle:after{width:40px;line-height:40px;font-size:20px}
-#cases .inside>img{aspect-ratio:2.32;max-height:none;transform:none;transition:none}
-#cases .tradeDesk{display:flex;align-items:center;gap:3%;padding:20px 0 26px}
-#cases .figures,#cases .tradeInputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:16px;color:#516079}
-#cases .figures b{color:#102342;font-weight:550}
-#cases .tradeResult{padding:0;border:0;gap:6px;flex-wrap:wrap}
-#cases output{font-size:16px;font-weight:500}
-#cases .calcHint{margin:0 0 18px;font-size:15px}
-#cases .billLink{padding:9px 16px;font-weight:500;border-color:#b6b1dc}
-@media(min-width:701px){
- #cases .folioPanel{display:block;max-height:0;overflow:clip;visibility:hidden;transition:max-height .5s cubic-bezier(.65,0,.35,1),visibility 0s .5s}
- #cases .folioPanel.open{visibility:visible;max-height:var(--panel-height);transition-delay:0s}
- #cases .folioPanel .inside{overflow:visible}
- #cases .editPhone{display:none}
- #cases .folioToggle[aria-expanded=true]+.editTop{display:block}
- #cases .editing .tradeResult{display:grid;justify-items:end}
-}
-@media(max-width:700px){
- #cases .folio{position:sticky;top:calc(var(--bar) + var(--order)*48px);top:min(calc(var(--bar) + var(--order)*48px),calc(100svh - var(--story-height,0px) - 4px));background:#f9f9f6}
- #cases .folioToggle{font-size:18px;align-items:flex-start;gap:15px}
- #cases .editTop{display:none}
- #cases .tradeDesk{display:block;padding:18px 0}
- #cases .figures{display:flex;flex-direction:column;align-items:start;gap:12px}
- #cases .tradeInputs{gap:8px}
- #cases .tradeResult{margin-top:14px}
- #cases .editPhone{display:inline-block;width:auto;margin-bottom:24px}
- #cases .folioToggle{line-height:1.23;gap:16px}
- #cases .editPhone{min-height:44px}
-
-}
-
-@media(prefers-reduced-motion:reduce){#cases .folioPanel{transition:none}#cases .folio{position:relative;top:auto}}
-@media(any-pointer:coarse) and (prefers-reduced-transparency:no-preference){.glass{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(250,250,248,.93)}}
-@media(min-width:781px){
- #tryIt{touch-action:manipulation}
- html.invoice-open #strands{animation-play-state:paused!important}
- @supports(scrollbar-gutter:stable){html{scrollbar-gutter:stable}}
-}
-#tool:has(#costing){width:min(94vw,640px)}
-#toolBody #costFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#toolBody #costing label{display:flex;flex-direction:column;align-items:stretch;justify-content:end;gap:5px;margin:0;font-size:13px;color:#374663}
-#toolBody #costing :is(input,select){width:100%;min-width:0;padding:9px;border:1px solid #bcc7da;border-radius:6px;background:white;font:16px Inter,system-ui;color:var(--ink)}
-#costing p,#costing summary{font-size:14px;line-height:1.5}
-#costing summary{cursor:pointer;color:var(--violet)}
-#costOut{background:#eef2ff;border-radius:8px;padding:14px;margin:15px 0;font-size:14px}
-#costOut .row{gap:8px;margin:4px 0;justify-content:space-between;flex-wrap:wrap}
-#costOut .row:last-child{color:#4338ca;border-top:1px solid #d0d7f5;padding-top:9px}
-#costReset{display:block;margin-top:12px}
-#quote:disabled{opacity:.5;cursor:default}
-#tool form{z-index:3}
-@media(max-width:550px){#toolBody #costFields{grid-template-columns:repeat(2,minmax(0,1fr))}#toolBody:has(#costing){padding:14px}}
-:focus-visible{outline:3px solid #6957df;outline-offset:3px}
-.town .frond{transform-origin:-8px -121px;animation:swayLeaf 6s ease-in-out infinite alternate}
-.town .bob{animation:boatBob 4s ease-in-out infinite alternate}
-.town .spark{animation:gemShine 3s ease-in-out infinite}
-.town .hillTrain{animation:hillRide 19s linear infinite}
-@keyframes hillRide{from{transform:translateX(-468px)}to{transform:translateX(514px)}}
-@keyframes gemShine{0%,65%,100%{opacity:.05}78%{opacity:1}}
-@keyframes boatBob{to{transform:translate(12px,-6px) rotate(2deg)}}
-@keyframes swayLeaf{to{transform:rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.town.illustrated svg{display:block}.town.illustrated svg *{animation:none!important}}
-#cases .inside>img[data-photo="photos/kandyan-bride.jpg"]{object-position:50% 16%}
-#day{text-align:center;background:linear-gradient(#f6f9fd,white 28%);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--edge);scroll-margin-top:60px}
-#day h2{margin:0 5%}#day h2 span{display:block}
-#day p{font-size:16px;line-height:1.5;color:#50627a;margin:10px auto 0;max-width:440px}
-#day .flowIntro p{width:90%}
-.flowStage{padding-top:32px;background:radial-gradient(ellipse 22% 41% at 50% 60%,#ffe2bc,transparent),radial-gradient(ellipse 56% 59% at 50% 60%,#cbcaff,#e2f2ff 60%,transparent)}
-.flowBill{width:min(330px,86%);margin:auto;background:white;box-shadow:0 10px 30px #26376e14,0 0 0 1px #1324540d;border-radius:9px;padding:18px 20px;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
-.flowBill div{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
-.flowBill b{font-size:17px;font-weight:550;letter-spacing:-.03em}
-#day small{color:#586981;font-size:12px}
-.flowBill div:first-child{margin-top:0}
-.flowBill div:last-child{border-top:1px dashed #cfd9e6;padding-top:10px}
-.flowMap{max-width:820px;width:96%;margin:auto}
-.flowLines{display:block;width:100%;height:clamp(78px,10vw,122px);overflow:visible}
-.flowLines path{fill:none;stroke:#9bb4d7;vector-effect:non-scaling-stroke}
-.flowLines .current{stroke:#7466e5;stroke-width:2}
-.flowLines .pulse{stroke:var(--violet);stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 24.9;animation:flowTravel 1.1s linear infinite}
-@keyframes flowTravel{to{stroke-dashoffset:-25}}
-#day.asleep .pulse,html.invoice-open .pulse{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.flowLines .pulse{display:none}}
-.flowTabs{display:grid;grid-template-columns:repeat(4,1fr)}
-.flowTabs button{font-size:clamp(12px,2.8vw,15px);color:#445774}
-.flowTabs svg{width:46px;height:46px;display:block;margin:0 auto 8px;border-radius:10px;background:white;border:1px solid var(--edge);padding:10px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.flowTabs button[aria-pressed=true],.flowTabs button:hover{color:var(--violet)}
-.flowTabs button[aria-pressed=true] svg{background:var(--violet);color:white;border-color:transparent;box-shadow:0 5px 16px #4338ca26}
-.flowDetail{width:90%;max-width:550px;margin:26px auto 0;text-align:left;border-top:1px solid var(--edge);position:relative;padding-top:18px}
-.flowDetail strong{display:block;padding-right:94px;font-size:clamp(19px,5.6vw,28px);font-weight:450;letter-spacing:-.04em;line-height:44px}
-#day .flowDetail p{max-width:none;margin:6px 0 12px;min-height:4.5em}
-.flowArrows{position:absolute;right:0;top:18px;display:flex;gap:6px}
-.flowArrows button{width:44px;height:44px;font-size:21px;color:var(--violet);background:#eeefff;border-radius:4px}
-.flowArrows button:hover{background:#dedfff}
-@media(max-width:520px){#day p{font-size:15px}.flowStage{padding-top:22px}.flowDetail{margin-top:19px}#day .flowDetail p{min-height:4.5em}.flowBill{padding:15px}.flowBill b{font-size:16px}#day h2{font-size:clamp(26px,7.7vw,33px)}}
-
-#flowTrack{position:relative;background:#fff;overflow-anchor:none}
-#flowTrack.tracking .flowGroup{position:sticky;top:var(--pin);min-height:var(--screen);min-height:max(var(--screen),calc(100dvh - var(--pin)));display:flex;flex-direction:column}
-.flowGroup{border-bottom:1px solid var(--edge);background:linear-gradient(white 80%,#f6f9fd)}
-.flowGroup #day{border:0;padding-bottom:0}
-.flowNote{font-size:12px;color:#586981;width:90%;max-width:550px;margin:auto;min-height:44px;display:flex;align-items:center;flex:1}
-#flowTrack.tracking #day{min-height:calc(var(--screen) - 45px);justify-content:space-evenly}
-#flowTrack .flowGroup #flowInfo p{margin-bottom:0}
-#flowTrack .flowGroup #day .flowDetail{margin-inline:auto}
-#flowTrack .flowGroup #day{background:linear-gradient(#f6f9fd,transparent 28%)}
-#flowTrack .flowGroup{overflow-anchor:none}
-#examples{padding-top:clamp(24px,3vw,44px)}
-#flowTrack.tracking::after{content:"";display:block;height:var(--travel)}
-#flowTrack.tracking #day{scroll-margin-top:0;display:flex;flex-direction:column}
-#flowTrack.tracking #day>*{flex:none}
-#flowTrack.tracking .flowDetail{margin-inline:auto}
-#flowTrack #day .flowLines{height:var(--line-height)}
-
-.flowTabs button{position:relative;padding-bottom:9px}
-.flowTabs button:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:2px;background:#e1e6f3}
-.flowTabs button.reached:after{background:#9386ef}
-.flowTabs button[aria-pressed=true]:after{background:var(--violet)}
-#day .flowDetail{margin-top:13px;border-top:none;padding-top:0}
-#day .flowArrows{top:0}
-#day #flowInfo p{min-height:4.5em}
-
- .short1020 #day{padding-block:20px}.short1020 #day .flowStage{padding-top:16px}
- .short1020 #day .flowLines{height:clamp(52px,9svh,85px)}
- .short1020 #day .flowIntro p{margin-top:6px}
-
-.short610 #day h2{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}.short610 #day .flowStage{padding-top:0}.short610 #day .flowLines{height:45px}
-
- .short780 #day{padding-block:14px}.short780 #day .flowIntro p{display:none}
- .short780 #day .flowBill{padding:11px 15px}
- .short780 #day .flowBill div{margin-top:5px}
- .short780 #day .flowBill div:first-child{margin-top:0}
- .short780 #day .flowBill div:last-child{padding-top:6px}
- .short780 #day .flowDetail p{margin:2px 0 6px;font-size:14px}
- .short780 #day .flowTabs svg{margin-bottom:4px;width:40px;height:40px;padding:8px}
-
-@media(prefers-reduced-motion:no-preference){
- .flowTabs svg,.flowTabs button:after{transition:background-color .23s,color .23s}
- .flowLines path:not(.pulse){transition:stroke .23s}
-}
-
-.town.teaTown{aspect-ratio:auto!important;mask-image:none;mix-blend-mode:normal}
-.teaTown .hattonScene{position:relative;display:block;width:100%;aspect-ratio:3/1;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 5% 94%,transparent)}
-.teaTown .hattonScene img.street{position:absolute;inset:0;width:100%;height:400%;max-height:none;transform:translateY(calc(-25% * var(--row,0)));object-fit:fill;opacity:0}
-.teaTown .hattonScene img:first-child{opacity:1}
-.teaTown .teaSlip{position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 0;width:fit-content;max-width:100%;background:white;border:1px solid #dedfee;border-radius:9px;gap:0;padding:10px 14px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:#202944;box-shadow:0 4px 14px #31377609}
-.teaTown .teaBrand{display:block;flex:none;padding-right:12px;border-right:1px solid #dee1ee}
-.teaTown .teaBrand svg{display:block;position:static;width:72px;height:auto}
-.teaTown .teaSteps{display:grid;gap:0;padding-left:12px;text-align:center}
-.teaSteps span{grid-area:1/1;opacity:0}
-.teaSteps span:first-child{opacity:1}
-.teaSteps span:nth-child(3){color:#246247}
-.teaTown .teaPing{opacity:0;transform-box:fill-box;transform-origin:center}
-p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgia,serif;color:#49447e}
-@media(max-width:480px){.teaTown .teaSlip{font-size:12px;padding:9px}.teaTown .teaBrand svg{width:58px}p.hattonLine{font-size:15px}}
-@keyframes teaFrame{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
-@keyframes teaArrival{0%,50%,59%,100%{opacity:0;transform:scale(.4)}52%{opacity:1}58%{opacity:0;transform:scale(2)}}
-@media(prefers-reduced-motion:no-preference){
- .teaReady .hattonScene img.street,.teaReady .teaSteps span{animation:teaFrame 20s linear infinite;animation-delay:calc(var(--row,0) * 5s - 20s)}
- .teaReady .teaSteps span:nth-child(2){--row:1}
- .teaReady .teaSteps span:nth-child(3){--row:2}
- .teaReady .teaSteps span:nth-child(4){--row:3}
- .teaReady .teaPing{animation:teaArrival 20s linear infinite}
- .teaTown:is(.paused,.offscreen) *{animation-play-state:paused!important}
-}
-@media(prefers-reduced-motion:reduce){
- .teaReady .hattonScene img.street:first-child,.teaReady .teaSteps span:first-child{opacity:0}
- .teaReady .hattonScene img.street:nth-child(3),.teaReady .teaSteps span:nth-child(2){opacity:1}
-}
-
-.teaTown .teaReceipt{display:none}
-@media(min-width:850px) and (prefers-reduced-motion:no-preference){
- .teaTown.teaReady .teaReceipt{display:grid;position:absolute;top:46%;right:51%;padding:12px 16px;background:#fffe;box-shadow:0 4px 16px #26215c21;border:1px solid #dbdaf2;border-radius:9px;text-align:left;gap:5px;font:13px/1.35 Inter,system-ui;color:#182346;animation:teaInvoice 20s ease-in-out infinite;opacity:0}
- .teaTown .teaReceipt svg{position:static;width:70px;height:auto}
- .teaReceipt b:last-child{border-top:1px solid #dedfee;padding-top:5px;color:#4338ca}
-}
-@keyframes teaInvoice{0%,26%,70%,100%{opacity:0;transform:translateY(9px)}29%,66%{opacity:1;transform:none}}
-.teaTown.teaReady .fortCafe .teaReceipt{right:auto;left:66%;top:49%}.teaTown .hattonScene.lionRock{aspect-ratio:1536/362}
-.teaTown.teaReady .lionRock .teaReceipt{top:32%;left:42%}
-.lionRock>svg{width:100%;height:100%}/* A single static alpha mask softens the perimeter of every frame. */
-.teaTown.hasWash .hattonScene{-webkit-mask:url("wash.png") center/100% 100% no-repeat;mask:url("wash.png") center/100% 100% no-repeat}
-
-.postmark{display:flex!important;flex-wrap:wrap;gap:6px 10px;margin:12px auto 0}
-.postmark span{min-width:9em;text-align:center}
-.postmark #cityPrev,.postmark #cityNext{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;font-size:19px}
-#cityInvoice{display:block;margin:5px auto 10px;padding:9px;color:#4935c6;font:500 15px/1.4 Inter,system-ui;min-height:44px;cursor:pointer;background:none;border:0}
-#cityInvoice:hover{text-decoration:underline}
-@media(max-width:535px){.postmark #cityPause{order:4;flex-basis:100%;border:none;min-height:38px}}
-</style>
-<style>
-#examples .slice{cursor:pointer;contain:layout paint;transition-duration:.48s;user-select:none}
-#examples .slice img,#examples .slice span{pointer-events:none}
-#examples .slice span{font-size:clamp(17px,2vw,25px);white-space:normal}
-#examples .slice[aria-pressed=true] span{transition-delay:.15s}
-#examples .storyCaption p{min-height:3em}
-#cases .settlement{margin:0 0 18px;font-size:15px;font-variant-numeric:tabular-nums;color:#485b71}
-#cases .settlement b{color:#4135b9;font-weight:550}
-#cases .tradeDesk{padding-bottom:12px}
-#costSummary{padding:12px;background:#eef1ff;color:#182948;border-radius:6px}
-@media(prefers-reduced-motion:reduce){#examples .slice,#examples .slice span{transition:none!important}}
-</style><style>#tool:has(#costing){width:min(96vw,970px);overscroll-behavior:contain}
-.cwGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
-.cwGrid>div{min-width:0}
-#costing details{border-top:1px solid #dfe4ed;padding:12px 0}
-#costing summary{font-weight:550;color:#202d47}
-#costing summary b{float:right;color:#473ccd}
-.cwFields,.cwMaterial>div,.cwScenario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
-.cwMaterial{padding:4px 0;border-bottom:1px solid #e2e6ee}
-.cwMaterial>div:first-child{grid-template-columns:minmax(0,1fr) 66px auto 30px;align-items:center;font-size:13px}
-.cwMaterial .cwFields{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cwMaterial button{font-size:22px;min-height:40px}
-#toolBody #costing input[type=range]{accent-color:#4637c8;padding:0;margin:6px 0 16px}
-.cwScenario{grid-template-columns:minmax(0,1fr) 110px;align-items:center}
-#toolBody #costing .cwScenario label{flex-direction:row;justify-content:start;align-items:center;font-size:14px;gap:8px}
-#toolBody #costing input[type=checkbox]{width:18px;height:18px;accent-color:#473ccd}
-#costing :disabled{opacity:.55;cursor:default}
-#costBar:not([hidden]){display:flex;height:9px;border-radius:5px;overflow:hidden;margin:16px 0 8px}
-#costBar i{background:#483bcb;transition:width .25s}
-#costBar i+i{background:#9caef9}
-#costBar i:last-child{background:#0b967d}
-#legend{font-size:13px;line-height:1.6}
-#costSummary{font-size:17px;font-weight:500}
-#costing #quote{width:100%;margin-top:12px;justify-content:center;color:white;background:#4637c8;white-space:normal}
-#costing .go{font-size:14px;min-height:38px}
-#costing #costOut .row{gap:5px;flex-wrap:wrap}
-@media(max-width:790px){.cwGrid{grid-template-columns:100%;gap:8px}.cwMaterial>div:first-child{grid-template-columns:minmax(0,1fr) 64px 34px}.cwMaterial b{grid-row:2;grid-column:1/4;text-align:right}.cwMaterial>div{margin:6px 0}}
-@media(prefers-reduced-motion:reduce){#costBar i{transition:none}}
-</style><style>#examples img[src$="kandyan-couple.jpg"]{object-position:50% 31%}</style></head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
-<svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
-<main class=wrap><div class=intro><div class=kicker>Free during beta</div><h1>Invoicing for<br>Sri Lanka’s <br><span>small businesses.</span></h1><p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a><a class=go href="#examples">Try an example</a></div></div>
-<div class=product id=product><div class=bill><div class=row><span id=thumb aria-hidden=true></span><div class=merchant><b id=shop></b><div class=muted>Sample invoice · 0042</div></div><span class=tag id=state></span></div><div class=line></div><small id=caption>Amount due</small><div class=amount id=total aria-live=polite></div><div class=line></div><div class=row><span id=item></span><b id=cost></b></div><div class=numbers><button id=minus aria-label="Decrease quantity">−</button><b id=qty></b><button id=plus aria-label="Increase quantity">+</button><small id=unit></small></div><div class=row><span id=feeName></span><span id=fee></span></div><button class=btn id=pay></button></div><div class=notify><span class=check>✓</span><div><b id=notice></b><small id=note></small></div></div></div></main></div>
-<section id=features class=show><div class=wrap><h2>From order to payment. <span>Try the sample tools.</span></h2>
-<div class=tiles>
-<button class="tile wide" data-action="bill"><strong>Create an invoice</strong><i>↗</i><span class=device><small>New sale</small><b id=miniTotal></b><span id=miniImg></span><span class=confirm>Review invoice</span></span><span class="panel preview"><small>Invoice #0042</small><b id=miniShop></b><span class=lineitem id=miniLine></span><span class=lineitem id=miniFee></span><span class=lineitem id=miniDue></span></span></button>
-<button class="tile sales" data-action="report"><strong>Monthly sales</strong><i>↗</i><span class=panel><small>Sample sales · LKR</small><b>84,250</b><span class=bars id=columns></span><small>November</small></span></button>
-<button class="tile share" data-action="share"><strong>WhatsApp preview</strong><i>↗</i><span class=panel><small>Message preview</small><span class=bubble id=miniText></span></span></button>
-<button class="tile tax" data-action="tax"><strong>View a tax invoice</strong><i>↗</i><span class=panel><small>SAMPLE TAX INVOICE</small><b>Kandy Hardware</b><span class=lineitem>Net　 54,100.00</span><span class=lineitem>VAT　 9,738.00</span><span class=lineitem>Rs 63,838.00</span></span></button>
-<button class="tile collect" data-action="payment"><strong>See who’s paid</strong><i>↗</i><span class=panel><small>Invoice #0042</small><b id=miniStatus></b><span class=lineitem id=miniBalance></span><span class=ring></span></span></button>
-<button class="tile closeDay" data-action="close"><strong>Check the till</strong><i>↗</i><span class="panel shift"><small>Cash in drawer</small><b>Rs 48,250</b><span class=paid>✓ Matches</span></span><span class="panel ledger"><small>Example shift · Galle</small><span class=lineitem>Opening float <b>5,000</b></span><span class=lineitem>Cash sales <b>43,250</b></span><span class=lineitem>Expected <b>48,250</b></span></span></button>
-</div></div></section>
-<section class="wrap banner"><h2>What do you sell?</h2><a class=btn href="#examples">Choose a sample order</a></section>
-<div id="flowTrack"><div class="flowGroup"><section id=day aria-labelledby=flowTitle>
-<div class=flowIntro><h2 id=flowTitle>One invoice. <span>Four records to follow.</span></h2>
-<p>See how a print order appears in your records.</p></div>
-<div class=flowStage>
-<div class=flowBill>
-<div><b>Hill Country Print</b><small>Sample #0043</small></div>
-<small>12 Dec · Billed to Nimal Stores</small>
-<div>500 product labels <span>Rs 10,000</span></div>
-<div>VAT (18%) <span>Rs 1,800</span></div>
-<div><b>Invoice total</b><b>Rs 11,800</b></div></div>
-<div class=flowMap>
-<svg class=flowLines viewBox="0 0 800 120" aria-hidden=true preserveAspectRatio=none><path d="M400 0 C400 62 100 40 100 120" pathLength="100"/><path d="M400 0 C400 62 300 40 300 120" pathLength="100"/><path d="M400 0 C400 62 500 40 500 120" pathLength="100"/><path d="M400 0 C400 62 700 40 700 120" pathLength="100"/><path class=pulse pathLength="100" d="M400 0 C400 62 100 40 100 120"/></svg>
-<div class=flowTabs role=group aria-label="Invoice records"><button type=button aria-controls=flowInfo aria-pressed=true><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8M8 12h6"/></svg>Sales</button><button type=button aria-controls=flowInfo aria-pressed=false><svg viewBox="0 0 24 24" aria-hidden=true><path d="M2 5h20v14H2ZM2 10h20M6 15h4"/></svg>Payments</button><button type=button aria-controls=flowInfo aria-pressed=false><svg viewBox="0 0 24 24" aria-hidden=true><path d="M5 21v-2a7 6 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Balance</button><button type=button aria-controls=flowInfo aria-pressed=false><svg viewBox="0 0 24 24" aria-hidden=true><path d="M4 3v18h16M9 16v-5M14 16V5M19 16V8"/></svg>VAT report</button></div></div></div>
-<div class=flowDetail><div id=flowInfo aria-live=polite aria-atomic=true><strong>Rs 11,800 billed</strong><p>The December sales list shows the full invoice amount, even while part of the bill is unpaid.</p></div>
-<div class=flowArrows><button type=button aria-label="Previous record">←</button><button type=button aria-label="Next record">→</button></div>
-</div></section><div class="flowNote">Sample transaction · VAT-registered seller</div></div></div>
-<section id=examples class=wrap><div class=controls><h2>Try an invoice <span>for your kind of work.</span></h2><div class=arrows><button aria-label="Previous business" id=back>←</button><button aria-label="Next business" id=next>→</button></div></div><p class=examplesNote>The names, orders and prices here are illustrative. Try changing an item or recording a payment.</p><select id=tradeChoice aria-label="Choose a business"></select><div class=phoneCards role=region aria-label="Swipe through sample businesses"></div><div class=rail aria-label="Sample businesses"></div><div class="row storyCaption"><p aria-live=polite id=storyCopy></p><button class=go id=tryIt aria-haspopup=dialog>Try this invoice</button></div></section>
-
-<section id=stories class=wrap><h2>How much is still due?</h2><div id=cases role=group aria-label="Sample orders and calculators"></div><p class=examplesNote>Edit the sample figures to see how much to collect. These calculations don’t create invoices. <a href="#photoInfo">Photo credits</a></p></section>
-<section class=band id=vat><div class="wrap pair"><div><h2>Need a VAT invoice?</h2><p>See how a sample hardware order shows the buyer, line items and VAT. For current requirements, check the <a href="https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx" style="text-decoration:underline">Inland Revenue Department</a>.</p><button class=btn id=sample aria-haspopup=dialog>View sample tax invoice</button></div><div><details open><summary>Can I make a regular invoice?</summary><p>Choose Normal invoice when preparing a regular bill. The Tax invoice option is for VAT-registered sellers.</p></details><details><summary>Can I save an unfinished bill?</summary><p>Choose Save draft while you’re putting the order together. In the demo, a saved draft lasts until you refresh the page.</p></details><details><summary>How do I check the till?</summary><p>Record payments as they come in. At closing time, count the cash in the drawer and compare it with the amount Invoru shows.</p></details><details><summary>What if a sale has two invoice parts?</summary><p>For a split sale, the summary shows both parts and one total. Record the payment against the whole sale.</p></details></div></div></section>
-<section class="wrap guide" id="cost-guide"><h2>Pricing your work</h2><div class=read><div class=cover><div><small>INVORU</small>What does<br>one jar<br>cost?</div></div><div><h3>How much should you charge?</h3><p>You made 21 jars of sambal. One cracked while cooling. The other 20 still have to cover the ingredients, jars and your time.</p><p>At Rs 500 a jar, you could earn Rs 2,000 on this batch. What happens if a shop asks for 15% off? Try your own costs and see.</p><button class=go id=calc aria-haspopup=dialog>Work out your price</button></div></div></section><dialog id=tool aria-labelledby=toolTitle><form method=dialog><b id=toolTitle></b><button>Close ×</button></form><div id=toolBody></div></dialog><section class=wrap id=pricing aria-labelledby=priceHeading>
-<div class=priceIntro><div><h2 id=priceHeading>Pricing<span> after beta</span></h2><p>Invoru is free during beta. Here’s what we’re planning for launch.</p></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free today</a></div>
-<div class=priceDeck>
-<article class=plan><h3>Free</h3><p>For sending invoices and keeping track of sales on your own.</p><div class=rate>Rs 0 <span>/ month</span></div><h4>What’s included</h4><ul><li>Regular invoices and tax invoices</li><li>Quick sales using saved items</li><li>Monthly VAT figures for your accountant</li></ul></article>
-<article class="plan pro"><h3>Pro</h3><p>For shops that need staff logins, shift totals or profit reports.</p><div class=rate>Coming soon</div><h4>Everything in Free, plus</h4><ul><li>Individual staff PINs and permissions</li><li>Cash totals for each shift</li><li>Monthly profit reports</li></ul></article></div>
-<p class=priceNote>These plans may change. We’ll confirm what’s included and how much Pro costs at launch.</p></section>
-<section class="wrap questions" id=faq><h2>Common questions</h2><div class=answers><div>
-<details><summary>Is Invoru free?</summary><p>Yes, during beta. See the <a href="#pricing">proposed plans</a> for what comes next.</p></details>
-<details><summary>Do I need VAT registration?</summary><p>You can create regular invoices without entering a VAT number. If you’re VAT registered, you can also <a href="#vat">create tax invoices</a>.</p></details>
-<details><summary>Can I use it from home?</summary><p>Yes. If you take cake orders from home, for example, you can add delivery to the same bill and send it from your phone.</p></details></div><div>
-<details><summary>Can I share invoices on WhatsApp?</summary><p>Choose Share PDF, then select WhatsApp from your phone’s sharing options. The demo only previews a message.</p></details>
-<details><summary>Can I correct a tax invoice?</summary><p>Once issued, a tax invoice is locked. You can create a credit note against the original invoice.</p></details>
-<details><summary>Does the demo create a real sale?</summary><p>No. Your sample bill stays in this tab. Refreshing clears your changes. Use sample details when trying it.</p></details></div></div></section>
-<footer id=footer><div class=footInner><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><p>Made for small businesses in Sri Lanka.</p><div class=footLinks><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div></div>
-<div class="town" id="illustration"><img class="street" loading="lazy" alt=""></div>
-<div class="postmark"><button type="button" id="cityPrev" aria-label="Previous city">←</button><span aria-live="polite"></span><button type="button" id="cityNext" aria-label="Next city">→</button><button id="cityPause" type="button">Pause animation</button></div>
-<button type="button" aria-haspopup="dialog" id="cityInvoice">Try this business’s invoice →</button>
-<script defer src="invoice-demo.js?v=2"></script>
-<script>
-(()=>{
-if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700)return
-const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo','Nuwara Eliya','Anuradhapura','Trincomalee','Batticaloa','Ratnapura','Matara','Sigiriya','Badulla'],key='invoru.footer.city.v1'
-let n=0
-const preview=places.findIndex(p=>p.toLowerCase().replaceAll(" ","-")===new URLSearchParams(location.search).get("city"))
-if(preview>=0)n=preview;else try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
-const pause=document.querySelector('#cityPause');
-let cleanup=()=>{},paused=false;
-function renderCity(n){
-cleanup();
-const city=places[n],town=document.querySelector('.town'),img=town.querySelector('img'),btn=pause
-const h=[333,371,371,371,405,400,400][n]||356
-town.classList.toggle('paused',paused);
-town.classList.add('teaTown')
-town.style.aspectRatio='1000 / '+h
-if(n<7)img.alt=['Highlands College and Adam’s Peak above a roadside tea stall','Galle lighthouse and a café by the fort','A flower stall by Kandy Lake','A train crossing Nine Arch Bridge','A Colombo bakery overlooking the Lotus Tower','A Jaffna fruit stall near Nallur Kandaswamy Kovil','A fish stall and an outrigger canoe on Negombo Lagoon'][n]
-const artURL=n===3?'footer-bridge.svg':n===4?'footer-road.svg':n<7?city.toLowerCase()+'-footer.svg':'footers/'+city.toLowerCase().replaceAll(' ','-')+'.webp'
-img.decoding='async'
-if(n>=7)img.alt=city+' · '+['Tea stall and tea gardens beside the clock tower','Lotus stall by a white stupa','Fishing boats beneath the cliffside temple','Tea stall and bridge across the lagoon','Gem cutting workshop and mine','Beach cart and lighthouse','Bicycles by the lake facing Lion Rock','Train arriving at the hill country station'][n-7]
-document.querySelector('.postmark span').textContent=city+', Sri Lanka'
-const mist='<g stroke="none" class="air" fill="url(#fog)"><ellipse cx="655" cy="154" rx="202" ry="23"/><ellipse cx="730" cy="132" rx="132" ry="14"/></g>'
-const steam=(x,y)=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"><path class="steam" d="M0 0q-13-8 0-16t0-16"/><path class="steam" style="animation-delay:-1.6s" d="M3 0q12-9 1-15t2-15"/></g>'
-const water=(x,y)=>'<g transform="translate('+x+' '+y+')" stroke="white" stroke-width="3" stroke-linecap="round"><path class="water" d="M0 0h46m12 0h10m10 6h45m-84 4h30"/><path class="water" style="animation-delay:-3s" d="M90 -6h44m-124 20h26m74 1h40"/></g>'
-const birds='<path class="birds" d="M620 58q8-3 13 4q3-7 12-6m19-15q7-2 11 4q3-6 10-5m-34 34q6-2 9 3q3-5 9-4" fill="none" stroke="#514b94" stroke-width="2" stroke-linecap="round"/>'
-const beam='<linearGradient id="shaft"><stop stop-color="#ffbb56"/><stop offset="1" stop-color="#ffdf92" stop-opacity="0"/></linearGradient><path class="beam" d="M659 60L999 12V110L659 66Z" fill="url(#shaft)"/><circle class="light" cx="659" cy="63" r="23" fill="url(#warm)"/>'
-const waves='<g fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path class="swell" d="M856 293q29-10 63 1t62-4"/><path class="swell" style="animation-delay:-2s" d="M785 314q25-9 52-2t96 1"/></g>'
-const shopLight=(x,y)=>'<ellipse class="light" fill="url(#warm)" cx="'+x+'" cy="'+y+'" rx="44" ry="40"/>'
-const cloud='<ellipse class="air" cx="637" cy="88" rx="157" ry="24" fill="url(#fog)"/>'
-const shine=(x,y)=>'<g transform="translate('+x+' '+y+')"><path class="spark" fill="white" d="M0-8L1-1L6 0L1 1L0 8L-1 1L-6 0L-1-1Z"/></g>'
-if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)town.classList.add('lite')
-function drawTown(){
- const wash=new Image();
- wash.onload=()=>town.classList.add('hasWash');
-
-const galle=n===1;
- const sales=[["A florist by Kandy Lake checks a bouquet deposit and collects the balance.","A bouquet by Kandy Lake.","Rose bouquet","Bouquet · Rs 4,500","Deposit · Rs 1,500","Rs 3,000 due","Balance paid ✓","Balance","3,000"],["A homestay owner in Ella adds breakfast to a guest’s bill at checkout.","Checking out in Ella.","Room + breakfast","One night · Rs 8,000","Breakfast · Rs 1,200","Total · Rs 9,200","Invoice shared ✓","Total","9,200"],["A Colombo baker gives a café owner a wholesale discount on bread.","A morning bread run in Colombo.","20 loaves × Rs 300","20 loaves · Rs 6,000","Wholesale discount · 10%","Rs 600 off","Invoice · Rs 5,400","Total","5,400"],["A Jaffna fruit seller weighs mangoes and records the sale.","Mangoes from Jaffna.","Mangoes · 3 kg","3 kg of mangoes","Rs 450 per kg","Total · Rs 1,350","Paid in cash ✓","Total","1,350"],["A fish seller in Negombo bills a restaurant for tuna and prawns.","The morning catch in Negombo.","Tuna + prawns","Tuna · Rs 3,200","Prawns · Rs 2,400","Total · Rs 5,600","Invoice shared ✓","Total","5,600"],["A stallholder in Nuwara Eliya sells fresh strawberries and homemade jam.","Fresh from Nuwara Eliya.","Strawberries + jam","Strawberries · Rs 850","Jam · Rs 650","Total · Rs 1,500","Payment recorded ✓","Total","1,500"],["A flower seller in Anuradhapura records a cash sale of lotus buds.","Lotus flowers in Anuradhapura.","Lotus · 3 bunches","Three bunches of lotus","Quick sale · 3 × Rs 200","Rs 600 received","Sale recorded ✓","Total","600"],["A boat operator in Trincomalee issues an invoice for two passengers.","A boat trip from Trincomalee.","2 seats × Rs 2,500","Two passengers","Rs 2,500 each","Total · Rs 5,000","Invoice shared ✓","Total","5,000"],["A Batticaloa tea shop owner records a rider’s takeaway order.","A tea break in Batticaloa.","Tea, roll and bun","Tea · Rs 100","Roll and bun · Rs 300","Total · Rs 400","Paid in cash ✓","Total","400"],["A Ratnapura gem cutter bills a customer for cutting and polishing a stone.","A stone polished in Ratnapura.","Cutting + polishing","Cutting · Rs 6,000","Polishing · Rs 1,500","Total · Rs 7,500","Invoice shared ✓","Total","7,500"],["A seaside restaurant in Matara records a bank transfer for lunch.","Lunch by the sea in Matara.","Lunch + drinks","Seafood lunch · Rs 3,600","Drinks · Rs 600","Bank transfer · Rs 4,200","Receipt sent ✓","Total","4,200"],["A bicycle rental operator in Sigiriya bills a visitor for three hours.","A ride around Sigiriya.","3 hours × Rs 500","One bicycle · 3 hours","Rs 500 per hour","Total · Rs 1,500","Invoice shared ✓","Total","1,500"],["A home business in Badulla adds delivery to a spice order and shares the invoice before dispatch.","Packed at home in Badulla.","Spices + delivery","Spices · Rs 2,400","Delivery · Rs 350","Rs 2,750 via WhatsApp","Order dispatched ✓","Total","2,750"]];
- const sale=sales[n-2], slug=city.toLowerCase().replaceAll(' ','-');
- const invoice='Invoice #'+String(42+n).padStart(4,'0');
- const scenery = [water(650,219)+water(860,284),shopLight(338,53)+'<g transform="translate(120 -86)">'+mist+'</g>',water(825,264),cloud,water(725,270)+water(854,312)+shopLight(110,54),'<g transform="translate(140 -85)">'+mist+'</g>',cloud,water(815,280),water(750,249)+steam(105,223),shine(202,281)+shine(290,274),'<g transform="translate(170 -20)">'+beam+'</g>'+water(812,280)+waves,water(793,280)+water(620,300),cloud];
- const ambient=sale?scenery[n-2]+'<g transform="translate(-30 -15)">'+birds+'</g>':'';
- 
- const stillAlt=img.alt;
- const scene=document.createElement('div');
- scene.className=n!==0?'hattonScene fortCafe':'hattonScene';
- if(n===13)scene.classList.add('lionRock');
- town.append(scene);
- scene.setAttribute('aria-hidden','true');
- img.alt=sale?sale[0]:galle?'At a café by Galle Fort lighthouse, the owner bills a couple for two breakfasts using Invoru. They check the receipt and walk along the ramparts.':'At a tea shop near Highlands College in Hatton, a merchant uses Invoru to send a customer an invoice for two packets of tea. Adam’s Peak rises behind them.';
- scene.append(img);
- const strip=document.createElement('div');
- strip.className='teaSlip';
- strip.innerHTML='<div class="teaBrand"></div><div class="teaSteps"><span>Ceylon tea · 2 × Rs 650</span><span>Invoice #0042 · Rs 1,300</span><span>Invoice sent ✓</span><span>Two packets to go</span></div>';
- if(galle)strip.querySelector('.teaSteps').innerHTML='<span>Two hopper breakfasts</span><span>Invoice #0043 · Rs 1,800</span><span>Rs 1,800 paid ✓</span><span>Receipt sent ✓</span>';
- if(sale)strip.querySelectorAll('.teaSteps span').forEach((step,i)=>step.textContent=sale[i+3]);
- strip.setAttribute('aria-hidden','true');
- if(sale)img.alt+=' Sample '+invoice+', '+sale[7].toLowerCase()+' Rs '+sale[8]+'.';
- const logo=document.querySelector('.brand svg').cloneNode(true);
- strip.firstElementChild.append(logo);
- town.append(strip);
- const receipt=document.createElement('div');
- receipt.className='teaReceipt';
- receipt.setAttribute('aria-hidden','true');
- receipt.innerHTML='<b>Invoice #0042</b><span>Ceylon tea · 2 × Rs 650</span><b>Total &nbsp; Rs 1,300</b>';
- if(galle)receipt.innerHTML='<b>Invoice #0043</b><span>Breakfast · 2 × Rs 900</span><b>Total &nbsp; Rs 1,800</b>';
- if(sale)receipt.innerHTML='<b>'+invoice+'</b><span>'+sale[2]+'</span><b>'+sale[7]+' &nbsp; Rs '+sale[8]+'</b>';
- receipt.prepend(logo.cloneNode(true));
- scene.append(receipt);
- town.insertAdjacentHTML('afterend','<p class="hattonLine">'+(sale?sale[1]+' Invoiced with Invoru.':galle?'Breakfast by the fort, invoiced with Invoru.':'From the hills of Hatton, invoiced with Invoru.')+'</p>');
- img.onload=()=>{
-  for(let j=1;j<4;j++){
-   const frame=document.createElement('img');
-   frame.decoding='async';frame.src=img.currentSrc||img.src;frame.alt='';frame.className='street';
-   frame.style.setProperty('--row',j);
-   scene.insertBefore(frame,receipt);
-  }
-  scene.removeAttribute('aria-hidden');
-  scene.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 333"><defs><radialGradient id="warm"><stop stop-color="#ffe793"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>'+ (sale?ambient:galle?(water(848,284)+water(890,302)+shopLight(91,107)+steam(524,288)+'<g transform="translate(-70 -22)">'+birds+'</g><circle class="teaPing" cx="353" cy="231" r="16" stroke="#5140cb" stroke-width="3" fill="none"/>'):'<g transform="translate(-110 -38)">'+mist+'</g>'+steam(770,146)+shopLight(899,81)+'<g transform="translate(-150 -26)">'+birds+'</g><circle class="teaPing" cx="650" cy="191" r="18" stroke="#5140cb" stroke-width="3" fill="none"/>')+'</svg>');
-  if(n===13)scene.querySelector('svg[aria-hidden="true"][viewBox="0 0 1000 333"]')?.setAttribute('preserveAspectRatio','none');
-  town.classList.add('teaReady');
-  syncTown();
- };
- img.onerror=()=>{img.onerror=null;img.onload=null;img.classList.remove('street');scene.replaceWith(img);strip.remove();town.classList.remove('teaTown');img.className='street';img.alt=stillAlt;img.src=artURL};
- const compact=sale && (navigator.connection?.saveData || (innerWidth<=600 && innerWidth*devicePixelRatio<=1100));
- const source='footers/'+slug+(compact?'-small':'-sale')+'.webp';
- let requested=false;
- function loadArt(){
-  if(requested||!town.isConnected)return;
-  requested=true;
-  start?.disconnect();
-  img.loading='eager';
-  img.fetchPriority=town.getBoundingClientRect().top<innerHeight?'high':'low';
-  img.src=source;
-  wash.src='wash.png';
- }
- // Reserve the full scene immediately. Fetch just this city, ahead of the scroll.
- if('IntersectionObserver' in window){
-  start=new IntersectionObserver(([e])=>{if(e.isIntersecting)loadArt()},{rootMargin:navigator.connection?.saveData?'900px':'2600px 0px'});
-  start.observe(town);
- }else loadArt();
- if(!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType||'')){
-  const schedule=()=>window.requestIdleCallback?requestIdleCallback(loadArt,{timeout:2200}):setTimeout(loadArt,800);
-  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
- }
-}
-let start,visibility;
-drawTown()
-btn.onclick=()=>{paused=town.classList.toggle('paused');btn.textContent=paused?'Play animation':'Pause animation'}
-function syncTown(){
- const box=town.getBoundingClientRect()
- town.classList.toggle('offscreen',box.bottom<=0||box.top>=innerHeight)
-}
-if('IntersectionObserver' in window){visibility=new IntersectionObserver(syncTown);visibility.observe(town)}
-window.addEventListener('pageshow',syncTown)
-window.addEventListener('scrollend',syncTown)
-img.addEventListener('load',syncTown)
-cleanup=()=>{
- start?.disconnect();visibility?.disconnect();
- window.removeEventListener('pageshow',syncTown);
- window.removeEventListener('scrollend',syncTown);
- img.onload=img.onerror=null;img.removeEventListener('load',syncTown);
- town.parentElement.querySelector('.hattonLine')?.remove();
- const next=document.createElement('div');next.className='town';next.id='illustration';
- next.innerHTML='<img class="street" alt="">';town.replaceWith(next)
-}
-}
-function moveCity(step){
- n=(n+step+places.length)%places.length;
- renderCity(n);
- if(preview<0){try{localStorage.setItem(key,places[n])}catch{}return}
- const url=new URL(location.href);
- url.searchParams.set('city',places[n].toLowerCase().replaceAll(' ','-'));
- url.hash='illustration';history.replaceState(history.state,'',url);
-}
-document.querySelector('#cityPrev').onclick=()=>moveCity(-1);
-document.querySelector('#cityNext').onclick=()=>moveCity(1);
-document.querySelector('#cityInvoice').onclick=()=>window.invoruDemo.city(n);
-renderCity(n)
-})()
-</script>
-<details id=photoInfo><summary>Photo credits</summary><p>These photos illustrate sample orders. The people pictured are not presented as Invoru customers. Photos may be resized or cropped. The credits below link to their sources and licences.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lankan_Rice_and_Curry.jpg">Rice and curry</a> by Lankan Foodie · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Woman_batik_painting_Sri_Lanka.JPG">Batik painting in Kandy</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Yellowware_clay_potter_Sri_Lanka.jpg">Pottery</a> by Denish C · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3586_Colombo_sRGB_(25649986232).jpg">Pettah market</a> by Dan Lundberg · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kokis.JPG">Kokis</a> by Chamal N · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lamprais_(SL).jpg">Lamprais</a> by Dan arndt · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_radiant_cut_1.15cts.jpg">Sri Lankan sapphire</a> by Wiener Edelstein Zentrum · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mal_voor_sieraden_Sri_Lanka.jpg">Jewellery mould</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Coconut_Rope_Production_Photo.jpg">Coir rope makers</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cinnamon_farmers.jpg">Peeling cinnamon</a> by Salix Oculus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Pit_loom_weaving_(3).JPG">Kandyan weaving</a> by Kandyan Art Association · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Carving_wood_workshop.jpg">Wood carving workshop</a> by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Spice_shop_in_Kandy_Market,_Sri_Lanka.jpg">Kandy spice shop</a> by McKay Savage · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Negombo_Fish_Market_(43766738174).jpg">Negombo fish market</a> by David Stanley · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_plantations_near_Nuwara_Eliya,_Picking_tea_leaves.jpg">Tea picking near Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka-Egg_hoppers.jpg">Egg hoppers</a> by Ji-Elle · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Marketwoman_on_fishing_market_Negombo_Sri_Lanka.jpg">Negombo fish seller</a> by Peter van der Sluijs · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bags_of_Spices_in_Market_-_Pettah_District_-_Colombo_-_Sri_Lanka_(13995169756).jpg">Pettah spice packs</a> by Adam Jones · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_leaves,_Nuwara_Eliya.jpg">Tea leaves in Nuwara Eliya</a> by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sapphire_(gem_gravel_mine,_Ratnapura_area,_Sri_Lanka)_6_(34014777754).jpg">Rough sapphire from Ratnapura</a> by James St. John · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li></ul><p>Additional images are illustrative. Some were taken outside Sri Lanka. Photos from <a href="https://unsplash.com/license">Unsplash</a>. Locations and people illustrate the examples.</p><ul><li><a href="https://unsplash.com/photos/many-colorful-fishing-boats-docked-in-a-harbor-P6w-Vuh6JiU">Lagoon tours · ELISA KERSCHBAUMER</a></li><li><a href="https://unsplash.com/photos/tuk-tuk-and-cars-on-a-busy-city-street-IFfDAfUIcJU">Tuk-tuk hire · Matthew Dlr</a></li><li><a href="https://unsplash.com/photos/beach-with-light-blue-water-and-cloudy-skies-jCGcWa6y4yc">Surf lessons · Manun Thakur</a></li><li><a href="https://unsplash.com/photos/tea-plantations-on-a-misty-hillside-zDpRFX2n1Pw">Tea walks · Anatoly Maltsev</a></li><li><a href="https://unsplash.com/photos/hands-exchanging-a-basket-of-green-leaves-near-coconuts-uampzM88bqU">Fresh coconuts · Thilina Alagiyawanna</a></li><li><a href="https://unsplash.com/photos/a-person-riding-a-bicycle-on-a-dirt-road-surrounded-by-trees-RD0In5IZdpc">Bike rental · Nilantha Sanjeewa</a></li><li><a href="https://unsplash.com/photos/a-train-traveling-over-a-bridge-in-the-middle-of-a-forest-yJYDdlhjoRY">Guesthouse · Kerafa Hussain Aiman</a></li><li><a href="https://unsplash.com/photos/sri-lankan-masks-and-elephant-carvings-zqYVvE---NA">Souvenir shop · Thilina Alagiyawanna</a></li><li><a href="https://unsplash.com/photos/rows-of-colorful-spices-in-plastic-bags-at-a-market-fZWqI5fxOoU">Homemade sambal · Thilina Alagiyawanna</a></li><li><a href="https://commons.wikimedia.org/wiki/File:This_is_a_typical_Sri_Lankan_wedding.jpg">Kandyan wedding couple · Devnim</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized and cropped to fit)</li><li><a href="https://commons.wikimedia.org/wiki/File:Traditional_Sri_Lankan_bride_%26_bride%27s_mades.jpg">Kandyan bride and bridesmaids · M A Rangani</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped to fit)</li><li><a href="https://unsplash.com/photos/a-carpenter-is-using-a-saw-to-cut-wood-tvoxfUSV_fg">Carpentry · Saad Ahmad</a></li><li><a href="https://unsplash.com/photos/construction-workers-on-a-building-site-with-solar-panels-J1-WHtIO4qs">Building site · Ben Koorengevel</a></li><li><a href="https://unsplash.com/photos/wall-display-of-assorted-tools-and-hardware-in-a-store-ciY4tc7539I">Hardware · Darien Attridge</a></li></ul></details><div class=legal><span>© 2026 Invoru</span><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a><a href="./">Home ↗</a></div></footer>
-<dialog id=taxExample aria-label="Sample tax invoice"><form method=dialog><span>Illustrative invoice · Not valid for tax purposes</span><button>Close ×</button></form><div class=pan><div class=sheetbox><div class=taxdoc>
-<header><strong>TAX INVOICE</strong><b>Sample</b></header>
-<div class=duo><div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div><div><label>DATE OF INVOICE</label>18/12/2026</div></div>
-<div class=duo><div><label>SUPPLIER</label><b>Kandy Hardware (sample)</b><br>TIN: 123456789<br>VAT No: 123456789-7000<br>12 Peradeniya Road, Kandy<br>081 000 0000</div><div><label>PURCHASER</label><b>Lanka Builders (sample)</b><br>TIN: 987654321<br>VAT No: 987654321-7000<br>5 Main Street, Kandy</div></div>
-<div class=duo><div><label>DATE OF SUPPLY</label>18/12/2026</div><div><label>PLACE OF SUPPLY</label>Kandy</div><div><label>MODE OF PAYMENT</label>Bank transfer</div></div>
-<table><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Value excl. VAT</th><th>VAT rate</th><th>VAT</th><th>Total</th></tr></thead><tbody><tr><td>1</td><td>Cement 50kg (bag)</td><td>20</td><td>1,000.00</td><td>20,000.00</td><td>18%</td><td>3,600.00</td><td>23,600.00</td></tr><tr><td>2</td><td>Steel bar 12mm (length)</td><td>10</td><td>2,450.00</td><td>24,500.00</td><td>18%</td><td>4,410.00</td><td>28,910.00</td></tr><tr><td>3</td><td>PVC pipe 1" (length)</td><td>12</td><td>800.00</td><td>9,600.00</td><td>18%</td><td>1,728.00</td><td>11,328.00</td></tr></tbody></table>
-<div class=amounts><div>Total value excl. VAT <b>Rs 54,100.00</b></div><div>VAT <b>Rs 9,738.00</b></div><div>Total amount incl. VAT <b>Rs 63,838.00</b></div></div>
-<b>Rupees Sixty Three Thousand Eight Hundred Thirty Eight Only</b>
-<div class=duo><div><label>BANK DETAILS</label>Sample Bank, Kandy branch<br>Account 0000 0000 0000</div><div><label>TERMS</label>Payment within 30 days.</div></div>
-<label>Made with Invoru. Document check code: SAMPLE-NOT-REAL</label></div></div>
-</div></dialog><script>
-document.querySelector('.examplesNote a').addEventListener('click',()=>{document.getElementById('photoInfo').open=true})
-const el=id=>document.getElementById(id),rail=document.querySelector('#examples .rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const lighter=matchMedia('(any-pointer:coarse), (max-width:1024px)').matches||navigator.maxTouchPoints>0;
-const strandsCount=lighter?62:124;
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>el('strands').style.animationPlayState=e.isIntersecting?'running':'paused').observe(el('strands').ownerSVGElement);
-for(let i=0;i<strandsCount;i++){const t=i/(strandsCount-1),path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M-60 '+(380+260*t)+' C235 '+(750-420*t)+' 435 '+(-110+820*t)+' 910 '+(70+260*t));path.setAttribute('stroke-width',1.7);path.setAttribute('opacity',.38+.54*Math.sin(Math.PI*t));el('strands').append(path)}
-const situations=[
- ['Wedding','kandyan','A bride in Kandyan wedding attire with two bridesmaids','','The bride paid a deposit when she booked. Add the agreed travel fee and deduct the deposit once.',['Dressing (Rs)','Travel (Rs)','Deposit (Rs)'],[25000,2500,10000],(a,b,c)=>a+b-c],
- ['Furniture','photo-1753185234794-e3b41b94a352','A carpenter cutting timber','','The quote covers timber and labour. Enter the amount paid for materials at the start of the job.',['Timber (Rs)','Labour (Rs)','Paid (Rs)'],[32000,18000,20000],(a,b,c)=>a+b-c],
- ['Wholesale','bags','Packets of spices on display','','A retailer is collecting the order. Apply the agreed discount to the full order before collecting payment.',['Packs','Per pack (Rs)','Discount (%)'],[30,450,10],(a,b,c)=>a*b*(1-c/100)],
- ['Building work','photo-1777919407084-7cfe99f8461e','Workers on a building site','','The owner approved extra work after the first payment. Count only work completed so far and deduct payments already received.',['Work (Rs)','Extras (Rs)','Paid (Rs)'],[85000,12500,60000],(a,b,c)=>a+b-c],
- ['Shop sale','photo-1759200165738-6366977a73c6','Tools displayed in a shop','','This example adds 18% only to the standard-rated amount. Enter it before VAT. Add the exempt amount once and deduct the payment from the whole sale.',['Before VAT (Rs)','Exempt (Rs)','Paid (Rs)'],[10000,3500,5000],(a,b,c)=>a+Math.round(a*18)/100+b-c]
-];
-const photo=id=>id==='osari'?'photos/kandyan-couple.jpg':id==='kandyan'?'photos/kandyan-bride.jpg':String(id).startsWith('photo-')?'https://images.unsplash.com/'+id+'?auto=format&w=900&fit=crop&q=72':typeof id==='string'?'photos/local-'+id+'.svg':'photos/'+id+'.webp';
-// A missing photo gets its own trade illustration, never a photo from another card.
-document.addEventListener('error',e=>{
- const im=e.target;
- if(im.tagName!=='IMG'||!im.closest('#cases,#examples')||im.src.startsWith('data:'))return;
- const story=situations.find(row=>new URL(photo(row[1]),document.baseURI).href===im.src);
- const job=catalogue.find(row=>new URL(photo(row[0]),document.baseURI).href===im.src);
- if(!story&&!job)return;
- const title=story?story[0]:job[1];
- const initials=title.split(' ').map(w=>w[0]).join('').toUpperCase().replace(/[^A-Z]/g,'');
- const hue=story?175+situations.indexOf(story)*22:catalogue.indexOf(job)*47%360;
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540"><rect width="900" height="540" fill="hsl('+hue+',42%,26%)"/><circle cx="450" cy="265" r="185" fill="none" stroke="white" opacity=".24"/><text x="450" y="313" text-anchor="middle" font-family="Georgia,serif" font-size="145" fill="white">'+initials+'</text></svg>';
- im.src='data:image/svg+xml,'+encodeURIComponent(svg);
- if(story&&im.alt)im.alt=title+' example';
-},true);
-const catalogue=[
-['sapphire','Gem cutting','Cut and polish a customer’s sapphire','Kandy Lapidary','Cutting · 1 stone',1,6000,'Polishing',1500],
-['kok','Home baking','Two boxes of kokis for Avurudu','Amma’s Kitchen','Kokis · box of 12',2,900,'Delivery',250],
-['loom','Handloom','Six metres of handwoven cotton','Handloom Studio','Cotton · 1 metre',6,1250,'Delivery',350],
-['spices','Spice shop','Three spice packs to send abroad','Hill Country Spices','Spice pack',3,1650,'Gift wrapping',200],
-['batik','Batik','Two scarves with a hand-painted border','Nila Batik','Batik scarf',2,2800,'Gift wrapping',200],
-['fisher','Fresh fish','Four kilos of fish for a café','Lagoon Fish','Fish · 1 kg',4,1800,'Ice and packing',300],
-['packet','Lunch orders','Twelve lamprais packets for the office','Bay Kitchen','Lamprais packet',12,950,'Delivery',450],
-['wood','Wood carving','Two carved elephants for a guesthouse','Carving Workshop','Wooden elephant',2,4500,'Packing',600],
-['pot','Pottery','Four clay pots for a small restaurant','Clay & Co.','Clay cooking pot',4,1200,'Packing',300],
-['tea1','Tea','Eight packs of loose leaf tea','Hill Country Tea','Black tea · 250 g',8,850,'Postage',400],
-['market','Fresh produce','Three vegetable baskets for delivery','Pettah Produce','Vegetable basket',3,1450,'Delivery',350],
-['rope','Coir','Three coils of coir rope for a nursery','Coir Works','Rope · 20 m coil',3,1200,'Delivery',500],
-['lunch','Home cooking','Rice and curry for eight people','Lunch at Home','Rice and curry',8,850,'Delivery',300],
-['egg','Breakfast','Ten egg hoppers for a family breakfast','Morning Hoppers','Egg hopper',10,200,'Delivery',250],
-[23,'VAT-registered café','Coffee for a morning meeting','Corner Coffee','Flat white',6,750,'VAT (18%)',0.18],
-[1,'Home bakery','Two birthday cakes for Saturday','Buttercup Cakes','Butter cake · 1 kg',2,3500,'Delivery',250],
-[21,'Freelance photography','A product shoot for a new café','Light Room','Studio hour',2,6500,'Editing',3000],
-[13,'Tailoring','Three blouses with alterations','Nila Studio','Cotton blouse',3,2400,'Alterations',800],
-[10,'Handmade jewellery','A pair of custom bracelets','Thread & Bead','Beaded bracelet',2,1800,'Gift box',300]];
-const reserve=[[0,"Bread orders","Supply six loaves to a neighbourhood café","Oven Door","Sandwich loaf",6,360,"Transport",200,"Bread roll",90,"Bun",120,"food",3],[3,"Skin care","Pack ten small jars for a gift shop","Lake Road Naturals","Body butter",10,780,"Labels",350,"Lip balm",350,"Hand cream",550,"craft",5],["osari","Bridal dressing","Dress a bride and two attendants","Nimali Bridal","Bridesmaid dressing",2,5500,"Bridal dressing",18000,"Hair styling",2500,"Travel",1200,"service",2],[7,"Office catering","Send lunch boxes to a training session","Lunch Break","Lunch box",18,680,"Delivery",500,"Fruit cup",180,"Juice",150,"food",3],[9,"Pottery classes","Reserve three places at a wheel workshop","Clay Room","Workshop seat",3,2800,"Kiln firing",900,"Extra clay",600,"Glazing",400,"service",5],[12,"Secondhand books","Post four used novels to a reader","Old Pages","Paperback",4,550,"Postage",420,"Hardback",950,"Bookmark",70,"retail",7],[14,"School uniforms","Sew two uniforms from supplied fabric","Needle House","Uniform stitching",2,1650,"Buttons and zip",280,"Hemming",250,"Pocket",180,"textile",2],[15,"Private tuition","Bill for four individual maths lessons","Study Desk","One-hour lesson",4,1500,"Printed papers",300,"Revision lesson",1200,"Workbook",450,"service",7],[17,"Embroidery","Personalise six towels for a guesthouse","Stitch Works","Monogram",6,450,"Design setup",700,"Extra colour",100,"Towel",900,"textile",2],[19,"Bookkeeping","Reconcile two accounts and prepare a sales report","Ledger Desk","Bank reconciliation",2,3500,"Sales report",2500,"Payroll summary",3000,"Expense review",1500,"service",7],[20,"Illustration","Draw three labels for a small tea brand","Paper Studio","Label illustration",3,4000,"Print-ready files",1500,"Revision",750,"Box design",6000,"service",7],[22,"Art commissions","Paint two portraits for a family","Brush Studio","Watercolour portrait",2,5500,"Framing",2800,"Extra figure",1200,"Gift wrap",300,"craft",7],[25,"Evening catering","Prepare kottu for a night shift","Night Kitchen","Chicken kottu",8,920,"Delivery",450,"Vegetable kottu",650,"Extra egg",90,"food",3],[26,"Workshop repairs","Repair loose joints on four dining chairs","Timber Care","Chair repair",4,1250,"Collection",800,"Polishing",700,"Seat board",1500,"service",7],[27,"Dessert cups","Supply chilled desserts for a birthday","Sweet Table","Dessert cup",24,260,"Cold delivery",600,"Pudding",220,"Fruit cup",180,"food",0],[28,"Cane products","Weave six gift baskets for a shop","Cane House","Small cane basket",6,1200,"Transport",500,"Large basket",2100,"Fabric lining",320,"craft",5],[29,"Crochet","Make three baby hats to order","Soft Loops","Crochet hat",3,950,"Postage",350,"Booties",850,"Blanket",4800,"textile",2],["photo-1760020498267-48b8cf62fc71","Lagoon tours","Book a morning boat trip for four","Lagoon Trips","Passenger",4,2200,"Hotel pickup",1000,"Lunch",900,"Extra hour",1600,"travel",3],["photo-1757439828721-5466c86dbbb8","Tuk-tuk hire","Collect guests twice from the station","Station Rides","Station transfer",2,750,"Waiting time",300,"Town trip",500,"Additional stop",200,"travel",7],["photo-1742874220123-491cb2239559","Surf lessons","Teach two beginners on the south coast","South Coast Surf","Beginner lesson",2,4500,"Board hire",2000,"Extra hour",1800,"Photo pack",1200,"travel",7],["photo-1754557178022-a6333073ac07","Tea walks","Guide three visitors around a tea garden","Hatton Walks","Guided walk",3,1800,"Tea tasting",1200,"Pickup",900,"Snack pack",350,"travel",6],["photo-1783255166301-e32964e553ed","Fresh coconuts","Drop off thirty coconuts at a café","Garden Supply","Coconut",30,155,"Transport",450,"Husking",25,"Coconut oil",980,"farm",5],["photo-1666289085822-44a3c40ca558","Bike rental","Hire out two bicycles for the day","Cycle Stop","Day hire",2,1600,"Drop-off",600,"Child seat",300,"Extra hour",250,"travel",7],["photo-1723661585939-d4c92865675d","Guesthouse","Host a couple for two nights in Ella","Bridge View Rooms","Double room per night",2,8500,"Breakfast for two",1800,"Laundry",700,"Station pickup",850,"travel",7],["photo-1786468539077-c4687cbc16a0","Souvenir shop","Pack three painted masks for a visitor","Island Crafts","Painted mask",3,2500,"Protective packing",450,"Carved elephant",1800,"Key ring",350,"retail",7],["photo-1783309240089-38b91f551079","Homemade sambal","Send twelve jars of maasi sambal to a shop","Kitchen Batch","Maasi sambal · 200 g",12,650,"Delivery",450,"Lime pickle",480,"Chilli paste",590,"food",5]];
-catalogue.push(...reserve.map(row=>row.slice(0,9)));
-const sectors=['craft','food','textile','retail','textile','farm','food','craft','craft','farm','farm','craft','food','food','food','food','service','textile','craft',...reserve.map(r=>r[13])];
-// Keep a shuffled queue across visits. The phone preview wrapper does not consume a draw.
-const deckKey='invoru.examples.v2';
-// Keep catalogue indexes intact for invoice pricing and product lists.
-const imageKey=id=>new URL(photo(id),document.baseURI).pathname;
-const reservedImages=new Set(situations.map(row=>imageKey(row[1])));
-const ids=catalogue.map(row=>row[0]);
-const eligible=id=>ids.includes(id)&&!reservedImages.has(imageKey(id));
-let queue=[],previous=[],previousImages=new Set();
-try{
- const state=JSON.parse(localStorage.getItem(deckKey)||'{}');
- if(Array.isArray(state.last))previous=state.last.filter(id=>ids.includes(id)).slice(0,6);
- previousImages=new Set(previous.map(imageKey));
- if(Array.isArray(state.left))queue=[...new Set(state.left.filter(id=>eligible(id)&&!previousImages.has(imageKey(id))))];
-}catch{}
-if(new Set(queue.map(id=>sectors[ids.indexOf(id)])).size<6||new Set(queue.map(imageKey)).size<6){
- const pool=ids.filter(id=>eligible(id)&&!previousImages.has(imageKey(id))&&!queue.includes(id));
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- queue.push(...pool)
-}
-if(new Set(queue.map(imageKey)).size<6)queue.push(...previous.filter(eligible));
-const draw=[],seenSectors=new Set(),usedImages=new Set(reservedImages);
-for(const distinct of [true,false]){
- for(const id of queue){
-  if(draw.length===6)break;
-  const sector=sectors[ids.indexOf(id)];
-  if(usedImages.has(imageKey(id))||(distinct&&seenSectors.has(sector)))continue;
-  draw.push(id);usedImages.add(imageKey(id));seenSectors.add(sector)
- }
-}
-queue=queue.filter(id=>!draw.includes(id));
-if(!(window.self===window.top&&location.search.startsWith('?phone')&&innerWidth>700)){
- try{localStorage.setItem(deckKey,JSON.stringify({last:draw,left:queue}))}catch{}
-}
-const jobs=draw.map(id=>catalogue[ids.indexOf(id)]);
-const money=v=>v.toLocaleString('en-US'),set=(id,v)=>el(id).textContent=v;
-let k=0,n=jobs[0][5],paid=false;
-function render(){
-const [img,,,name,item,,price,label,rate]=jobs[k],base=price*n,fees=rate<1?Math.round(base*rate):rate,amount='Rs '+money(base+fees);
-set('miniImg',n+' × '+item);
-set('miniTotal',amount);set('miniShop',name);set('miniLine',item+' × '+n+' · '+money(base));set('miniFee',label+' · '+money(fees));set('miniDue','Total · '+amount);set('miniStatus',paid?'Paid':'Awaiting payment');set('miniBalance',paid?'Balance · Rs 0':'Due · '+amount);set('miniText',paid?'We’ve received '+amount+' for invoice #0042. Thank you!':'Invoice #0042 comes to '+amount+'. Thank you!');
-set('thumb',name.split(' ').map(w=>w[0]).join('').slice(0,2));set('shop',name);set('item',item);set('qty',n);set('cost',money(base));set('unit','× Rs '+money(price));set('feeName',label);set('fee',money(fees));set('total',amount);set('caption',paid?'Amount received':'Amount due');set('state',paid?'Paid':'Unpaid');el('state').classList.toggle('paid',paid);set('pay',paid?'Reset example':'Mark as paid');el('minus').disabled=paid||n===1;el('plus').disabled=paid||n>=99;set('notice',paid?'Payment recorded':'Ready to share');set('note',paid?'Outstanding balance · Rs 0':'Invoice PDF · '+amount);
-}
-function pop(node){if(!reduced.matches)node.animate([{transform:'translateY(12px)',opacity:.3},{transform:'translateY(0)',opacity:1}],{duration:370,easing:'ease-out'})}
-el('plus').onclick=()=>{n++;render();pop(el('total'))};el('minus').onclick=()=>{n--;render();pop(el('total'))};el('pay').onclick=()=>{paid=!paid;if(!paid)n=jobs[k][5];render();pop(document.querySelector('.notify'))};render();
-let active=0;
-const picker=el("tradeChoice"); jobs.forEach((j,i)=>picker.add(new Option(j[1],i)));
-function selectExample(i){
-active=(i+jobs.length)%jobs.length;picker.value=String(active);
-Array.from(rail.children).forEach((btn,j)=>{const distance=Math.abs(j-active);btn.style.setProperty('--w',distance===0?66:Math.max(1,15*Math.pow(.51,distance-1)));btn.setAttribute('aria-pressed',j===active);btn.setAttribute('aria-label',(j===active?'Try invoice for ':'Show ')+jobs[j][1])});
-const [,,desc,name,item,quantity,rate,label,fee]=jobs[active];el('storyCopy').innerHTML='<b>'+desc+'.</b> '+quantity+' × Rs '+money(rate)+(fee<1?' plus VAT.':' + Rs '+money(fee)+' for '+label.toLowerCase()+'.');pop(el('storyCopy'))
-}
-function use(i,custom){
- const job=custom||jobs[i], slot=catalogue.indexOf(job);
- window.invoruDemo.open(job,slot,sectors[slot],reserve[slot-19]?.slice(9,13));
-}
-let startX=0,swiped=false;
-jobs.forEach(([img,category],i)=>{const btn=document.createElement('button');btn.className='slice';btn.innerHTML='<img draggable=false loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><span>'+category+'</span>';btn.onclick=e=>{if(swiped&&e.detail)return;if(i===active)use(i);else selectExample(i)};rail.append(btn)});
-let dragId=null;
-rail.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;dragId=e.pointerId;startX=e.clientX;swiped=false;e.target.closest('.slice')?.setPointerCapture(dragId)};
-rail.onpointercancel=()=>{dragId=null;swiped=false};
-rail.onpointerup=e=>{if(e.pointerId!==dragId)return;dragId=null;const dx=e.clientX-startX;swiped=Math.abs(dx)>10;if(Math.abs(dx)>35)selectExample(active-Math.sign(dx))};
-el('back').onclick=()=>selectExample(active-1);el('next').onclick=()=>selectExample(active+1);el('tryIt').onclick=()=>use(active);
-rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectExample(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}};selectExample(0);
-const smallScreen=matchMedia('(max-width:700px)');
-function whenNear(element,run){
- if(!('IntersectionObserver' in window))return run();
- const watcher=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){watcher.disconnect();run()}
- },{rootMargin:'550px 0px'});
- watcher.observe(element);
-}
-whenNear(el('cases'),()=>{
- for(const img of el('cases').querySelectorAll('img[data-photo]'))img.src=img.dataset.photo;
-});
-const folios=[];
-let selectedCase=0;
-function openCase(index){
- selectedCase=index;
- folios.forEach(({toggle,panel,edit},j)=>{
-  const on=smallScreen.matches||j===index;
-  toggle.disabled=smallScreen.matches;
-  toggle.setAttribute('aria-expanded',String(on));
-  panel.inert=!on;
-  panel.classList.toggle('open',on);
-  edit.tabIndex=on?0:-1;
- });
-}
-const billHeads=['A bride has already paid a booking deposit','A customer paid for the timber upfront','A shop gets a wholesale discount','The owner added work after the first payment','One payment covers taxable and exempt items'];
-const billUnits=[['Bridal dressing','Travel','Deposit received'],['Timber','Labour','Advance received'],['Packs','Per pack','Trade discount'],['Work completed','Approved extras','Payments received'],['Before VAT at 18%','Exempt sales','Payment received']];
-// Keep the entire bill reachable before the following story covers it.
-const storySizes=new ResizeObserver(entries=>{
- for(const {target} of entries) target.style.setProperty('--story-height',target.offsetHeight+'px');
-});
-const panelSizes=new ResizeObserver(entries=>{
- for(const {target} of entries) target.parentElement.style.setProperty('--panel-height',target.offsetHeight+'px');
-});
-situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
- const card=document.createElement('article'),src=photo(pic);
- card.className='folio';
- card.style.setProperty('--order',i);
- card.innerHTML='<div class=folioHead><button type=button class=folioToggle id="case'+i+'" aria-controls="detail'+i+'" aria-expanded="false"><img decoding="async" data-photo="'+src+'" alt="">'+billHeads[i]+'</button><button class="billLink editTop" type=button>Edit amounts →</button></div>'+
- '<div role=region aria-labelledby="case'+i+'" id="detail'+i+'" class=folioPanel><div class=inside><img decoding="async" data-photo="'+src+'" alt="'+alt+'">'+
- '<div class=tradeDesk><div class=figures></div><div class=tradeInputs hidden>'+labels.map((label,j)=>'<label>'+label+'<input type=number min=0 step="'+(j===0&&i===2?'1':'0.01')+'" '+(i===2&&j===2?'max=100':'')+' required value="'+initial[j]+'"></label>').join('')+'</div>'+
- '<div class=tradeResult><output aria-live=polite></output><button class=resetTrade type=button hidden>Reset</button></div></div><p class=settlement></p><p class=calcHint hidden>'+body+'</p><button type=button class="billLink editPhone">Edit amounts →</button></div></div>';
- const toggle=card.querySelector('.folioToggle'),panel=card.querySelector('.folioPanel'),desk=card.querySelector('.tradeDesk'),edit=card.querySelector('.editTop'),phone=card.querySelector('.editPhone');
- toggle.onclick=()=>openCase(i);
- folios.push({toggle,panel,edit});
- el('cases').append(card);
- const inside=panel.firstElementChild;
- panelSizes.observe(inside);
- storySizes.observe(card,{box:"border-box"});
- const inputs=Array.from(desk.querySelectorAll('input')),out=desk.querySelector('output'),stats=desk.querySelector('.figures'),fields=desk.querySelector('.tradeInputs'),reset=desk.querySelector('.resetTrade'),hint=card.querySelector('.calcHint');
- const summary=card.querySelector('.settlement');inputs.forEach(e=>e.max=e.max||'10000000');const valid=()=>inputs.every(e=>e.validity.valid);
- function refresh(){
-  if(!valid()){summary.textContent='';out.textContent='Check the amounts above';return}
-  const values=inputs.map(input=>input.valueAsNumber);
-  const due=Math.round(formula(...values)*100)/100;
-  stats.innerHTML=values.map((v,j)=>'<span><b>'+(labels[j].includes('(Rs)')?'Rs ':'')+money(v)+(labels[j].includes('(kg)')?' kg':labels[j].includes('(%)')?'%':'')+'</b> '+billUnits[i][j]+'</span>').join('');
-  const [a,b,c]=values,vat=i===4?Math.round(a*18)/100:0;
-  const total=i===2?a*b:a+b+vat;
-  const rs=v=>'Rs '+money(Math.round(v*100)/100);
-  const deduction=i===2?total-due:c;
-  const action=['deposit','advance','discount','paid','paid'][i];
-  summary.innerHTML=(i===4?'VAT '+rs(vat)+' included · ':'')+rs(total)+(i===2?' at list price':' billed')+' − '+rs(deduction)+' '+action+' = <b>'+rs(Math.abs(due))+(due<0?' credit':due===0?' due':i===2?' to collect':' left to pay')+'</b>';
-  out.textContent=(due<0?'Overpaid':due===0?'Nothing due':'Balance due')+' · Rs '+money(Math.abs(due));
- }
- function switchEdit(){
-  const editing=fields.hidden;
-  if(!editing&&!valid()){inputs.find(input=>!input.validity.valid)?.reportValidity();return}
-  stats.hidden=editing;
-  fields.hidden=reset.hidden=hint.hidden=!editing;
-  card.classList.toggle('editing',editing);
-  for(const b of [edit,phone]){b.textContent=editing?'Done ✓':'Edit amounts →';b.setAttribute('aria-expanded',String(editing))}
-  if(editing){inputs[0].focus({preventScroll:true});if(fields.getBoundingClientRect().bottom>innerHeight-40||fields.getBoundingClientRect().top<85)fields.scrollIntoView({block:'center'})}
- }
- edit.onclick=phone.onclick=switchEdit;
- inputs.forEach(input=>input.oninput=refresh);
- reset.onclick=()=>{inputs.forEach((input,j)=>input.value=initial[j]);refresh()};
- refresh();
- panel.style.setProperty('--panel-height',inside.offsetHeight+'px');
-});
-openCase(0);
-smallScreen.addEventListener('change',()=>{openCase(selectedCase);if(smallScreen.matches)picker.onchange()});
-const phoneRail=document.querySelector('.phoneCards');
-const originalMarks=['M18 68V46Q28 53 38 46T58 46T82 46V68ZM12 75H88M32 44V32H68V44M50 32V20M50 14Q43 9 50 3Q57 9 50 14','M50 10L83 38L50 88L17 38ZM17 38H83M50 10L36 38L50 88L64 38Z','M50 45V35C32 26 51 10 59 24Q62 32 50 35M50 45L10 73H90ZM27 73L27 63M73 73V63','M12 62H88M18 61C18 20 82 20 82 61M50 29V21M38 75H62M16 70H84','M10 34H30L36 24H64L70 34H90V79H10ZM66 55A16 16 0 1 0 34 55A16 16 0 1 0 66 55ZM78 42H79','M34 14H66L60 33C103 68 58 85 58 85H42C42 85 -3 68 40 33ZM25 55H75M27 66H73','M15 38H68V55Q68 77 42 77Q15 77 15 55ZM68 41H76Q94 51 69 61M10 84H82M34 27Q24 18 34 8M52 27Q42 18 52 8','M16 16H84V84H16ZM16 68L40 42L60 65L70 54L84 70M69 33A7 7 0 1 0 55 33A7 7 0 1 0 69 33'];
-const m=originalMarks,icons=['M50 50C-1 22 59-15 50 50C78-1 115 59 50 50C101 78 41 115 50 50C22 101-15 41 50 50Z','M12 41H88L76 81H24ZM28 41L45 16M72 41L55 16M40 54V68M60 54V68',m[2],m[3],m[4],m[5],m[6],m[3],m[0],m[2],m[1]];
-const marks=[m[1],icons[0],m[2],icons[1],m[2],'M14 52Q45 9 75 44L90 30V70L75 56Q45 89 14 52ZM30 47H31',m[3],m[7],m[5],m[6],icons[1],'M18 52A32 32 0 1 0 82 52A32 32 0 1 0 18 52M33 52A17 17 0 1 0 67 52A17 17 0 1 0 33 52',m[3],m[3],m[6],m[0],m[4],m[2],m[1]];
-marks.push(...reserve.map(row=>m[row[14]]));
-jobs.forEach(([img,category,desc,name],i)=>{
- const card=document.createElement('div');card.className='mobileCard';card.setAttribute('role','group');card.setAttribute('aria-label',(i+1)+' of '+jobs.length);
- card.innerHTML='<button class=visual aria-label="Try '+category+' invoice"><img loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><svg aria-hidden=true viewBox="0 0 100 100"><path fill="none" stroke="white" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="'+marks[ids.indexOf(img)]+'"/></svg><b>'+name+'</b></button><p>'+desc+'.</p><button class=go aria-haspopup=dialog>Try this invoice</button>';
- card.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{selectExample(i);use(i)});phoneRail.append(card)
-});
-picker.onchange=()=>{
- const i=Number(picker.value);
- selectExample(i);
- if(smallScreen.matches)phoneRail.scrollTo({left:phoneRail.children[i].offsetLeft-phoneRail.children[0].offsetLeft,behavior:'instant'})
-};
-phoneRail.addEventListener('scroll',()=>{
- if(!smallScreen.matches)return;
- const stride=phoneRail.children[1].offsetLeft-phoneRail.children[0].offsetLeft;
- if(stride){const i=Math.min(jobs.length-1,Math.max(0,Math.round(phoneRail.scrollLeft/stride)));if(i!==active)selectExample(i)}
-},{passive:true});
-// Native scroll snapping handles touch. Older browsers get static, fully visible cards.
-phoneRail.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();let dir=e.key==='ArrowRight'?1:-1;phoneRail.scrollBy({left:dir*(phoneRail.firstElementChild.offsetWidth+9),behavior:reduced.matches?'instant':'smooth'})};
-for(let i=0;i<28;i++){let v=document.createElement('em');v.style.height=20+((i*19)%41)+i+'%';el('columns').append(v)}
-;(()=>{
-const root=el('day'),records=[["Sales","Rs 11,800 billed","The December sales list shows the full invoice amount, even while part of the bill is unpaid."],["Payments","Rs 5,000 received","On 14 December, Nimal Stores paid by bank transfer. The printer recorded the payment against this invoice."],["Balance","Rs 6,800 still due","Nimal Stores paid Rs 5,000 of the Rs 11,800 bill. They still owe Rs 6,800."],["VAT report","Rs 1,800 in VAT","This invoice contributes Rs 10,000 in taxable sales and Rs 1,800 in output VAT to the December report."]],tabs=root.querySelectorAll('.flowTabs button'),lines=root.querySelectorAll('.flowLines path'),pulse=root.querySelector('.pulse');
-const track=root.closest('#flowTrack');
-let index=-1,frame=0,pin=0,distance=0,active=true;
-function selectRecord(i){
- if(i===index)return;
- index=(i+records.length)%records.length;
- tabs.forEach((button,k)=>{button.classList.toggle('reached',k<=index);button.setAttribute('aria-pressed',k===index);lines[k].classList.toggle('current',k===index)});
- pulse.setAttribute('d',lines[index].getAttribute('d'));
- root.querySelector('strong').textContent=records[index][1];
- root.querySelector('#flowInfo p').textContent=records[index][2];
-
-}
-function update(){
- frame=0;
- if(!distance)return;
- const progress=(pin-track.getBoundingClientRect().top)/distance;
- // Allow a small reversal without repeatedly crossing a record boundary.
- const next=Math.max(0,Math.min(3,Math.floor(progress*4)));
- const margin=14/distance;
- if(progress<index/4-margin || progress>(index+1)/4+margin)selectRecord(next);
-}
-function requestUpdate(){if(active&&distance&&!frame)frame=requestAnimationFrame(update)}
-let lastWidth=0,lastHeight=0;
-function measure(force=false){
- const width=document.documentElement.clientWidth;
- const gauge=document.createElement('div');
- gauge.style.cssText='position:absolute;visibility:hidden;height:100svh;pointer-events:none';
- track.append(gauge);
- const height=gauge.offsetHeight||document.documentElement.clientHeight;
- gauge.remove();
- // Mobile browser chrome can resize the viewport during a gesture.
- if(!force && width===lastWidth && (height===lastHeight ||
-    (matchMedia('(pointer: coarse)').matches && Math.abs(height-lastHeight)<150)))return;
- lastWidth=width;lastHeight=height;
- pin=document.querySelector('.glass').offsetHeight;
- for(const h of [610,780,1020])track.classList.toggle('short'+h,height<=h);
- track.style.setProperty('--line-height',(height<=680?48:Math.max(54,Math.min(140,height*.22-96)))+'px');
- track.style.setProperty('--travel',Math.round(Math.min(1320,Math.max(660,height*1.28)))+'px');
- track.style.setProperty('--pin',pin+'px');
- 
- // Reserve space for the longest copy before enabling sticky positioning.
- const paragraph=root.querySelector('#flowInfo p');
- const probe=paragraph.cloneNode(false);
- probe.style.cssText='position:absolute;visibility:hidden;width:100%;left:0;top:0';
- paragraph.after(probe);
- let linesHeight=0;
- for(const record of records){probe.textContent=record[2];linesHeight=Math.max(linesHeight,probe.offsetHeight)}
- probe.remove();
- paragraph.style.minHeight=linesHeight+'px';
- track.classList.remove('tracking');
- const enabled=!reduced.matches && root.offsetHeight+45<=height-pin;
- track.classList.toggle('tracking',enabled);
- distance=enabled?parseFloat(track.style.getPropertyValue('--travel')):0;
- track.style.setProperty('--screen',(height-pin)+'px');
- if(distance)update();
-}
-function choose(i){
- i=(i+4)%4;
- if(distance){
- const y=track.getBoundingClientRect().top-pin+distance*(i+.5)/4;
- window.scrollBy({top:y,behavior:'instant'});
- }
- selectRecord(i);
-}
-tabs.forEach((btn,i)=>btn.onclick=()=>choose(i));
-root.querySelectorAll('.flowArrows button').forEach((btn,i)=>btn.onclick=()=>choose(index+(i?1:-1)));
-selectRecord(0);
-measure();
-window.addEventListener('resize',()=>measure());
-reduced.addEventListener('change',()=>measure(true));
-document.fonts.ready.then(()=>measure(true));
-window.addEventListener('scroll',requestUpdate,{passive:true});
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{
- active=e.isIntersecting;
- root.classList.toggle('asleep',!active);
- if(active)requestUpdate();
-}).observe(track);
-})();
-function tool(title,body){set('toolTitle',title);el('toolBody').innerHTML=body;el('tool').showModal();el('tool').scrollTop=0}
-function calculate(){
- tool('Check the cash drawer','<label class=row>Expected cash<input type=number min=0 step=.01 id=first value=48250></label><label class=row>Counted cash<input type=number min=0 step=.01 id=second value=48250></label><output aria-live=polite id=result></output><small>Sample amounts in Sri Lankan rupees</small>');
- function update(){const a=el('first').valueAsNumber,b=el('second').valueAsNumber,d=Math.round((b-a)*100)/100;set('result',!Number.isFinite(d)||a<0||b<0?'Enter two valid amounts':(d<0?'Short':d>0?'Over':'Matches')+' · Rs '+money(Math.abs(d)))}
- el('first').oninput=el('second').oninput=update;update()
-}
-function costing(){
- // Purchase price, purchased quantity and amount used share a row's unit.
- const templates=[
- ['Homemade food','Maasi sambal','jar',[['Maldive fish',4000,1000,500,'g'],['Onions',300,1000,2000,'g'],['Chilli flakes',1800,1000,250,'g'],['Lime, salt and oil',350,1,1,'lot'],['Jars and labels',60,1,20,'pc']],[3,500,400,0,30000,20,21,1,500,20]],
- ['Home bakery','Butter cake','cake',[['Butter',1300,250,500,'g'],['Flour and sugar',600,1,1,'lot'],['Eggs',50,1,12,'pc'],['Boxes',150,1,2,'pc']],[3,500,300,0,10000,20,2,0,4500,20]],
- ['Tailoring','Cotton blouse','blouse',[['Cotton fabric',900,1,3,'m'],['Buttons',25,1,12,'pc'],['Thread',150,1,1,'lot']],[5,600,100,250,12000,24,2,0,4500,25]],
- ['Handmade pottery','Glazed mug','mug',[['Clay',300,1,5,'kg'],['Glaze',1200,1,.5,'L'],['Boxes',60,1,10,'pc']],[5,500,900,300,9000,15,12,2,950,25]],
- ['Retail','Tea packet','packet',[['Tea packets',12000,50,50,'pc'],['Carry bags',10,1,50,'pc']],[1,400,0,300,20000,40,50,0,350,20]],
- ['Photography','Studio session','session',[['Prints',80,1,5,'pc'],['Studio hire',2000,1,1,'lot']],[4,1500,300,1200,24000,12,1,0,15000,30]]
- ];
- const fmt=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
- const rs=x=>'Rs '+fmt.format(x),round=x=>Math.round((x+1e-9)*100)/100;
- tool('How much should you charge?',`<div id="costing"><label>Example<select id="industry">${templates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')}</select></label><div id="workbench"></div></div>`);
- const root=el('workbench');
- function load(){
- const index=+el('industry').value,[label,item,unit,rows,defaults]=templates[index];
- const service=index===5;
- const field=(id,title,value,step='.01',min=0,max=9999999)=>`<label>${title}<input type="number" id="${id}" min="${min}" max="${max}" step="${step}" required inputmode="${step==='1'?'numeric':'decimal'}" value="${value}"></label>`;
- const names=['Hours worked','Pay per hour','Energy','Transport','Monthly overheads',service?'Jobs per month':'Batches per month',service?'Sessions booked':index===4?'Stock received':'Units made',service?'Cancelled':'Units lost','Selling price per '+unit,'Target margin (%)'];
- const entry=i=>field('cv'+i,names[i],defaults[i],i>=5&&i<=7?'1':'.01',i===5||i===6?1:0,i===9?99:i>=5&&i<=7?9999:9999999);
- root.innerHTML=`<p>Sample figures in rupees, before VAT. Change them to match your ${service?'booking':'batch'}.</p>
- <div class="cwGrid"><div>
- <details open><summary>${index<2?'Ingredients and packaging':service?'Direct expenses':'Materials and supplies'} <b id="matSum"></b></summary>
- <p>Enter the price you paid and how much you used. Use the same unit for both quantities.</p>
- <div id="materialRows"></div><button class="go" id="addMat">+ Add a cost</button></details>
- <details><summary>Time and overheads <b id="otherSum"></b></summary><p>Enter costs for this order. Split monthly costs across similar ${service?'jobs':'batches'}. Count each expense once.</p><div class="cwFields">${[0,1,2,3,4,5].map(entry).join('')}</div></details>
- <details open><summary>${service?'Bookings':'Quantity'} and losses</summary><div class="cwFields">${entry(6)+entry(7)}</div></details>
- </div><div>
- <div class="cwFields">${entry(8)+entry(9)}</div>
- <input id="slidePrice" type="range" aria-label="Adjust selling price" min="0" step="1" max="${defaults[8]*2}" value="${defaults[8]}">
- <h4>What if…</h4>
- ${[['Costs rise',10,'%'],[index===5?'Client discount':'Retailer discount',15,'%'],[service?'Unbilled sessions':'Unsold units',Math.min(3,Math.max(1,defaults[6]-defaults[7]-1)),''],[service?'I cover travel':'I cover delivery',350,'Rs']].map(([title,value,suffix],i)=>`<div class="cwScenario"><label><input type="checkbox" id="apply${i}">${title}</label>${field('change'+i,suffix,value,i===2?'1':'.01',0,[999,100,9999,9999999][i])}</div>`).join('')}
- <p>Cost increases apply to the itemised list. Extra delivery or travel is added once. Unsold stock earns nothing in this estimate and keeps its share of costs.</p>
- <div id="costSummary" aria-live="polite"></div>
- <div id="costBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="legend"></div>
- <div id="costOut"></div><button id="targetPrice" class="go">Use target price</button>
- <button id="quote" class="btn">Try this price in an invoice →</button>
- <button id="costReset" class="go">Reset example</button>
- </div></div>`;
- const list=el('materialRows');
- let seq=0;
- function add([name,price,bought,used,measure]){
- const r=document.createElement('div'),key='mat'+seq++;
- r.className='cwMaterial';
- r.innerHTML=`<div><input aria-label="Cost name" placeholder="Cost name"><select aria-label="Quantity unit">${['g','kg','ml','L','m','pc','lot','hr'].map(u=>'<option>'+u+'</option>').join('')}</select><b></b><button aria-label="Remove cost">×</button></div><div class="cwFields">${field(key+'p','Price paid',price)+field(key+'b','Bought',bought,'.001',.001)+field(key+'u','Used',used,'.001')}</div>`;
- r.querySelector('input').value=name;r.querySelector('select').value=measure;
- r.querySelector('button').onclick=()=>{r.remove();update()};
- list.append(r);return r
- }
- rows.forEach(add);
- el('addMat').onclick=()=>{add(['',0,1,1,'pc']).querySelector('input').focus();update()};
- if(innerWidth<791)root.querySelector('details').open=false;
- const slide=el('slidePrice'),price=el('cv8'),quote=el('quote'),target=el('targetPrice');
- const value=id=>el(id).valueAsNumber;
- function update(){
- const changes=[0,1,2,3].map(i=>{
- const input=el('change'+i);input.disabled=!el('apply'+i).checked;
- return input.disabled?0:input.valueAsNumber
- });
- const [rise,discount,unsold,delivery]=changes;
- let materials=0;
- for(const r of list.children){
- const inputs=[...r.querySelectorAll('input[type=number]')];
- const [p,b,u]=inputs.map(x=>x.valueAsNumber);
- const cost=inputs.every(x=>x.validity.valid)?round(p*u/b):NaN;
- r.querySelector('b').textContent=Number.isFinite(cost)?rs(cost):'—';materials+=cost
- }
- const [hours,wage,power,travel,month,runs,made,lost,sell,margin]=defaults.map((_,i)=>value('cv'+i));
- const overhead=round(month/runs),other=round(hours*wage+power+travel+overhead);
- set('matSum',Number.isFinite(materials)?rs(materials):'—');set('otherSum',Number.isFinite(other)?rs(other):'—');
- const units=made-lost,sold=units-unsold;
- const invalid=root.querySelector('input:invalid');if(invalid?.closest('details'))invalid.closest('details').open=true;
- quote.disabled=target.disabled=true;quote.textContent='Check your figures';
- if(invalid||units<=0||sold<0){
- set('costSummary',invalid?'Check '+(invalid.closest('label')?.textContent.trim()||'the highlighted amount')+'.':units<=0?'Leave at least one usable unit.':'Unsold units exceed the available quantity.');
- for(const id of ['costOut','legend'])set(id,'');
- el('costBar').hidden=true;return
- }
- if(document.activeElement!==slide){slide.max=Math.max(defaults[8]*2,Math.ceil(sell));slide.value=sell}
- const direct=round(materials*(1+rise/100)),total=round(direct+other+delivery);
- const net=round(sell*(1-discount/100)),sales=round(net*sold),profit=round(sales-total);
- const base=round(sell*units-materials-other),delta=round(profit-base);
- const needed=sold?Math.ceil(total*100/sold-1e-7)/100:null;
- const suggested=sold&&discount<100?Math.ceil(total/sold/(1-margin/100)/(1-discount/100)-1e-8):null;
- const pct=x=>x.toFixed(1)+'%';
- set('costSummary',(profit<0?'Estimated loss':profit>0?'Estimated profit':'Break-even')+' · '+rs(Math.abs(profit))+(delta?' ('+rs(Math.abs(delta))+(delta>0?' more':' less')+' than the original estimate)':''));
- const bar=el('costBar');bar.hidden=false;
- const parts=[direct,other+delivery,Math.max(0,profit)];
- [...bar.children].forEach((node,i)=>node.style.width=100*parts[i]/(Math.max(total,sales)||1)+'%');
- set('legend','Itemised costs '+rs(direct)+' · Other costs '+rs(other+delivery)+(profit>0?' · Profit '+rs(profit):''));
- el('costOut').innerHTML=[['Total cost',rs(total)],['Cost per usable '+unit,rs(total/units)],['Sold at '+rs(net),sold+' of '+units],['Revenue',rs(sales)],['Profit per sold '+unit,sold?rs(profit/sold):'—'],['Profit margin',sales?pct(profit*100/sales):'—'],['Markup on cost',total?pct(profit*100/total):'—'],['Break-even per sale',sold?rs(needed):'—'],['List price for '+margin+'% margin',suggested===null?'—':rs(suggested)]].map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
- target.disabled=!suggested||suggested>9999999;
- target.onclick=()=>{price.value=suggested;update()};
- quote.disabled=!sold||!net;
- quote.textContent=quote.disabled?'Enter a positive sale to try an invoice':'Try '+sold+' × '+rs(net)+' in an invoice →';
- quote.onclick=()=>{el('tool').close();use(0,['cost-'+index,label,item,'Sample · '+label,item,sold,net,'',0])}
- }
- root.oninput=e=>{if(e.target===slide)price.value=slide.value;update()};
- el('costReset').onclick=load;update()
- }
- el('industry').onchange=load;load()
-}
-el('calc').onclick=costing;
-
-document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{
-switch(t.dataset.action){
-case 'tax':el('sample').click();break;
-case 'close':calculate();break;
-case 'share':tool('WhatsApp message preview','<p id=notePreview></p><button class=btn id=copyMsg>Copy message</button>');set('notePreview',el('miniText').textContent+' — '+jobs[k][3]);el('copyMsg').onclick=async()=>{try{await navigator.clipboard.writeText(el('notePreview').textContent);set('copyMsg','Copied')}catch{window.prompt('Copy this message',el('notePreview').textContent)}};break;
-case 'report':tool('November · Sample sales','<p>Four weekly totals in Sri Lankan rupees.</p>'+[18750,21000,19400,25100].map((v,i)=>'<div class="row lineitem">Week '+(i+1)+'<b>'+money(v)+'</b></div>').join('')+'<p>Total · Rs 84,250</p><a class=go download="Invoru-November.csv" href="data:text/csv,Week%2CLKR%0A1%2C18750%0A2%2C21000%0A3%2C19400%0A4%2C25100%0ATotal%2C84250">Download CSV</a>');break;
-default:el('product').scrollIntoView({block:'center'});el(t.dataset.action==='bill'?'plus':'pay').focus({preventScroll:true});pop(document.querySelector('.bill'))
-}});
-const menu=document.querySelector('.menu'),links=document.querySelector('.links');menu.onclick=()=>{const on=links.classList.toggle('open');menu.setAttribute('aria-expanded',on);menu.textContent=on?'×':'☰'};links.onclick=()=>{if(links.classList.contains('open'))menu.click()};el('sample').onclick=()=>el('taxExample').showModal()
-
-// A narrow, same-page preview for reviewing the responsive design on desktop.
-if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700){
- const frame=document.createElement('iframe');frame.title='Invoru phone layout';frame.src=location.pathname+'?build=studio45'+location.hash;frame.style.cssText='width:'+(Number(new URLSearchParams(location.search).get('phone'))||390)+'px;max-width:100%;height:100dvh;border:0;background:white;display:block;margin:auto';if(['?phone=366','?phone=368'].includes(location.search))frame.style.height='736px';document.body.replaceChildren(frame);document.body.style.background='#e8edf5'
-}
-</script></html>
+    <section id="stories" class="wrap">
+      <h2>How much is still due?</h2>
+      <div id="cases" role="group" aria-label="Sample orders and calculators"></div>
+      <p class="examplesNote">
+        Edit the sample figures to see how much to collect. These calculations don’t create invoices.
+        <a href="#photoInfo">Photo credits</a>
+      </p>
+    </section>
+    <section class="band" id="vat">
+      <div class="wrap pair">
+        <div>
+          <h2>Need a VAT invoice?</h2>
+          <p>
+            See how a sample hardware order shows the buyer, line items and VAT. For current requirements,
+            check the
+            <a
+              href="https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx"
+              style="text-decoration: underline"
+              >Inland Revenue Department</a
+            >.
+          </p>
+          <button class="btn" id="sample" aria-haspopup="dialog">View sample tax invoice</button>
+        </div>
+        <div>
+          <details open>
+            <summary>Can I make a regular invoice?</summary>
+            <p>
+              Choose Normal invoice when preparing a regular bill. The Tax invoice option is for
+              VAT-registered sellers.
+            </p>
+          </details>
+          <details>
+            <summary>Can I save an unfinished bill?</summary>
+            <p>
+              Choose Save draft while you’re putting the order together. In the demo, a saved draft lasts
+              until you refresh the page.
+            </p>
+          </details>
+          <details>
+            <summary>How do I check the till?</summary>
+            <p>
+              Record payments as they come in. At closing time, count the cash in the drawer and compare it
+              with the amount Invoru shows.
+            </p>
+          </details>
+          <details>
+            <summary>What if a sale has two invoice parts?</summary>
+            <p>
+              For a split sale, the summary shows both parts and one total. Record the payment against the
+              whole sale.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="wrap guide" id="cost-guide">
+      <h2>Pricing your work</h2>
+      <div class="read">
+        <div class="cover">
+          <div><small>INVORU</small>What does<br />one jar<br />cost?</div>
+        </div>
+        <div>
+          <h3>How much should you charge?</h3>
+          <p>
+            You made 21 jars of sambal. One cracked while cooling. The other 20 still have to cover the
+            ingredients, jars and your time.
+          </p>
+          <p>
+            At Rs 500 a jar, you could earn Rs 2,000 on this batch. What happens if a shop asks for 15% off?
+            Try your own costs and see.
+          </p>
+          <button class="go" id="calc" aria-haspopup="dialog">Work out your price</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="tool" aria-labelledby="toolTitle">
+      <form method="dialog"><b id="toolTitle"></b><button>Close ×</button></form>
+      <div id="toolBody"></div>
+    </dialog>
+    <section class="wrap" id="pricing" aria-labelledby="priceHeading">
+      <div class="priceIntro">
+        <div>
+          <h2 id="priceHeading">Pricing<span> after beta</span></h2>
+          <p>Invoru is free during beta. Here’s what we’re planning for launch.</p>
+        </div>
+        <a class="btn" href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up"
+          >Start free today</a
+        >
+      </div>
+      <div class="priceDeck">
+        <article class="plan">
+          <h3>Free</h3>
+          <p>For sending invoices and keeping track of sales on your own.</p>
+          <div class="rate">Rs 0 <span>/ month</span></div>
+          <h4>What’s included</h4>
+          <ul>
+            <li>Regular invoices and tax invoices</li>
+            <li>Quick sales using saved items</li>
+            <li>Monthly VAT figures for your accountant</li>
+          </ul>
+        </article>
+        <article class="plan pro">
+          <h3>Pro</h3>
+          <p>For shops that need staff logins, shift totals or profit reports.</p>
+          <div class="rate">Coming soon</div>
+          <h4>Everything in Free, plus</h4>
+          <ul>
+            <li>Individual staff PINs and permissions</li>
+            <li>Cash totals for each shift</li>
+            <li>Monthly profit reports</li>
+          </ul>
+        </article>
+      </div>
+      <p class="priceNote">
+        These plans may change. We’ll confirm what’s included and how much Pro costs at launch.
+      </p>
+    </section>
+    <section class="wrap questions" id="faq">
+      <h2>Common questions</h2>
+      <div class="answers">
+        <div>
+          <details>
+            <summary>Is Invoru free?</summary>
+            <p>Yes, during beta. See the <a href="#pricing">proposed plans</a> for what comes next.</p>
+          </details>
+          <details>
+            <summary>Do I need VAT registration?</summary>
+            <p>
+              You can create regular invoices without entering a VAT number. If you’re VAT registered, you can
+              also <a href="#vat">create tax invoices</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use it from home?</summary>
+            <p>
+              Yes. If you take cake orders from home, for example, you can add delivery to the same bill and
+              send it from your phone.
+            </p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>Can I share invoices on WhatsApp?</summary>
+            <p>
+              Choose Share PDF, then select WhatsApp from your phone’s sharing options. The demo only previews
+              a message.
+            </p>
+          </details>
+          <details>
+            <summary>Can I correct a tax invoice?</summary>
+            <p>
+              Once issued, a tax invoice is locked. You can create a credit note against the original invoice.
+            </p>
+          </details>
+          <details>
+            <summary>Does the demo create a real sale?</summary>
+            <p>
+              No. Your sample bill stays in this tab. Refreshing clears your changes. Use sample details when
+              trying it.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <footer id="footer">
+      <div class="footInner">
+        <a class="brand" href="#top"
+          ><svg aria-label="Invoru" role="img" viewBox="0 0 392 100">
+            <path
+              fill="#4338CA"
+              d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"
+            />
+            <path
+              fill="white"
+              d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"
+            />
+            <g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd">
+              <path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z" />
+              <path
+                transform="translate(39 0)"
+                d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"
+              />
+              <path
+                transform="translate(119.5 0)"
+                d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"
+              />
+              <path
+                transform="translate(201 0)"
+                d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"
+              />
+              <path
+                transform="translate(293.5 0)"
+                d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"
+              />
+              <path
+                transform="translate(351.2 0)"
+                d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"
+              />
+            </g></svg
+        ></a>
+        <p>Made for small businesses in Sri Lanka.</p>
+        <div class="footLinks">
+          <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a
+          ><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a>
+        </div>
+      </div>
+      <div class="town" id="illustration"><img class="street" loading="lazy" alt="" /></div>
+      <script defer src="invoice-demo.js"></script>
+      <script defer src="cities.js"></script>
+      <details id="photoInfo">
+        <summary>Photo credits</summary>
+        <p>
+          These photos illustrate sample orders. The people pictured are not presented as Invoru customers.
+          Photos may be resized or cropped. The credits below link to their sources and licences.
+        </p>
+        <ul>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Sri_Lankan_Rice_and_Curry.jpg">Rice and curry</a>
+            by Lankan Foodie · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Woman_batik_painting_Sri_Lanka.JPG"
+              >Batik painting in Kandy</a
+            >
+            by Peter van der Sluijs ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Yellowware_clay_potter_Sri_Lanka.jpg">Pottery</a>
+            by Denish C · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:20160122_Sri_Lanka_3586_Colombo_sRGB_(25649986232).jpg"
+              >Pettah market</a
+            >
+            by Dan Lundberg · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Kokis.JPG">Kokis</a> by Chamal N ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Lamprais_(SL).jpg">Lamprais</a> by Dan arndt ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Sapphire_radiant_cut_1.15cts.jpg"
+              >Sri Lankan sapphire</a
+            >
+            by Wiener Edelstein Zentrum ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Mal_voor_sieraden_Sri_Lanka.jpg"
+              >Jewellery mould</a
+            >
+            by Peter van der Sluijs ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Coconut_Rope_Production_Photo.jpg"
+              >Coir rope makers</a
+            >
+            by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Cinnamon_farmers.jpg">Peeling cinnamon</a> by
+            Salix Oculus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Pit_loom_weaving_(3).JPG">Kandyan weaving</a> by
+            Kandyan Art Association ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Carving_wood_workshop.jpg"
+              >Wood carving workshop</a
+            >
+            by Curved.kiwix · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Spice_shop_in_Kandy_Market,_Sri_Lanka.jpg"
+              >Kandy spice shop</a
+            >
+            by McKay Savage · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Negombo_Fish_Market_(43766738174).jpg"
+              >Negombo fish market</a
+            >
+            by David Stanley · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_plantations_near_Nuwara_Eliya,_Picking_tea_leaves.jpg"
+              >Tea picking near Nuwara Eliya</a
+            >
+            by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka-Egg_hoppers.jpg">Egg hoppers</a> by
+            Ji-Elle · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Marketwoman_on_fishing_market_Negombo_Sri_Lanka.jpg"
+              >Negombo fish seller</a
+            >
+            by Peter van der Sluijs ·
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Bags_of_Spices_in_Market_-_Pettah_District_-_Colombo_-_Sri_Lanka_(13995169756).jpg"
+              >Pettah spice packs</a
+            >
+            by Adam Jones · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Sri_Lanka,_Tea_leaves,_Nuwara_Eliya.jpg"
+              >Tea leaves in Nuwara Eliya</a
+            >
+            by Vyacheslav Argenberg · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Sapphire_(gem_gravel_mine,_Ratnapura_area,_Sri_Lanka)_6_(34014777754).jpg"
+              >Rough sapphire from Ratnapura</a
+            >
+            by James St. John · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </li>
+        </ul>
+        <p>
+          Additional images are illustrative. Some were taken outside Sri Lanka. Photos from
+          <a href="https://unsplash.com/license">Unsplash</a>. Locations and people illustrate the examples.
+        </p>
+        <ul>
+          <li>
+            <a href="https://unsplash.com/photos/many-colorful-fishing-boats-docked-in-a-harbor-P6w-Vuh6JiU"
+              >Lagoon tours · ELISA KERSCHBAUMER</a
+            >
+          </li>
+          <li>
+            <a href="https://unsplash.com/photos/tuk-tuk-and-cars-on-a-busy-city-street-IFfDAfUIcJU"
+              >Tuk-tuk hire · Matthew Dlr</a
+            >
+          </li>
+          <li>
+            <a href="https://unsplash.com/photos/beach-with-light-blue-water-and-cloudy-skies-jCGcWa6y4yc"
+              >Surf lessons · Manun Thakur</a
+            >
+          </li>
+          <li>
+            <a href="https://unsplash.com/photos/tea-plantations-on-a-misty-hillside-zDpRFX2n1Pw"
+              >Tea walks · Anatoly Maltsev</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/hands-exchanging-a-basket-of-green-leaves-near-coconuts-uampzM88bqU"
+              >Fresh coconuts · Thilina Alagiyawanna</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/a-person-riding-a-bicycle-on-a-dirt-road-surrounded-by-trees-RD0In5IZdpc"
+              >Bike rental · Nilantha Sanjeewa</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/a-train-traveling-over-a-bridge-in-the-middle-of-a-forest-yJYDdlhjoRY"
+              >Guesthouse · Kerafa Hussain Aiman</a
+            >
+          </li>
+          <li>
+            <a href="https://unsplash.com/photos/sri-lankan-masks-and-elephant-carvings-zqYVvE---NA"
+              >Souvenir shop · Thilina Alagiyawanna</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/rows-of-colorful-spices-in-plastic-bags-at-a-market-fZWqI5fxOoU"
+              >Homemade sambal · Thilina Alagiyawanna</a
+            >
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:This_is_a_typical_Sri_Lankan_wedding.jpg"
+              >Kandyan wedding couple · Devnim</a
+            >
+            · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized and cropped
+            to fit)
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Traditional_Sri_Lankan_bride_%26_bride%27s_mades.jpg"
+              >Kandyan bride and bridesmaids · M A Rangani</a
+            >
+            · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped to fit)
+          </li>
+          <li>
+            <a href="https://unsplash.com/photos/a-carpenter-is-using-a-saw-to-cut-wood-tvoxfUSV_fg"
+              >Carpentry · Saad Ahmad</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/construction-workers-on-a-building-site-with-solar-panels-J1-WHtIO4qs"
+              >Building site · Ben Koorengevel</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://unsplash.com/photos/wall-display-of-assorted-tools-and-hardware-in-a-store-ciY4tc7539I"
+              >Hardware · Darien Attridge</a
+            >
+          </li>
+        </ul>
+      </details>
+      <div class="legal">
+        <span>© 2026 Invoru</span><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a
+        ><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a><a href="./">Home ↗</a>
+      </div>
+    </footer>
+    <dialog id="taxExample" aria-label="Sample tax invoice">
+      <form method="dialog">
+        <span>Illustrative invoice · Not valid for tax purposes</span><button>Close ×</button>
+      </form>
+      <div class="pan">
+        <div class="sheetbox">
+          <div class="taxdoc">
+            <header><strong>TAX INVOICE</strong><b>Sample</b></header>
+            <div class="duo">
+              <div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div>
+              <div><label>DATE OF INVOICE</label>18/12/2026</div>
+            </div>
+            <div class="duo">
+              <div>
+                <label>SUPPLIER</label><b>Kandy Hardware (sample)</b><br />TIN: 123456789<br />VAT No:
+                123456789-7000<br />12 Peradeniya Road, Kandy<br />081 000 0000
+              </div>
+              <div>
+                <label>PURCHASER</label><b>Lanka Builders (sample)</b><br />TIN: 987654321<br />VAT No:
+                987654321-7000<br />5 Main Street, Kandy
+              </div>
+            </div>
+            <div class="duo">
+              <div><label>DATE OF SUPPLY</label>18/12/2026</div>
+              <div><label>PLACE OF SUPPLY</label>Kandy</div>
+              <div><label>MODE OF PAYMENT</label>Bank transfer</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Unit price</th>
+                  <th>Value excl. VAT</th>
+                  <th>VAT rate</th>
+                  <th>VAT</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Cement 50kg (bag)</td>
+                  <td>20</td>
+                  <td>1,000.00</td>
+                  <td>20,000.00</td>
+                  <td>18%</td>
+                  <td>3,600.00</td>
+                  <td>23,600.00</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Steel bar 12mm (length)</td>
+                  <td>10</td>
+                  <td>2,450.00</td>
+                  <td>24,500.00</td>
+                  <td>18%</td>
+                  <td>4,410.00</td>
+                  <td>28,910.00</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>PVC pipe 1" (length)</td>
+                  <td>12</td>
+                  <td>800.00</td>
+                  <td>9,600.00</td>
+                  <td>18%</td>
+                  <td>1,728.00</td>
+                  <td>11,328.00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="amounts">
+              <div>Total value excl. VAT <b>Rs 54,100.00</b></div>
+              <div>VAT <b>Rs 9,738.00</b></div>
+              <div>Total amount incl. VAT <b>Rs 63,838.00</b></div>
+            </div>
+            <b>Rupees Sixty Three Thousand Eight Hundred Thirty Eight Only</b>
+            <div class="duo">
+              <div><label>BANK DETAILS</label>Sample Bank, Kandy branch<br />Account 0000 0000 0000</div>
+              <div><label>TERMS</label>Payment within 30 days.</div>
+            </div>
+            <label>Made with Invoru. Document check code: SAMPLE-NOT-REAL</label>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <script defer src="costing.js"></script>
+    <script defer src="studio.js"></script>
+  </body>
+</html>

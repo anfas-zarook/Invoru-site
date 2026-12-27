@@ -1,0 +1,585 @@
+
+.taxdoc {
+  padding: 4cqw 5cqw;
+  font:
+    1.73cqw/1.55 Inter,
+    Arial,
+    sans-serif;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  width: min(96vw, 830px);
+  max-height: 92dvh;
+  max-width: 96vw;
+}
+dialog::backdrop {
+  background: #0f172ab5;
+}
+dialog form {
+  padding: 14px 18px;
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 3;
+}
+dialog button {
+  color: #4338ca;
+}
+.pan {
+  overflow: auto;
+}
+.pan .sheetbox {
+  min-width: 695px;
+}
+/* Tax invoice preview */
+.taxdoc header,
+.duo,
+.amounts div,
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.taxdoc header strong {
+  font-size: 3.3cqw;
+}
+.taxdoc header b {
+  background: #eef2ff;
+  padding: 0.5cqw 1.6cqw;
+  color: #3730a3;
+}
+.duo {
+  align-items: start;
+  padding: 1.7cqw 0;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 1cqw;
+}
+.duo > div {
+  flex: 1;
+}
+.taxdoc label {
+  display: block;
+  color: #59657e;
+  font-size: 1.38cqw;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.taxdoc table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 1.48cqw;
+}
+.taxdoc th {
+  background: #eef2ff;
+  color: #312e81;
+}
+.taxdoc :is(td, th) {
+  padding: 1.1cqw 0.48cqw;
+  border-bottom: 1px solid #e2e8f0;
+}
+.taxdoc :is(td, th):nth-child(2) {
+  text-align: left;
+}
+.amounts {
+  margin: 1.5cqw 0 1.6cqw auto;
+  width: 49%;
+}
+.amounts div {
+  padding: 0.5cqw;
+}
+.amounts div:last-child {
+  background: #eef2ff;
+  color: #312e81;
+  font-weight: bold;
+  font-size: 1.95cqw;
+}
+.enlarge {
+  color: #4338ca;
+  font-size: 14px;
+  padding: 18px 0;
+  width: 100%;
+}
+.showcase .sheetbox {
+  cursor: zoom-in;
+}
+
+/* City scenes and controls */
+.town {
+  position: relative;
+  width: min(100%, 1160px);
+  margin: 12px auto 0;
+  aspect-ratio: 3/1;
+  mix-blend-mode: multiply;
+  overflow: hidden;
+}
+.town .street,
+.town svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  mask-image: none;
+}
+.town svg {
+  pointer-events: none;
+}
+@media (min-width: 961px) {
+  .town {
+    mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  }
+}
+.postmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #485675;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.postmark button {
+  font: inherit;
+  color: #5039ce;
+  border: 1px solid #dedfe9;
+  background: transparent;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.postmark button:hover {
+  background: #ecebff;
+}
+.town .air {
+  animation: valley 12s ease-in-out infinite alternate;
+}
+.town .steam {
+  animation: kettle 3.2s ease-out infinite;
+}
+.town .birds {
+  animation: glide 17s linear infinite;
+}
+.town .water {
+  animation: glitter 3.6s ease-in-out infinite alternate;
+}
+.town .light {
+  animation: lamp 4s ease-in-out infinite alternate;
+}
+@keyframes valley {
+  from {
+    transform: translateX(-90px);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateX(84px);
+    opacity: 0.95;
+  }
+}
+@keyframes kettle {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(15px, -42px);
+  }
+}
+@keyframes glide {
+  0% {
+    transform: translate(-155px, 23px);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(0, -7px);
+  }
+  100% {
+    transform: translate(206px, 4px);
+    opacity: 0;
+  }
+}
+@keyframes glitter {
+  from {
+    opacity: 0.18;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(12px);
+  }
+}
+@keyframes lamp {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 0.82;
+  }
+}
+.town.offscreen svg *,
+.town.paused svg * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .town svg,
+  .postmark button {
+    display: none;
+  }
+}
+.town .beam {
+  animation: sweep 6s ease-in-out infinite;
+  transform-origin: 659px 63px;
+}
+@keyframes sweep {
+  0%,
+  100% {
+    transform: scaleX(0.03);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+}
+@keyframes breeze {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.town .swell {
+  animation: surf 4s ease-out infinite;
+}
+@keyframes surf {
+  0% {
+    opacity: 0;
+    transform: translate(20px, -7px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, 7px);
+  }
+}
+.town .birds {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .town svg * {
+    animation: none !important;
+  }
+  .town .birds,
+  .town .steam,
+  .town .air,
+  .town .light {
+    display: none;
+  }
+}
+.town.lite :is(.birds, .air, .light) {
+  display: none;
+}
+.town.teaTown {
+  aspect-ratio: auto !important;
+  mask-image: none;
+  mix-blend-mode: normal;
+}
+.teaTown .hattonScene {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3/1;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 5% 94%, transparent);
+}
+.teaTown .hattonScene img.street {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 400%;
+  max-height: none;
+  transform: translateY(calc(-25% * var(--row, 0)));
+  object-fit: fill;
+  opacity: 0;
+}
+.teaTown .hattonScene img:first-child {
+  opacity: 1;
+}
+.teaTown .teaSlip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #dedfee;
+  border-radius: 9px;
+  gap: 0;
+  padding: 10px 14px;
+  font:
+    500 14px/1.4 Inter,
+    system-ui,
+    sans-serif;
+  color: #202944;
+  box-shadow: 0 4px 14px #31377609;
+}
+.teaTown .teaBrand {
+  display: block;
+  flex: none;
+  padding-right: 12px;
+  border-right: 1px solid #dee1ee;
+}
+.teaTown .teaBrand svg {
+  display: block;
+  position: static;
+  width: 72px;
+  height: auto;
+}
+.teaTown .teaSteps {
+  display: grid;
+  gap: 0;
+  padding-left: 12px;
+  text-align: center;
+}
+.teaSteps span {
+  grid-area: 1/1;
+  opacity: 0;
+}
+.teaSteps span:first-child {
+  opacity: 1;
+}
+.teaSteps span:nth-child(3) {
+  color: #246247;
+}
+.teaTown .teaPing {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+p.hattonLine {
+  text-align: center;
+  margin: 12px auto 6px;
+  font:
+    italic 17px/1.35 Georgia,
+    serif;
+  color: #49447e;
+}
+@media (max-width: 480px) {
+  .teaTown .teaSlip {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .teaTown .teaBrand svg {
+    width: 58px;
+  }
+  p.hattonLine {
+    font-size: 15px;
+  }
+}
+@keyframes teaFrame {
+  0%,
+  23% {
+    opacity: 1;
+  }
+  25%,
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes teaArrival {
+  0%,
+  50%,
+  59%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  52% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .teaReady .hattonScene img.street,
+  .teaReady .teaSteps span {
+    animation: teaFrame 20s linear infinite;
+    animation-delay: calc(var(--row, 0) * 5s - 20s);
+  }
+  .teaReady .teaSteps span:nth-child(2) {
+    --row: 1;
+  }
+  .teaReady .teaSteps span:nth-child(3) {
+    --row: 2;
+  }
+  .teaReady .teaSteps span:nth-child(4) {
+    --row: 3;
+  }
+  .teaReady .teaPing {
+    animation: teaArrival 20s linear infinite;
+  }
+  .teaTown:is(.paused, .offscreen) * {
+    animation-play-state: paused !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teaReady .hattonScene img.street:first-child,
+  .teaReady .teaSteps span:first-child {
+    opacity: 0;
+  }
+  .teaReady .hattonScene img.street:nth-child(3),
+  .teaReady .teaSteps span:nth-child(2) {
+    opacity: 1;
+  }
+}
+
+.teaTown .teaReceipt {
+  display: none;
+}
+@media (min-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .teaTown.teaReady .teaReceipt {
+    display: grid;
+    position: absolute;
+    top: 46%;
+    right: 51%;
+    padding: 12px 16px;
+    background: #fffe;
+    box-shadow: 0 4px 16px #26215c21;
+    border: 1px solid #dbdaf2;
+    border-radius: 9px;
+    text-align: left;
+    gap: 5px;
+    font:
+      13px/1.35 Inter,
+      system-ui;
+    color: #182346;
+    animation: teaInvoice 20s ease-in-out infinite;
+    opacity: 0;
+  }
+  .teaTown .teaReceipt svg {
+    position: static;
+    width: 70px;
+    height: auto;
+  }
+  .teaReceipt b:last-child {
+    border-top: 1px solid #dedfee;
+    padding-top: 5px;
+    color: #4338ca;
+  }
+}
+@keyframes teaInvoice {
+  0%,
+  26%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  29%,
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.teaTown.teaReady .fortCafe .teaReceipt {
+  right: auto;
+  left: 66%;
+  top: 49%;
+}
+.teaTown .hattonScene.lionRock {
+  aspect-ratio: 1536/362;
+}
+.teaTown.teaReady .lionRock .teaReceipt {
+  top: 32%;
+  left: 42%;
+}
+.lionRock > svg {
+  width: 100%;
+  height: 100%;
+} /* A single static alpha mask softens the perimeter of every frame. */
+.teaTown.hasWash .hattonScene {
+  -webkit-mask: url("wash.png") center/100% 100% no-repeat;
+  mask: url("wash.png") center/100% 100% no-repeat;
+}
+
+.postmark {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 12px auto 0;
+}
+.postmark span {
+  min-width: 9em;
+  text-align: center;
+}
+.postmark #cityPrev,
+.postmark #cityNext {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 19px;
+}
+#cityInvoice {
+  display: block;
+  margin: 5px auto 10px;
+  padding: 9px;
+  color: #4935c6;
+  font:
+    500 15px/1.4 Inter,
+    system-ui;
+  min-height: 44px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+#cityInvoice:hover {
+  text-decoration: underline;
+}
+@media (max-width: 535px) {
+  .postmark #cityPause {
+    order: 4;
+    flex-basis: 100%;
+    border: none;
+    min-height: 38px;
+  }
+}
+
+.town .spark {
+  animation: gemShine 3s ease-in-out infinite;
+}
+@keyframes gemShine {
+  0%,
+  65%,
+  100% {
+    opacity: 0.05;
+  }
+  78% {
+    opacity: 1;
+  }
+}
