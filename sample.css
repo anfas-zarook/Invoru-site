@@ -1,0 +1,20 @@
+.taxdoc{padding:4cqw 5cqw;font:1.73cqw/1.55 Inter,Arial,sans-serif;color:#0f172a;font-variant-numeric:tabular-nums}
+.taxdoc header,.duo,.amounts div,dialog form{display:flex;align-items:center;justify-content:space-between}
+.taxdoc header strong{font-size:3.3cqw}
+.taxdoc header b{background:#eef2ff;padding:.5cqw 1.6cqw;color:#3730a3}
+.duo{align-items:start;padding:1.7cqw 0;border-top:1px solid #e2e8f0;margin-top:1cqw}
+.duo>div{flex:1}
+.taxdoc label{display:block;color:#59657e;font-size:1.38cqw;font-weight:600;letter-spacing:.04em}
+.taxdoc table{width:100%;border-collapse:collapse;text-align:right;font-size:1.48cqw}
+.taxdoc th{background:#eef2ff;color:#312e81}
+.taxdoc :is(td,th){padding:1.1cqw .48cqw;border-bottom:1px solid #e2e8f0}
+.taxdoc :is(td,th):nth-child(2){text-align:left}
+.amounts{margin:1.5cqw 0 1.6cqw auto;width:49%}
+.amounts div{padding:.5cqw}
+.amounts div:last-child{background:#eef2ff;color:#312e81;font-weight:bold;font-size:1.95cqw}
+dialog{padding:0;border:none;border-radius:12px;width:min(96vw,830px);max-height:92dvh;max-width:96vw}
+dialog::backdrop{background:#0f172ab5}
+dialog form{padding:14px 18px;font-size:13px;position:sticky;top:0;background:white;z-index:3}
+dialog button{color:#4338ca}
+.pan{overflow:auto}
+.pan .sheetbox{min-width:695px}

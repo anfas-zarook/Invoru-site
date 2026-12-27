@@ -1,29 +1,73 @@
-(()=>{
-let businessName='';
-const sampleDrafts=new Map();
-const demoCurrency=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function showInvoice(job,slot=-1,sector,extraProducts,city=-1){
- const [id,trade,,defaultShop,item,count,price,fee,extra]=job;
- const shop=()=>businessName||defaultShop;
- let customerView=false;
- const buyer=({farm:'Nimal Stores',retail:'Kavindi Perera',service:'Dilan Fernando',textile:'Ayesha Iqbal',travel:'Maya Joseph',craft:'Nisha Kumar',food:'Amaya Silva'})[sector]||'Amaya Silva';
- const extras=[
- ['Stone inspection',800,'Re-cutting',3200],['Aluwa · box of 10',750,'Kavum · dozen',1200],['Table runner',1900,'Cotton shawl',2500],['Cinnamon · 100 g',850,'Pepper · 100 g',450],['Batik sarong',3900,'Cotton wrap',2200],['Prawns · kg',3200,'Squid · kg',2300],['Watalappan',250,'Vegetable packet',650],['Carved bowl',2100,'Wooden mask',3800],['Clay mug',950,'Serving bowl',1600],['Green tea · 100 g',600,'Tea tin',450],['Bananas · kg',320,'Limes · kg',620],['Coir pot',160,'Husk chips · bag',450],['Fish curry',350,'Dhal',180],['Plain hopper',80,'Lunu miris',150],['Americano',550,'Cappuccino',700],['Ribbon cake',4200,'Cupcake',250],['Retouching',850,'Extra print',400],['Hemming',450,'Lining',600],['Beaded necklace',3400,'Earrings',850]
- ][slot]||extraProducts||['Packaging',100,'Local delivery',350];
- const products=city>=0?[[item,price],...(extra?[[fee,extra]]:[]),[job[9],job[10]]]:[[item,price],...(extra>=1?[[fee,extra]]:[]),[extras[0],extras[1]],[extras[2],extras[3]],...(extra>=1&&/delivery|postage|transport|drop-off/i.test(fee)?[]:[['Courier',450]])];
- const customers=[buyer,'Little Stars Day Care',buyer==='Nimal Stores'?'Lake Road Café':'Nimal Stores','Sea Breeze Guest House (Pvt) Ltd','Cash customer'];
- const line=(j,q=1)=>({j,q,p:products[j][1],tax:'18%',d:0,unit:'%'});
- let state={rows:[line(0,count),...(extra>=1?[line(1)]:[])],tax:extra>0&&extra<1,customer:extra>0&&extra<1?customers[3]:customers[0],discount:0};
- if(city>=0){
- state.tax=false;state.customer=buyer;
- if(city===4)state.discount=10;
- if(city===10)state.rows.push(line(2));
- }
- let issued=false,paidAmount=0,history=[],saved=false;
- const numberLabel=city>=0?'#'+String(42+city).padStart(4,'0'):'DEMO-001';
- const host=document.createElement('div'),root=host.attachShadow({mode:'open'});
+(() => {
+  // Static marketing example shared by both pages. Never interpolate user input here.
+  const sample = document.querySelector('.taxdoc');
+  if (sample) sample.innerHTML = `
+<header><strong>TAX INVOICE</strong><b>Sample</b></header>
+<div class=duo><div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div><div><label>DATE OF INVOICE</label>18/12/2026</div></div>
+<div class=duo><div><label>SUPPLIER</label><b>Kandy Hardware (sample)</b><br>TIN: 123456789<br>VAT No: 123456789-7000<br>12 Peradeniya Road, Kandy<br>081 000 0000</div><div><label>PURCHASER</label><b>Lanka Builders (sample)</b><br>TIN: 987654321<br>VAT No: 987654321-7000<br>5 Main Street, Kandy</div></div>
+<div class=duo><div><label>DATE OF SUPPLY</label>18/12/2026</div><div><label>PLACE OF SUPPLY</label>Kandy</div><div><label>MODE OF PAYMENT</label>Bank transfer</div></div>
+<table><thead>
+<tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Value excl. VAT</th><th>VAT rate</th><th>VAT</th><th>Total</th></tr></thead><tbody>
+<tr><td>1</td><td>Cement 50kg (bag)</td><td>20</td><td>1,000.00</td><td>20,000.00</td><td>18%</td><td>3,600.00</td><td>23,600.00</td></tr>
+<tr><td>2</td><td>Steel bar 12mm (length)</td><td>10</td><td>2,450.00</td><td>24,500.00</td><td>18%</td><td>4,410.00</td><td>28,910.00</td></tr>
+<tr><td>3</td><td>PVC pipe 1" (length)</td><td>12</td><td>800.00</td><td>9,600.00</td><td>18%</td><td>1,728.00</td><td>11,328.00</td></tr></tbody></table>
+<div class=amounts><div>Total value excl. VAT <b>Rs 54,100.00</b></div><div>VAT <b>Rs 9,738.00</b></div><div>Total amount incl. VAT <b>Rs 63,838.00</b></div></div>
+<b>Rupees Sixty Three Thousand Eight Hundred Thirty Eight Only</b>
+<div class=duo><div><label>BANK DETAILS</label>Sample Bank, Kandy branch<br>Account 0000 0000 0000</div><div><label>TERMS</label>Payment within 30 days.</div></div>
+<label>Made with Invoru. Document check code: SAMPLE-NOT-REAL</label>`;
 
- root.innerHTML=`<style>
+  let businessName = '';
+  const sampleDrafts = new Map();
+  const demoCurrency = new Intl.NumberFormat('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  function showInvoice(job, slot = -1, sector, extraProducts, city = -1) {
+    const [id,,, defaultShop, item, count, price, fee, extra] = job;
+    const shop = () => businessName || defaultShop;
+    let customerView = false;
+    const buyer = {
+      farm: 'Nimal Stores',
+      retail: 'Kavindi Perera',
+      service: 'Dilan Fernando',
+      textile: 'Ayesha Iqbal',
+      travel: 'Maya Joseph',
+      craft: 'Nisha Kumar',
+      food: 'Amaya Silva'
+    }[sector] || 'Amaya Silva';
+    const extras = [['Stone inspection', 800, 'Re-cutting', 3200], ['Aluwa · box of 10', 750, 'Kavum · dozen', 1200], ['Table runner', 1900, 'Cotton shawl', 2500], ['Cinnamon · 100 g', 850, 'Pepper · 100 g', 450], ['Batik sarong', 3900, 'Cotton wrap', 2200], ['Prawns · kg', 3200, 'Squid · kg', 2300], ['Watalappan', 250, 'Vegetable packet', 650], ['Carved bowl', 2100, 'Wooden mask', 3800], ['Clay mug', 950, 'Serving bowl', 1600], ['Green tea · 100 g', 600, 'Tea tin', 450], ['Bananas · kg', 320, 'Limes · kg', 620], ['Coir pot', 160, 'Husk chips · bag', 450], ['Fish curry', 350, 'Dhal', 180], ['Plain hopper', 80, 'Lunu miris', 150], ['Americano', 550, 'Cappuccino', 700], ['Ribbon cake', 4200, 'Cupcake', 250], ['Retouching', 850, 'Extra print', 400], ['Hemming', 450, 'Lining', 600], ['Beaded necklace', 3400, 'Earrings', 850]][slot] || extraProducts || ['Packaging', 100, 'Local delivery', 350];
+    const products = city >= 0 ? [[item, price], ...(extra ? [[fee, extra]] : []), [job[9], job[10]]] : [[item, price], ...(extra >= 1 ? [[fee, extra]] : []), [extras[0], extras[1]], [extras[2], extras[3]], ...(extra >= 1 && /delivery|postage|transport|drop-off/i.test(fee) ? [] : [['Courier', 450]])];
+    const customers = [buyer, 'Little Stars Day Care', buyer === 'Nimal Stores' ? 'Lake Road Café' : 'Nimal Stores', 'Sea Breeze Guest House (Pvt) Ltd', 'Cash customer'];
+    const line = (j, q = 1) => ({
+      j,
+      q,
+      p: products[j][1],
+      tax: '18%',
+      d: 0,
+      unit: '%'
+    });
+    let state = {
+      rows: [line(0, count), ...(extra >= 1 ? [line(1)] : [])],
+      tax: extra > 0 && extra < 1,
+      customer: extra > 0 && extra < 1 ? customers[3] : customers[0],
+      discount: 0
+    };
+    if (city >= 0) {
+      state.tax = false;
+      state.customer = buyer;
+      if (city === 4) state.discount = 10;
+      if (city === 10) state.rows.push(line(2));
+    }
+    let issued = false,
+      paidAmount = 0,
+      history = [],
+      saved = false;
+    const numberLabel = city >= 0 ? '#' + String(42 + city).padStart(4, '0') : 'DEMO-001';
+    const host = document.createElement('div'),
+      root = host.attachShadow({
+        mode: 'open'
+      });
+    root.innerHTML = `<style>
  *{box-sizing:border-box}dialog{font:15px/1.4 Inter,system-ui,sans-serif;color:#171e32;border:0;padding:0;width:min(1150px,95vw);height:min(810px,92dvh);max-width:none;max-height:none;border-radius:16px;background:#f8fafc;overflow:hidden;box-shadow:0 20px 80px #0c173642;--v:#4338ca;--b:1px solid #e1e6ed}
  dialog::backdrop{background:#0f183565;backdrop-filter:blur(5px)}
  button,input,select,a{font:inherit;min-width:0;min-height:42px;padding:9px 12px;border:var(--b);border-radius:10px;background:white;color:inherit}
@@ -90,149 +134,326 @@ function showInvoice(job,slot=-1,sector,extraProducts,city=-1){
  #sellerName{margin-top:5px}#seller{overflow-wrap:anywhere}
  @media(prefers-reduced-motion:no-preference){.receipt{animation:invoicePaper .2s ease-out}@keyframes invoicePaper{from{opacity:.5;transform:translateY(4px)}}}
  </style><dialog id="demo" aria-label="Invoru invoice demo"><div id="screen"></div><dialog id="sheet" aria-label="Invoice options"></dialog></dialog>`;
- const $=s=>root.querySelector(s),demo=$('#demo'),sheet=$('#sheet'),screen=$('#screen'),mobile=matchMedia('(max-width:780px)');
- demo.addEventListener('cancel',e=>{if(sheet.open){e.preventDefault();sheet.close()}});
- const prev=document.documentElement.style.overflow;
-
- demo.onclose=()=>{document.documentElement.classList.remove('invoice-open');document.documentElement.style.overflow=prev;mobile.removeEventListener('change',draw);host.remove()};
- const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const fmt=c=>demoCurrency.format(c/100),rs=c=>'Rs '+fmt(c);
- const net=r=>{const base=Math.round(Math.round(r.p*100)*Math.round(r.q*100)/100);return base-Math.round(r.unit==='%'?base*r.d/100:r.d*100)};
- function calc(){
- let total=0,vat=0,base=0,off=0;
- const lines=state.rows.map(r=>{
- const n=net(r);base+=n;const disc=Math.round(base*Math.round(state.discount*100)/10000)-off;off+=disc;
- const value=n-disc,tax=state.tax&&r.tax==='18%'?Math.round(value*18/100):0;
- total+=value+tax;vat+=tax;return {...r,value,taxAmount:tax};
- });
- return {total,vat,lines,off:state.rows.reduce((a,r)=>a+Math.round(Math.round(r.p*100)*Math.round(r.q*100)/100),0)-total+vat};
- }
- const btn=(action,label,cls='')=>`<button type="button" class="${cls}" ${/^(plus:|minus:|less|more)/.test(action)?'aria-label="'+(/^(plus:|more)/.test(action)?'Increase':'Decrease')+' quantity"':''} ${action==='exit'?'aria-label="Close demo"':''} data-a="${action}">${label}</button>`;
- const pair=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
- const tabs=(opts,val,key)=>'<div class="tabs">'+opts.map(x=>btn(key+':'+x,x,x===val?'on':'')).join('')+'</div>';
- const name=r=>esc(products[r.j][0]);
- const number=(key,v,min,max,step='.01')=>`<input type="number" inputmode="decimal" id="${key}" aria-label="${({qty:"Quantity",price:"Price each in rupees",disc:"Line discount",amount:"Amount received",pct:"Bill discount percent"})[key]}" required min="${min}" max="${max}" step="${step}" value="${v}">`;
- const open=(title,body)=>{sheet.innerHTML='<div class="stack"><div class="row"><strong>'+title+'</strong>'+btn('cancel','Close ×','text')+'</div>'+body+'</div>';sheet.showModal()};
- const close=()=>{if(sheet.open)sheet.close()};
- const catalog=()=>`<div class="stack"><div class="row"><b>Items (${state.rows.length})</b><small>Tap a line to change it</small></div><input id="findItem" type="search" aria-label="Find an item" placeholder="Add item by name"><div class="grid">${products.map(([p,v],j)=>{const row=state.rows.find(r=>r.j===j);return btn('add:'+j,esc(p)+'<small>'+rs((row?.p??v)*100)+(row?' · × '+row.q:'')+'</small>',row?'chosen':'')}).join('')}</div></div>`;
- function draw(){
- const {total,vat,lines,off}=calc(),due=total-paidAmount;
- const scroll=$('.right .scroll')?.scrollTop||0;
- const head=`<header><span class="desktop">${document.querySelector('.brand svg').outerHTML}</span>${btn('exit','←','text')}<b class="fill">${issued?'Invoice':'New invoice'}</b><span class="badge">Demo mode</span>${issued?btn('exit','Close','text mobile'):btn('save',saved?'Saved ✓':'Save draft','text')}${btn('exit','×','desktop demoExit')}</header>`;
- if(issued){
- const groups=[lines.filter(r=>state.tax&&r.tax!=='Exempt'),lines.filter(r=>!state.tax||r.tax==='Exempt')].filter(g=>g.length);
- const bill=`${groups.map((g,j)=>{let t=g.reduce((a,r)=>a+r.taxAmount,0),v=g.reduce((a,r)=>a+r.value,0);
- return '<div class="box stack"><small>'+(city>=0?numberLabel+(groups.length>1?'-'+(j+1):''):'DEMO-00'+(j+1))+' · '+(state.tax&&g[0].tax!=='Exempt'?'TAX INVOICE':'INVOICE')+'</small>'+g.map(r=>pair(name(r)+'<small>'+r.q+' × '+rs(r.p*100)+(state.tax?' · VAT '+r.tax:'')+'</small>',fmt(r.value+r.taxAmount))).join('')+(t?pair('VAT',rs(t)):'')+(groups.length>1?pair('Part total',rs(v+t)):'')+'</div>'}).join('')}
- <div class="box tint stack">${off?pair('Discount included',rs(off)):''}${pair('Sale total',rs(total))}${history.map(h=>pair(h.method==='Deposit'?'Deposit received':'Paid by '+h.method,rs(h.amount))).join('')}${pair('Balance due',rs(due))}</div>`;
- const switcher='<div class="tabs views" role="group" aria-label="Invoice view">'+['Business','Customer'].map((v,k)=>'<button data-a="view:'+k+'" aria-pressed="'+(customerView===!!k)+'" class="'+(customerView===!!k?'on':'')+'">'+v+' view</button>').join('')+'</div>';
- if(customerView){
- const initials=shop().trim().split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
- screen.innerHTML=head+`<div class="scroll customerPage"><div class="stack paper">${switcher}<div class="box stack receipt">
- <div class="row"><span class="mark">${esc(initials)}</span><strong class="fill">${esc(shop())}</strong><b class="badge ${due?'':'success'}">${due?paidAmount?'Part paid':'Unpaid':'Paid ✓'}</b></div>
+    const $ = s => root.querySelector(s),
+      demo = $('#demo'),
+      sheet = $('#sheet'),
+      screen = $('#screen'),
+      mobile = matchMedia('(max-width:780px)');
+    demo.addEventListener('cancel', e => {
+      if (sheet.open) {
+        e.preventDefault();
+        sheet.close();
+      }
+    });
+    const prev = document.documentElement.style.overflow;
+    demo.onclose = () => {
+      document.documentElement.classList.remove('invoice-open');
+      document.documentElement.style.overflow = prev;
+      mobile.removeEventListener('change', draw);
+      host.remove();
+    };
+    const esc = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const fmt = c => demoCurrency.format(c / 100),
+      rs = c => 'Rs ' + fmt(c);
+    // All invoice totals are in cents. Round a quantity only once per line.
+    const gross = r => Math.round(Math.round(r.p * 100) * Math.round(r.q * 100) / 100);
+    const net = r => {
+      const base = gross(r);
+      return base - Math.round(r.unit === '%' ? base * r.d / 100 : r.d * 100);
+    };
+    function calc() {
+      let total = 0,
+        vat = 0,
+        base = 0,
+        off = 0;
+      const lines = state.rows.map(r => {
+        // Allocate the order discount cumulatively so rounding cannot lose a cent.
+        const n = net(r);
+        base += n;
+        const disc = Math.round(base * Math.round(state.discount * 100) / 10000) - off;
+        off += disc;
+        const value = n - disc,
+          tax = state.tax && r.tax === '18%' ? Math.round(value * 18 / 100) : 0;
+        total += value + tax;
+        vat += tax;
+        return {
+          ...r,
+          value,
+          taxAmount: tax
+        };
+      });
+      return {
+        total,
+        vat,
+        lines,
+        off: state.rows.reduce((a, r) => a + gross(r), 0) - total + vat
+      };
+    }
+    const btn = (action, label, cls = '') => `<button type="button" class="${cls}" ${/^(plus:|minus:|less|more)/.test(action) ? 'aria-label="' + (/^(plus:|more)/.test(action) ? 'Increase' : 'Decrease') + ' quantity"' : ''} ${action === 'exit' ? 'aria-label="Close demo"' : ''} data-a="${action}">${label}</button>`;
+    const pair = (a, b) => `<div class="row"><span>${a}</span><b>${b}</b></div>`;
+    const tabs = (opts, val, key) => '<div class="tabs">' + opts.map(x => btn(key + ':' + x, x, x === val ? 'on' : '')).join('') + '</div>';
+    const name = r => esc(products[r.j][0]);
+    const number = (key, v, min, max, step = '.01') => `<input type="number" inputmode="decimal" id="${key}" aria-label="${{
+      qty: "Quantity",
+      price: "Price each in rupees",
+      disc: "Line discount",
+      amount: "Amount received",
+      pct: "Bill discount percent"
+    }[key]}" required min="${min}" max="${max}" step="${step}" value="${v}">`;
+    const open = (title, body) => {
+      sheet.innerHTML = '<div class="stack"><div class="row"><strong>' + title + '</strong>' + btn('cancel', 'Close ×', 'text') + '</div>' + body + '</div>';
+      sheet.showModal();
+    };
+    const close = () => {
+      if (sheet.open) sheet.close();
+    };
+    const catalog = () => `<div class="stack"><div class="row"><b>Items (${state.rows.length})</b><small>Tap a line to change it</small></div><input id="findItem" type="search" aria-label="Find an item" placeholder="Add item by name"><div class="grid">${products.map(([p, v], j) => {
+      const row = state.rows.find(r => r.j === j);
+      return btn('add:' + j, esc(p) + '<small>' + rs((row?.p ?? v) * 100) + (row ? ' · × ' + row.q : '') + '</small>', row ? 'chosen' : '');
+    }).join('')}</div></div>`;
+    function draw() {
+      const {
+          total,
+          vat,
+          lines,
+          off
+        } = calc(),
+        due = total - paidAmount;
+      const scroll = $('.right .scroll')?.scrollTop || 0;
+      const head = `<header><span class="desktop">${document.querySelector('.brand svg').outerHTML}</span>${btn('exit', '←', 'text')}<b class="fill">${issued ? 'Invoice' : 'New invoice'}</b><span class="badge">Demo mode</span>${issued ? btn('exit', 'Close', 'text mobile') : btn('save', saved ? 'Saved ✓' : 'Save draft', 'text')}${btn('exit', '×', 'desktop demoExit')}</header>`;
+      if (issued) {
+        const groups = [lines.filter(r => state.tax && r.tax !== 'Exempt'), lines.filter(r => !state.tax || r.tax === 'Exempt')].filter(g => g.length);
+        const bill = `${groups.map((g, j) => {
+          let t = g.reduce((a, r) => a + r.taxAmount, 0),
+            v = g.reduce((a, r) => a + r.value, 0);
+          return '<div class="box stack"><small>' + (city >= 0 ? numberLabel + (groups.length > 1 ? '-' + (j + 1) : '') : 'DEMO-00' + (j + 1)) + ' · ' + (state.tax && g[0].tax !== 'Exempt' ? 'TAX INVOICE' : 'INVOICE') + '</small>' + g.map(r => pair(name(r) + '<small>' + r.q + ' × ' + rs(r.p * 100) + (state.tax ? ' · VAT ' + r.tax : '') + '</small>', fmt(r.value + r.taxAmount))).join('') + (t ? pair('VAT', rs(t)) : '') + (groups.length > 1 ? pair('Part total', rs(v + t)) : '') + '</div>';
+        }).join('')}
+ <div class="box tint stack">${off ? pair('Discount included', rs(off)) : ''}${pair('Sale total', rs(total))}${history.map(h => pair(h.method === 'Deposit' ? 'Deposit received' : 'Paid by ' + h.method, rs(h.amount))).join('')}${pair('Balance due', rs(due))}</div>`;
+        const switcher = '<div class="tabs views" role="group" aria-label="Invoice view">' + ['Business', 'Customer'].map((v, k) => '<button data-a="view:' + k + '" aria-pressed="' + (customerView === !!k) + '" class="' + (customerView === !!k ? 'on' : '') + '">' + v + ' view</button>').join('') + '</div>';
+        if (customerView) {
+          const initials = shop().trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0]).join('').toUpperCase();
+          screen.innerHTML = head + `<div class="scroll customerPage"><div class="stack paper">${switcher}<div class="box stack receipt">
+ <div class="row"><span class="mark">${esc(initials)}</span><strong class="fill">${esc(shop())}</strong><b class="badge ${due ? '' : 'success'}">${due ? paidAmount ? 'Part paid' : 'Unpaid' : 'Paid ✓'}</b></div>
  <small>Sample invoice · ${new Date().toLocaleDateString('en-GB')}</small>
  <div>Bill to <b>${esc(state.customer)}</b></div>${bill}
  <small>Made with Invoru · Sample only</small></div>
- ${btn('share','Preview WhatsApp message','primary')}</div></div>`;
- return}
- screen.innerHTML=head+`<div class="layout preview"><div class="scroll stack">${switcher}
- <div class="row"><strong>${esc(state.customer)}</strong><b class="badge ${due?'':'success'}">${due?paidAmount?'Part paid':'Unpaid':'Paid ✓'}</b></div>
+ ${btn('share', 'Preview WhatsApp message', 'primary')}</div></div>`;
+          return;
+        }
+        screen.innerHTML = head + `<div class="layout preview"><div class="scroll stack">${switcher}
+ <div class="row"><strong>${esc(state.customer)}</strong><b class="badge ${due ? '' : 'success'}">${due ? paidAmount ? 'Part paid' : 'Unpaid' : 'Paid ✓'}</b></div>
  <small>${esc(shop())} · ${new Date().toLocaleDateString('en-GB')} · Sample only</small>
  ${bill}</div>
- <div class="scroll stack">${due?btn('pay','Record payment','primary'):''}${btn('share','Preview WhatsApp message')}${btn('again','Restart this sample')}<small>This sample stays in your browser. No payment or message is sent.</small><a class="primary" href="${document.querySelector('a[href*="mode=sign-up"]').href}">Start free with Invoru →</a></div></div>`;
- return}
- screen.innerHTML=head+`<div class="layout"><div class="scroll desktop stack"><strong id="seller">${esc(shop())}</strong>${catalog()}<small>Select a product to add it. Select it again to increase the quantity.</small></div>
- <div class="right"><div class="scroll stack">${city===2?'<small>Sample deposit of Rs 1,500 applied on issue for bills of Rs 1,500 or more.</small>':""}
- ${tabs(['Tax invoice','Normal invoice'],state.tax?'Tax invoice':'Normal invoice','mode')}
+ <div class="scroll stack">${due ? btn('pay', 'Record payment', 'primary') : ''}${btn('share', 'Preview WhatsApp message')}${btn('again', 'Restart this sample')}<small>This sample stays in your browser. No payment or message is sent.</small><a class="primary" href="${document.querySelector('a[href*="mode=sign-up"]').href}">Start free with Invoru →</a></div></div>`;
+        return;
+      }
+      screen.innerHTML = head + `<div class="layout"><div class="scroll desktop stack"><strong id="seller">${esc(shop())}</strong>${catalog()}<small>Select a product to add it. Select it again to increase the quantity.</small></div>
+ <div class="right"><div class="scroll stack">${city === 2 ? '<small>Sample deposit of Rs 1,500 applied on issue for bills of Rs 1,500 or more.</small>' : ""}
+ ${tabs(['Tax invoice', 'Normal invoice'], state.tax ? 'Tax invoice' : 'Normal invoice', 'mode')}
  <label>Business name<input id="sellerName" autocomplete="off" maxlength="55" placeholder="${esc(defaultShop)}" value="${esc(businessName)}"></label>
- <div class="box row"><div><small>Customer</small><b>${esc(state.customer)}</b></div>${btn('customer','Change','text')}</div>
- ${mobile.matches?catalog():''}
- <div class="box">${state.rows.map((r,j)=>`<div class="billrow">${btn('edit:'+j,name(r)+'<small>'+rs(r.p*100)+(r.d?' · Discount applied':'')+'</small>','text')}<div class="step">${btn('minus:'+j,'−','text')}${r.q}${btn('plus:'+j,'+','text')}</div><b class="amount">${fmt(net(r))}</b></div>`).join('')||'Choose an item above to start your bill.'}</div>
- <div class="box stack">${pair('Paid by','Not paid yet')}${pair('Supplied','Today')}<div class="row rule">Discount on the whole bill${btn('discount',state.discount?state.discount+'%':'Add','text')}</div></div>
- <small>Issue a sample to try recording a payment. Nothing is sent to Invoru.</small>${sampleDrafts.has(id)?btn('restore','Restore saved draft'):''}
- </div><div class="foot stack">${off?pair('Discount before VAT','−'+rs(off)):''}${state.tax?pair('VAT',rs(vat)):''}
- <div class="row"><div aria-live="polite"><small>Total${state.tax?' incl. VAT':''}</small><strong>${rs(total)}</strong></div>${btn('issue',state.tax?'Issue tax invoice':'Issue invoice','primary')}</div></div></div></div>`;
- $('#sellerName').oninput=e=>{businessName=e.target.value.trim();$('#seller').textContent=shop()};
- $('[data-a="issue"]').disabled=!lines.length;
- if(scroll) $('.right .scroll').scrollTop=scroll;
- $('#findItem').oninput=e=>root.querySelectorAll('.grid button').forEach((b,j)=>b.hidden=!products[j][0].toLowerCase().includes(e.target.value.toLowerCase()));
- }
- let editing,temp;
- function editor(j){
- editing=j;temp={...state.rows[j]};
- open(name(temp),`<div class="row"><label class="fill">Quantity<div class="step">${btn('less','−','text')}${number('qty',temp.q,.01,9999)}${btn('more','+','text')}</div></label><label class="fill">Price each, Rs${number('price',temp.p,0,9999999)}</label></div>
- ${state.tax?'<small>VAT</small>'+tabs(['18%','Zero','Exempt'],temp.tax,'tax'):''}
- <small>Discount on this line</small><div class="row">${tabs(['Rs','%'],temp.unit,'unit')}${number('disc',temp.d,0,99999999)}</div>
- ${pair('Line total','<output></output>')}<div class="row">${btn('remove','Remove','text')}${btn('done','Done','primary fill')}</div>`);
- sheet.oninput=updateLine;updateLine();
- }
- function updateLine(){
- temp.q=+$('#qty').value;temp.p=+$('#price').value;temp.d=+$('#disc').value;
- const ok=[...sheet.querySelectorAll('input')].every(e=>e.validity.valid)&&net(temp)>=0&&(temp.unit!=='%'||temp.d<=100);
- $('output').textContent=ok?rs(net(temp)):'Check values';$('[data-a="done"]').disabled=!ok;
- }
- function change(){close();saved=false;draw()}
- // Dismiss only the top dialog when the entire click is on its backdrop.
- let pressedOutside=null;
- function backdrop(e){
-   if(mobile.matches)return null;
-   const top=sheet.open?sheet:demo;
-   if(e.target!==top)return null;
-   const box=top.getBoundingClientRect();
-   return e.clientX<box.left||e.clientX>=box.right||e.clientY<box.top||e.clientY>=box.bottom?top:null;
- }
- demo.onpointerdown=e=>{pressedOutside=e.button===0?backdrop(e):null};
- demo.onpointercancel=()=>{pressedOutside=null};
- demo.onclick=e=>{
- const start=pressedOutside;
- pressedOutside=null;
- if(start && e.detail && backdrop(e)===start)return start.close();
- const b=e.target.closest('[data-a]');if(!b)return;
- const [a,x]=b.dataset.a.split(':'),j=Number(x),r=state.rows[j];
- switch(a){
- case 'cancel':return close();
- case 'exit':return demo.close();
- case 'mode':state.tax=x==='Tax invoice';break;
- case 'save':sampleDrafts.set(id,structuredClone(state));saved=true;return draw();
- case 'restore':state=structuredClone(sampleDrafts.get(id));break;
- case 'customer':
- open('Customer','<input id="who" aria-label="Sample customer name" maxlength="60" placeholder="Search or enter a sample name">'+customers.map((c,l)=>btn('pick:'+l,c)).join('')+btn('custom','Use this name','primary'));
- $('#who').oninput=e=>sheet.querySelectorAll('[data-a^="pick"]').forEach(t=>t.hidden=!t.textContent.toLowerCase().includes(e.target.value.toLowerCase()));return;
- case 'pick':state.customer=customers[j];break;
- case 'custom':if(!$('#who').value.trim())return;state.customer=$('#who').value.trim();break;
- case 'add':{let row=state.rows.find(v=>v.j===j);if(row)row.q=Math.min(9999,+(row.q+1).toFixed(2));else state.rows.push(line(j));break}
- case 'minus':if(r.q<=1)state.rows.splice(j,1);else r.q=+(r.q-1).toFixed(2);break;
- case 'plus':r.q=Math.min(9999,+(r.q+1).toFixed(2));break;
- case 'edit':return editor(j);
- 
-case 'tax':case 'unit':temp[a]=x;for(const t of b.parentNode.children)t.classList.toggle('on',t===b);return updateLine();
- case 'less':case 'more':$('#qty').value=Math.max(.01,+$('#qty').value+(a==='less'?-1:1)).toFixed(2);return updateLine();
- case 'done':state.rows[editing]=temp;break;
- case 'remove':state.rows.splice(editing,1);break;
- case 'discount':open('Bill discount (%)',number('pct',state.discount,0,100)+btn('apply','Apply','primary'));return;
- case 'apply':if(!$('#pct').reportValidity())return;state.discount=+$('#pct').value;break;
- case 'view':customerView=x==='1';draw();$('[data-a="view:'+x+'"]').focus({preventScroll:true});return;
- case 'issue':
- if(city===2&&calc().total>=150000){paidAmount=150000;history=[{method:'Deposit',amount:paidAmount}]}
- issued=true;break;
- case 'again':demo.addEventListener('close',()=>showInvoice(job,slot,sector,extraProducts,city),{once:true});demo.close();return;
- case 'pay':{const due=(calc().total-paidAmount)/100;open('Record payment','<strong>'+esc(shop())+'</strong><label>Amount received (Rs)'+number('amount',due,.01,due)+'</label><label>Paid by<select id="method"><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>'+btn('record','Save payment','primary'));return}
- case 'record':if(!$('#amount').reportValidity())return;{let amount=Math.round(+$('#amount').value*100);paidAmount+=amount;history.push({amount,method:$('#method').value})}break;
- case 'share':return open('WhatsApp preview','<div class="box success">Hi '+esc(state.customer)+', your invoice '+numberLabel+' from ' +esc(shop())+' totals '+rs(calc().total)+'. '+(paidAmount===calc().total?'Thank you for your payment.':'Balance due is '+rs(calc().total-paidAmount)+'.')+'</div><small>Sample message only. Nothing was sent.</small>');
- }
- change()
- };
- sheet.onclose=()=>sheet.oninput=null;
- // Compose the initial editor off-document before locking page scroll.
- draw();
- document.body.append(host);
- document.documentElement.classList.add('invoice-open');
- document.documentElement.style.overflow='hidden';
- mobile.addEventListener('change',draw);
- demo.showModal();
-}
-const orders=[["Hatton Tea Corner","Ceylon tea",2,650,"",0,"Tea tin",450],["Fort Café","Hopper breakfast",2,900,"",0,"Black coffee",350],["Lake Road Flowers","Rose bouquet",1,4500,"",0,"Gift wrap",250],["Ella Hills Homestay","Room · night",1,8000,"Breakfast",1200,"Laundry",500],["City Loaf","Bread loaf",20,300,"",0,"Bread roll",80],["Jaffna Fruit Stall","Mangoes · kg",3,450,"",0,"Bananas · kg",320],["Lagoon Fish Stall","Tuna · kg",2,1600,"Prawns · kg",2400,"Squid · kg",2100],["Hilltop Berries","Strawberries · punnet",1,850,"Jam",650,"Berry juice",400],["Lotus Stall","Lotus bunch",3,200,"",0,"Jasmine garland",500],["Trinco Boat Trips","Boat trip · passenger",2,2500,"",0,"Snorkel hire",650],["Lagoon Tea Shop","Tea",1,100,"Roll",180,"Bun",120],["Ratnapura Lapidary","Gem cutting",1,6000,"Polishing",1500,"Stone inspection",800],["Coast Kitchen","Seafood lunch",2,1800,"Drinks",600,"Ice cream",450],["Lion Rock Cycles","Bicycle hire · hour",3,500,"",0,"Guide · hour",900],["Hill Country Spices","Spice pack",4,600,"Delivery",350,"Cinnamon · 100 g",450]];
-window.invoruDemo={open:showInvoice,city(n){
- const [store,item,count,price,fee,extra,more,rate]=orders[n];
- showInvoice(['city-'+n,store,'',store,item,count,price,fee,extra,more,rate],-1,'food',null,n)
-}};
+ <div class="box row"><div><small>Customer</small><b>${esc(state.customer)}</b></div>${btn('customer', 'Change', 'text')}</div>
+ ${mobile.matches ? catalog() : ''}
+ <div class="box">${state.rows.map((r, j) => `<div class="billrow">${btn('edit:' + j, name(r) + '<small>' + rs(r.p * 100) + (r.d ? ' · Discount applied' : '') + '</small>', 'text')}<div class="step">${btn('minus:' + j, '−', 'text')}${r.q}${btn('plus:' + j, '+', 'text')}</div><b class="amount">${fmt(net(r))}</b></div>`).join('') || 'Choose an item above to start your bill.'}</div>
+ <div class="box stack">${pair('Paid by', 'Not paid yet')}${pair('Supplied', 'Today')}<div class="row rule">Discount on the whole bill${btn('discount', state.discount ? state.discount + '%' : 'Add', 'text')}</div></div>
+ <small>Issue a sample to try recording a payment. Nothing is sent to Invoru.</small>${sampleDrafts.has(id) ? btn('restore', 'Restore saved draft') : ''}
+ </div><div class="foot stack">${off ? pair('Discount before VAT', '−' + rs(off)) : ''}${state.tax ? pair('VAT', rs(vat)) : ''}
+ <div class="row"><div aria-live="polite"><small>Total${state.tax ? ' incl. VAT' : ''}</small><strong>${rs(total)}</strong></div>${btn('issue', state.tax ? 'Issue tax invoice' : 'Issue invoice', 'primary')}</div></div></div></div>`;
+      $('#sellerName').oninput = e => {
+        businessName = e.target.value.trim();
+        $('#seller').textContent = shop();
+      };
+      $('[data-a="issue"]').disabled = !lines.length;
+      if (scroll) $('.right .scroll').scrollTop = scroll;
+      $('#findItem').oninput = e => root.querySelectorAll('.grid button').forEach((b, j) => b.hidden = !products[j][0].toLowerCase().includes(e.target.value.toLowerCase()));
+    }
+    let editing, temp;
+    function editor(j) {
+      editing = j;
+      temp = {
+        ...state.rows[j]
+      };
+      open(name(temp), `<div class="row"><label class="fill">Quantity<div class="step">${btn('less', '−', 'text')}${number('qty', temp.q, .01, 9999)}${btn('more', '+', 'text')}</div></label><label class="fill">Price each, Rs${number('price', temp.p, 0, 9999999)}</label></div>
+ ${state.tax ? '<small>VAT</small>' + tabs(['18%', 'Zero', 'Exempt'], temp.tax, 'tax') : ''}
+ <small>Discount on this line</small><div class="row">${tabs(['Rs', '%'], temp.unit, 'unit')}${number('disc', temp.d, 0, 99999999)}</div>
+ ${pair('Line total', '<output></output>')}<div class="row">${btn('remove', 'Remove', 'text')}${btn('done', 'Done', 'primary fill')}</div>`);
+      sheet.oninput = updateLine;
+      updateLine();
+    }
+    function updateLine() {
+      temp.q = +$('#qty').value;
+      temp.p = +$('#price').value;
+      temp.d = +$('#disc').value;
+      const ok = [...sheet.querySelectorAll('input')].every(e => e.validity.valid) && net(temp) >= 0 && (temp.unit !== '%' || temp.d <= 100);
+      $('output').textContent = ok ? rs(net(temp)) : 'Check values';
+      $('[data-a="done"]').disabled = !ok;
+    }
+    function change() {
+      close();
+      saved = false;
+      draw();
+    }
+    // Dismiss only the top dialog when the entire click is on its backdrop.
+    let pressedOutside = null;
+    function backdrop(e) {
+      if (mobile.matches) return null;
+      const top = sheet.open ? sheet : demo;
+      if (e.target !== top) return null;
+      const box = top.getBoundingClientRect();
+      return e.clientX < box.left || e.clientX >= box.right || e.clientY < box.top || e.clientY >= box.bottom ? top : null;
+    }
+    demo.onpointerdown = e => {
+      pressedOutside = e.button === 0 ? backdrop(e) : null;
+    };
+    demo.onpointercancel = () => {
+      pressedOutside = null;
+    };
+    demo.onclick = e => {
+      const start = pressedOutside;
+      pressedOutside = null;
+      if (start && e.detail && backdrop(e) === start) return start.close();
+      const b = e.target.closest('[data-a]');
+      if (!b) return;
+      const [a, x] = b.dataset.a.split(':'),
+        j = Number(x),
+        r = state.rows[j];
+      switch (a) {
+        case 'cancel':
+          return close();
+        case 'exit':
+          return demo.close();
+        case 'mode':
+          state.tax = x === 'Tax invoice';
+          break;
+        case 'save':
+          sampleDrafts.set(id, structuredClone(state));
+          saved = true;
+          return draw();
+        case 'restore':
+          state = structuredClone(sampleDrafts.get(id));
+          break;
+        case 'customer':
+          open('Customer', '<input id="who" aria-label="Sample customer name" maxlength="60" placeholder="Search or enter a sample name">' + customers.map((c, l) => btn('pick:' + l, c)).join('') + btn('custom', 'Use this name', 'primary'));
+          $('#who').oninput = e => sheet.querySelectorAll('[data-a^="pick"]').forEach(t => t.hidden = !t.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
+          return;
+        case 'pick':
+          state.customer = customers[j];
+          break;
+        case 'custom':
+          if (!$('#who').value.trim()) return;
+          state.customer = $('#who').value.trim();
+          break;
+        case 'add':
+          {
+            let row = state.rows.find(v => v.j === j);
+            if (row) row.q = Math.min(9999, +(row.q + 1).toFixed(2));else state.rows.push(line(j));
+            break;
+          }
+        case 'minus':
+          if (r.q <= 1) state.rows.splice(j, 1);else r.q = +(r.q - 1).toFixed(2);
+          break;
+        case 'plus':
+          r.q = Math.min(9999, +(r.q + 1).toFixed(2));
+          break;
+        case 'edit':
+          return editor(j);
+        case 'tax':
+        case 'unit':
+          temp[a] = x;
+          for (const t of b.parentNode.children) t.classList.toggle('on', t === b);
+          return updateLine();
+        case 'less':
+        case 'more':
+          $('#qty').value = Math.max(.01, +$('#qty').value + (a === 'less' ? -1 : 1)).toFixed(2);
+          return updateLine();
+        case 'done':
+          state.rows[editing] = temp;
+          break;
+        case 'remove':
+          state.rows.splice(editing, 1);
+          break;
+        case 'discount':
+          open('Bill discount (%)', number('pct', state.discount, 0, 100) + btn('apply', 'Apply', 'primary'));
+          return;
+        case 'apply':
+          if (!$('#pct').reportValidity()) return;
+          state.discount = +$('#pct').value;
+          break;
+        case 'view':
+          customerView = x === '1';
+          draw();
+          $('[data-a="view:' + x + '"]').focus({
+            preventScroll: true
+          });
+          return;
+        case 'issue':
+          if (city === 2 && calc().total >= 150000) {
+            paidAmount = 150000;
+            history = [{
+              method: 'Deposit',
+              amount: paidAmount
+            }];
+          }
+          issued = true;
+          break;
+        case 'again':
+          demo.addEventListener('close', () => showInvoice(job, slot, sector, extraProducts, city), {
+            once: true
+          });
+          demo.close();
+          return;
+        case 'pay':
+          {
+            const due = (calc().total - paidAmount) / 100;
+            open('Record payment', '<strong>' + esc(shop()) + '</strong><label>Amount received (Rs)' + number('amount', due, .01, due) + '</label><label>Paid by<select id="method"><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>' + btn('record', 'Save payment', 'primary'));
+            return;
+          }
+        case 'record':
+          if (!$('#amount').reportValidity()) return;
+          {
+            let amount = Math.round(+$('#amount').value * 100);
+            paidAmount += amount;
+            history.push({
+              amount,
+              method: $('#method').value
+            });
+          }
+          break;
+        case 'share':
+          return open('WhatsApp preview', '<div class="box success">Hi ' + esc(state.customer) + ', your invoice ' + numberLabel + ' from ' + esc(shop()) + ' totals ' + rs(calc().total) + '. ' + (paidAmount === calc().total ? 'Thank you for your payment.' : 'Balance due is ' + rs(calc().total - paidAmount) + '.') + '</div><small>Sample message only. Nothing was sent.</small>');
+      }
+      change();
+    };
+    sheet.onclose = () => sheet.oninput = null;
+    // Compose the initial editor off-document before locking page scroll.
+    draw();
+    document.body.append(host);
+    document.documentElement.classList.add('invoice-open');
+    document.documentElement.style.overflow = 'hidden';
+    mobile.addEventListener('change', draw);
+    demo.showModal();
+  }
+  const orders = [
+    ["Hatton Tea Corner", "Ceylon tea", 2, 650, "", 0, "Tea tin", 450],
+    ["Fort Café", "Hopper breakfast", 2, 900, "", 0, "Black coffee", 350],
+    ["Lake Road Flowers", "Rose bouquet", 1, 4500, "", 0, "Gift wrap", 250],
+    ["Ella Hills Homestay", "Room · night", 1, 8000, "Breakfast", 1200, "Laundry", 500],
+    ["City Loaf", "Bread loaf", 20, 300, "", 0, "Bread roll", 80],
+    ["Jaffna Fruit Stall", "Mangoes · kg", 3, 450, "", 0, "Bananas · kg", 320],
+    ["Lagoon Fish Stall", "Tuna · kg", 2, 1600, "Prawns · kg", 2400, "Squid · kg", 2100],
+    ["Hilltop Berries", "Strawberries · punnet", 1, 850, "Jam", 650, "Berry juice", 400],
+    ["Lotus Stall", "Lotus bunch", 3, 200, "", 0, "Jasmine garland", 500],
+    ["Trinco Boat Trips", "Boat trip · passenger", 2, 2500, "", 0, "Snorkel hire", 650],
+    ["Lagoon Tea Shop", "Tea", 1, 100, "Roll", 180, "Bun", 120],
+    ["Ratnapura Lapidary", "Gem cutting", 1, 6000, "Polishing", 1500, "Stone inspection", 800],
+    ["Coast Kitchen", "Seafood lunch", 2, 1800, "Drinks", 600, "Ice cream", 450],
+    ["Lion Rock Cycles", "Bicycle hire · hour", 3, 500, "", 0, "Guide · hour", 900],
+    ["Hill Country Spices", "Spice pack", 4, 600, "Delivery", 350, "Cinnamon · 100 g", 450]
+  ];
+  window.invoruDemo = {
+    open: showInvoice,
+    city(n) {
+      const [store, item, count, price, fee, extra, more, rate] = orders[n];
+      showInvoice(['city-' + n, store, '', store, item, count, price, fee, extra, more, rate], -1, 'food', null, n);
+    }
+  };
 })();

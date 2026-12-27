@@ -1,448 +1,64 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Invoru • Invoicing for Sri Lanka</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f3;color:#151931;font:16px Arial,sans-serif;--blue:#3546ed}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:600}button{border:0;background:none}nav,main,section,footer{width:min(90%,1280px);margin:auto}nav,footer,.row,.actions,.brand{display:flex;align-items:center;justify-content:space-between}nav{height:92px;border-bottom:1px solid #dadbd6}.brand{font-size:32px;letter-spacing:-2px;font-weight:800;gap:7px}.brand:before{content:'';width:34px;height:34px;background:var(--blue);clip-path:polygon(0 32%,28% 32%,44% 63%,75% 5%,100% 5%,52% 96%,33% 96%)}.actions{gap:32px;font-size:15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;padding:17px 24px;background:var(--blue);color:white;border-radius:40px}.btn:hover{background:#2431be}nav .btn{background:#151931;padding:13px 21px;font-size:14px}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:54px 0 68px;gap:4%}small{font: bold 12px monospace;letter-spacing:1.3px;color:var(--blue)}h1,h2{letter-spacing:-.067em;margin:24px 0;line-height:.98}h1{font-size:clamp(62px,6.9vw,102px)}em{font-family:Georgia;font-weight:400;color:var(--blue)}p{color:#575b6b;line-height:1.55;font-size:19px;max-width:450px}.intro .actions{justify-content:start;margin-top:34px}.scene{position:relative;background:#4654f5;border-radius:32px;display:grid;place-items:center;height:clamp(530px,44vw,620px);overflow:hidden}.scene>svg{position:absolute;width:100%;height:100%}.slip{background:white;padding:32px;width:min(68%,366px);position:relative;transform:rotate(-5deg);box-shadow:0 25px 45px #13178560;font-size:14px;border-radius:6px 6px 0 0}.slip:after{content:'';position:absolute;top:99%;left:0;width:100%;height:14px;background:linear-gradient(135deg,white 50%,transparent 51%) 0 0/20px 20px,linear-gradient(225deg,white 50%,transparent 51%) 0 0/20px 20px}.slip h3{font-size:25px;letter-spacing:-1px;margin:0 0 5px}.muted{color:#686d80;font-size:13px}.row{margin:19px 0;gap:6px}hr{border:0;border-top:1px dashed #c6c9d6}.total{font-size:21px;font-weight:bold}.slip .btn{width:100%;padding:14px}.stamp{position:absolute;right:5%;top:9%;background:#d3ff79;color:#17233a;width:100px;aspect-ratio:1;border-radius:50%;transform:rotate(13deg);display:grid;place-content:center;text-align:center;font:bold 17px monospace;outline:1px dashed;outline-offset:-7px;box-shadow:0 8px 14px #14229e33}.stamp b{font-size:31px}.note{position:absolute;bottom:15px;color:white;font:12px monospace}.scene:focus-within .slip,.scene:hover .slip{transform:rotate(0)}.slip{transition:.3s}section,footer{border-top:1px solid #dadbd6;padding:55px 0}h2{font-size:clamp(42px,5vw,70px)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}article{padding:25px 0}article p,details p{font-size:17px}h3{font-size:24px;letter-spacing:-1px;margin-bottom:8px}summary{cursor:pointer;font-weight:bold;padding:20px 0}details{border-bottom:1px solid #ddd}
-@media(max-width:900px){nav .actions{display:none}.intro .actions{gap:16px}.slip{width:79%;padding:22px}.stamp{width:78px;font-size:14px;right:2%;top:6%}.stamp b{font-size:23px}h1{font-size:6.9vw}}
-@media(max-width:740px){nav{height:72px}main,.grid{display:block}main{padding:40px 0}.scene{margin-top:36px;height:480px;border-radius:22px}.slip{width:min(81%,330px);font-size:13px}.total{font-size:18px}h1{font-size:min(14.2vw,78px);margin:18px 0}p{font-size:17px}.intro .actions{margin-top:23px;font-size:14px}.btn{padding:15px 17px;gap:10px}.brand{font-size:28px}section,footer{padding:32px 0}article{padding:12px 0}.stamp{top:4%}}
-#plus,#minus{background:#eef0ff;color:var(--blue);width:34px;height:34px;border-radius:50%}button:disabled{opacity:.45}.flower{float:left;width:48px;margin-right:12px}.slip{padding:26px}.slip .row{margin:15px 0}.intro small{display:inline-block;padding:9px 14px;background:#eceeff;border-radius:30px}.signals{display:flex;gap:18px;font-size:13px;margin-top:24px;color:#51556a}.signals b{color:var(--blue)}.scene{background:radial-gradient(circle at 75% 20%,#8091ff,transparent 50%),#3748ed}.stamp{right:3%;top:6%}.grid{gap:18px}article{padding:26px;border-radius:24px;background:#e6eaff;min-width:0}article:nth-child(2){background:#e0f4df}article:nth-child(3){background:#ffe9ce}.mini{background:#fff;padding:18px;border-radius:16px;margin:22px 0 26px;box-shadow:0 6px 16px #1122450a;font-size:14px;line-height:1.5}.mini .row{margin:8px 0}.mini strong{display:block;font-size:23px;letter-spacing:-1px}.mini button,.switch button{padding:10px 14px;border-radius:24px;background:#eceeff;color:#2636c9}.mini button{margin-top:12px}.mini svg{width:100%;height:40px}.mini i{color:#287551;font-style:normal}.switch{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}.switch button[aria-pressed=true]{background:#d3ff79;color:#151931}.example{background:#151931;color:white;padding:clamp(22px,5vw,70px);border-radius:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}.example small{color:#c6caff}.example p{color:#d3d6eb}.example .mini{color:#151931;padding:26px;transform:rotate(2deg)}.example h2{font-size:clamp(40px,4vw,58px)}#features h2{margin-bottom:38px}#business{border:0;padding-top:0}.mini .row span:last-child{white-space:nowrap}.closing{text-align:center;background:#e6eaff;border:0;border-radius:28px;margin-bottom:46px;padding:42px 12px}.closing h2{margin-top:0}.barcode{height:20px;width:82px;background:repeating-linear-gradient(90deg,#151931 0 2px,transparent 2px 4px,#151931 4px 5px,transparent 5px 7px,#151931 7px 11px,transparent 11px 12px)}
-@media(max-width:980px){article{padding:17px}.mini{padding:13px}.grid{grid-template-columns:1fr}.example{display:block}.stamp{top:3%;right:2%}}
-@media(max-width:740px){article{margin-bottom:16px}.slip{padding:18px}.signals{gap:12px;font-size:12px}.flower{width:35px}.scene{height:500px}.example .mini{padding:16px}.switch button{font-size:14px}.slip h3{font-size:21px}.stamp{width:68px;font-size:12px}.example .row{flex-wrap:wrap}}
-nav{height:80px}.intro small{background:none;padding:0}.intro h1{position:relative}.intro em{position:relative;display:inline-block;padding-right:12px}.intro em:after{content:'';position:absolute;bottom:-15px;left:0;width:100%;height:17px;border-top:4px solid;border-radius:50%;transform:rotate(-3deg)}.intro p{margin-top:36px}.scene{isolation:isolate}.scene .garden{pointer-events:none;z-index:0}.slip{z-index:1;transform:rotate(-4deg);width:min(64%,338px)}.stamp,.note{z-index:2}.stamp{transform:rotate(12deg);top:8%;right:4%;background:#fff193}.note{background:#232cbd;padding:7px 14px;border-radius:30px;bottom:12px}.scene:hover .slip{transform:rotate(-2deg)}.slip:focus-within{transform:none}.switch button:hover{box-shadow:0 0 0 2px white}.btn,button{transition:transform .18s}.btn:active,button:active{transform:scale(.96)}#report{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center;padding:70px 0}#report h2{font-size:clamp(42px,4.6vw,66px)}.sheet{background:#e5eaff;border-radius:26px;padding:8%;background-image:radial-gradient(#aabaff 1px,transparent 1px);background-size:16px 16px}.paper{background:white;border-radius:16px;box-shadow:0 12px 32px #33447719;padding:6%;font-size:14px}.paper .row{margin:0 0 20px}.paper select{color:#151931;font:inherit;padding:9px;border-radius:10px;background:white;border:1px solid #ccd1eb}.paper table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}.paper td,.paper th{padding:14px 4px;border-bottom:1px solid #eceefa}.paper th{color:#666b80;font-weight:400}.paper :is(td,th):first-child{text-align:left}.paper tfoot{font-weight:bold;color:var(--blue)}.paper .btn{margin-top:22px;font-size:14px;width:100%;border-radius:12px}.navtoggle{display:none}#mobilelinks{display:none}#features h2{max-width:900px}article p{margin-bottom:2px}summary{list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;color:var(--blue);font-size:22px}details[open] summary:after{content:'−'}summary{padding-right:28px;position:relative}summary:after{position:absolute;right:0;top:16px}
-@media(max-width:1020px){.slip{width:76%;padding:18px}.stamp{right:1%;top:3%}.paper{font-size:13px}}
-@media(max-width:900px){.navtoggle{display:block;font-size:24px;padding:6px 0 6px 12px}nav .btn{margin-left:auto}#mobilelinks.open{display:grid;padding:10px 5%;background:#eceeff}#mobilelinks a{padding:13px}#report{display:block}.sheet{margin-top:25px;padding:5%}.slip{width:80%}}
-@media(max-width:740px){main{padding-top:32px}.intro h1{font-size:min(13.5vw,76px)}.intro h1 br:nth-of-type(2){display:none}.intro em{margin-left:.15em}.intro p{margin-top:28px}.intro .actions{margin-top:18px}.signals{margin-top:18px}.scene{height:480px;margin-top:26px}.slip{width:min(78%,310px);padding:17px}.slip .row{margin:13px 0}.stamp{right:2%;top:5%}.note{bottom:9px;font-size:11px}.paper{font-size:12px;padding:5%}.paper select{max-width:48%}#report{padding:40px 0}nav .btn{padding:12px 15px}nav{height:68px}.intro h1{font-size:min(10.7vw,64px)}}
-@media(max-width:390px){.slip{width:83%}.slip .muted{font-size:11px}.slip .total{font-size:16px}.stamp{top:2%}.paper td,.paper th{padding:12px 1px}.sheet{padding:3%}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-nav .actions{gap:22px}.welcome{font-size:13px;font-weight:600;color:#3546ed;letter-spacing:0}.intro h1{font-size:clamp(54px,6.3vw,94px)}.intro .actions,.closing .actions{flex-wrap:wrap}.closing .actions{justify-content:center}.closing p,.closing h2{margin:16px auto}.storyline,.plans,.cases,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}.tools{grid-template-columns:1fr 1fr}.tools article{background:white;border:1px solid #d9dbec}.tools article:last-child{background:#e2f5df}.tools a{color:var(--blue)}.tools input{width:132px;padding:10px;border:1px solid #aaa;border-radius:10px;font:inherit}.storyline article{background:transparent;padding:0 14px 0 0}.storyline p,.plans p,.cases p,.tools p{font-size:17px}.storyline b{color:#3546ed;display:block;margin-top:15px}.abacus{display:grid;gap:9px;background:#151931;padding:22px 28px;border-radius:20px;margin-bottom:25px}.abacus div{height:18px;background:linear-gradient(transparent 46%,#ffffff99 46% 54%,transparent 54%);display:flex;gap:3px}.abacus i{border-radius:5px;width:13px;background:#ff9675}.abacus i:last-child{margin-left:auto;background:#d3ff79}.abacus div:nth-child(2) i{background:#8695ff}.plans article{background:white;border:1px solid #ddd}.plans article:first-child{background:var(--blue);color:white}.plans article:first-child small{color:white}.plans .btn{background:#d3ff79;color:#151931}.plans li{margin:14px 0;line-height:1.35}.plans ul{padding-left:19px}.plans strong,.cases strong{display:block;font-size:23px;margin:16px 0}.cases .mini{margin-bottom:0}.cases h3{margin-top:14px}.fine{font-size:14px;max-width:none}.facts{display:flex;flex-wrap:wrap;gap:16px;margin-top:25px}.facts b{font-size:20px;color:#3546ed;display:block}.facts span{font-size:14px}.foot{display:grid;grid-template-columns:2fr repeat(4,1fr);align-items:start;gap:24px;font-size:14px}.foot div{display:grid;gap:14px}.foot .brand{justify-content:start}.foot p{font-size:15px;margin:0}.foot a:hover{text-decoration:underline}#faq p,#pricing>p,#who>p{max-width:760px}.closing{padding:40px 16px}#business{padding-top:24px}#faq details p{margin-top:0}section{scroll-margin:12px}
-@media(max-width:900px){.storyline,.plans,.cases,.tools{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.foot div:first-child{grid-column:1/-1}.storyline p,.plans p,.tools p{max-width:none}.intro h1{font-size:6vw}.storyline article{padding:8px 0}.tools .row{flex-wrap:wrap}.intro .actions{gap:14px}}
-@media(max-width:740px){.intro h1{font-size:min(11.3vw,68px)}.intro em{margin-left:0}.welcome{font-size:12px}nav .btn{font-size:13px;padding:12px}.plans,.cases,.tools,.storyline{gap:6px;margin-top:22px}.intro .actions{font-size:14px}.brand{font-size:25px}.brand:before{width:26px;height:26px}}
-
-:root{--ease:cubic-bezier(.16,1,.3,1)}
-body{background:#fbfaf5;font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-nav{border:0;height:74px}nav .actions a{font-size:14px}nav .actions a:hover,footer a:hover{color:var(--blue)}
-.progress{position:fixed;inset:0 0 auto;z-index:10;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left}
-main{padding-top:34px;gap:3%;grid-template-columns:1fr 1.04fr}
-.intro h1{font-size:clamp(50px,5.8vw,86px);letter-spacing:-.075em;line-height:1.03;margin:25px 0}
-.intro em{letter-spacing:-.07em}.intro em:after{transform-origin:left}
-.intro p{font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:460px}
-.welcome{display:inline-flex;align-items:center;gap:10px;font-size:13px;background:#edf0ff;padding:9px 15px;border-radius:40px}
-.welcome:before{content:'';width:7px;height:7px;border-radius:50%;background:#3546ed;box-shadow:0 0 0 4px #d7ddff}
-.intro .actions{gap:20px}.intro .actions a:last-child{font-size:14px;border-bottom:1px dashed}
-.scene{border-radius:38px;background:radial-gradient(ellipse at 80% 15%,#97acff,transparent 56%),linear-gradient(135deg,#3c51fa,#2e36cd);box-shadow:inset 0 1px 1px #ffffff8c}
-.scene>svg{pointer-events:none}.slip{box-shadow:0 24px 44px #11137859,0 6px 8px #12167817;border-radius:12px 12px 0 0}
-.scene .stamp{background:#ffea8a}.scene.paid .stamp{background:#ccff80}.scene.paid #pay{background:#162547}
-.motion{position:absolute;bottom:14px;right:14px;z-index:3;color:white;background:#17207eaa;border:1px solid #ffffff70;border-radius:50%;width:38px;height:38px;font-size:14px}
-#story{background:#eeefff;border:0;border-radius:32px;padding:clamp(26px,4vw,60px);margin-bottom:54px}
-.storyline{align-items:start}.storyline h3{margin-top:24px}.abacus{max-width:320px}.abacus i:last-child{margin-left:0}.abacus div{position:relative}.abacus div i:last-child{position:absolute;right:0}
-h2{font-size:clamp(42px,4.8vw,68px);line-height:1.06}h3{line-height:1.14}
-article p{line-height:1.55}.tools article{padding:clamp(22px,3vw,40px)}.tools article:nth-child(2){background:#e6ebff}.tools article:nth-child(3){background:#fff0da}.tools article:first-child{background:#fff}
-.plans article,.cases article,.tools article,.grid article{transition:translate .35s var(--ease),box-shadow .35s}
-.plans article{display:flex;flex-direction:column}.plans .btn{margin-top:auto}
-#faq{max-width:940px}summary{font-size:18px;letter-spacing:-.035em;padding-block:24px}summary:after{top:21px}details[open] summary{color:var(--blue)}
-.closing{position:relative;overflow:hidden;isolation:isolate;background:#22266a;color:white;padding:64px 20px}.closing em{color:#d3ff79}.closing p{color:#edefff}.closing .btn{background:#d3ff79;color:#151931}
-.closing:before,.closing:after{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 10px,#a0aaff55 11px 12px);z-index:-1;left:-175px;top:-165px}.closing:after{inset:auto -150px -190px auto}
-@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-@keyframes draw{from{scale:0 1}to{scale:1 1}}
-@keyframes printIn{from{opacity:0;translate:0 -70px;rotate:8deg}to{opacity:1;translate:0 0;rotate:0deg}}
-@keyframes pop{0%{opacity:0;scale:1.8;rotate:-20deg}70%{opacity:1;scale:.9}100%{scale:1}}
-@keyframes drift{to{translate:0 -9px;rotate:1deg}}
-@keyframes sway{to{transform:rotate(12deg) scale(1.05)}}
-@keyframes beads{0%{translate:0}45%,65%{translate:var(--travel,60px)}100%{translate:0}}
-@keyframes flow{to{translate:0 13px;opacity:.6}}
-@media(prefers-reduced-motion:no-preference){
-html:not(.still) .intro>*{animation:rise .75s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
-html:not(.still) .intro em:after{animation:draw .75s .45s var(--ease) backwards}
-html:not(.still) .slip{animation:printIn .85s var(--ease) backwards,drift 4s 1s ease-in-out infinite alternate}
-html:not(.still) .scene:is(:hover,:focus-within) .slip{animation-play-state:running,paused}
-html:not(.still) .stamp{animation:pop .48s .55s backwards}
-html:not(.still) .garden use[href="#bloom"]{transform-box:fill-box;transform-origin:center;animation:sway 5s ease-in-out infinite alternate}
-html:not(.still) #lines{animation:flow 4s ease-in-out infinite alternate}
-html:not(.still) .seen .abacus i:not(:last-child){animation:beads 2s var(--ease) both;animation-delay:var(--lag)}
-html:not(.still) .seen{animation:rise .72s var(--ease) backwards;animation-delay:var(--delay,0ms)}
-html:not(.still) details[open] p{animation:rise .4s var(--ease)}
-html:not(.still) .closing:before,html:not(.still) .closing:after{animation:drift 4s ease-in-out alternate infinite}
-#meter{transition:background .4s}
-@media(hover:hover){.plans article:hover,.cases article:hover,.tools article:hover,.grid article:hover{translate:0 -5px;box-shadow:0 18px 36px #22266a10}.btn:hover{transform:translateY(-2px)}}
-}
-.still *,.still *:before,.still *:after{animation:none!important;transition:none!important}.still{scroll-behavior:auto}
-@media(max-width:980px){.intro .actions{gap:13px}.intro .actions a:last-child{display:none}.intro h1{font-size:5.6vw}.welcome{font-size:12px}.motion{right:7px;bottom:7px;width:32px;height:32px}}
-@media(max-width:740px){main{padding:28px 0 38px}.intro h1{font-size:min(11.1vw,68px);margin:18px 0}.intro p{font-size:16px;line-height:1.48;margin:24px 0 16px}.scene{border-radius:26px}.intro .actions{gap:19px}.intro .actions a:last-child{display:inline}.intro .actions a:nth-child(2){display:none}.note{font-size:10px}.motion{bottom:6px}#story{margin-bottom:28px}.closing:before,.closing:after{opacity:.35}.storyline h3{margin-top:12px}.welcome{padding:8px 12px}.slip{animation-iteration-count:1!important}}
-@media(prefers-reduced-motion:reduce){.motion{display:none}*{transition:none!important}}
-body{--blue:#2149a5;background:#faf8f0;color:#192b47}
-nav{border-bottom:1px solid #192b4726}.brand{letter-spacing:-2px}.btn,nav .btn{border-radius:9px;background:var(--blue)}
-h1,h2,.intro h1,#report h2,.example h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em;line-height:1.04}
-.intro h1{font-size:clamp(46px,5.4vw,82px);margin:22px 0}.intro p{margin:0;max-width:455px}.welcome{background:none;padding:0;color:var(--blue)}.welcome:before,.closing:before,.closing:after{display:none}.street{display:block;width:94%;max-width:510px;margin-top:28px;color:#284575}
-main{padding:44px 0 58px;gap:5%}.intro .actions{margin-top:25px}
-.scene{border-radius:6px;background:repeating-linear-gradient(0deg,transparent 0 30px,#26489d20 30px 31px),#e2eaf1;box-shadow:inset 0 0 0 1px #32426312;min-height:540px}
-.spine{position:absolute;top:0;bottom:0;left:7%;width:1px;background:#cf746b99}.spine:after{content:'';position:absolute;left:-24px;top:18px;bottom:15px;width:18px;background:radial-gradient(circle,#faf8f0 5px,#a9b5bc 6px,transparent 7px) center top/18px 36px}
-.slip,.scene:hover .slip{border-radius:0;transform:rotate(-2deg);box-shadow:0 11px 23px #152a491e,5px 5px #f7f5ec,6px 7px #20334c16;background:#fffefa}
-.slip:before{content:'';position:absolute;top:-13px;left:34%;width:32%;height:28px;background:#e6cf94a6;transform:rotate(3deg)}
-.scene .stamp,.scene.paid .stamp{font:bold 15px monospace;letter-spacing:2px;aspect-ratio:auto;width:auto;right:6%;top:12%;padding:8px 13px;color:#ad4735;background:#fffaf0ed;border:3px double;border-radius:4px;outline:none;box-shadow:none;transform:rotate(10deg)}.scene.paid .stamp{color:#16724c}
-.note,.motion{background:none;color:#284575}.motion{border-color:#28457566}.note{font-size:11px}.slip h3{font-family:Georgia;font-weight:400}.barcode{opacity:.65}
-#story,.closing,.example,.sheet,.mini,article,.plans article,.tools article,.grid article,.cases article{border-radius:8px}
-#story{background:#f1eee4}.abacus,.example,.closing{background:#182e4e}.tools article,.tools article:first-child,.tools article:last-child,.tools article:nth-child(2),.tools article:nth-child(3),.grid article,.cases article{border:0;border-top:1px solid #bfc5cb;background:none;border-radius:0;padding:24px 0}.tools,.grid,.cases{gap:34px}.grid article .mini,.cases article .mini{box-shadow:none;background:#f0eee5}
-.plans article:hover,.cases article:hover,.tools article:hover,.grid article:hover{translate:none;box-shadow:none}.plans article:first-child{background:#1f4394}.closing .btn,.plans .btn,.switch button[aria-pressed=true]{background:#ffce98}
-html:not(.still) .slip{animation:printIn .65s var(--ease) backwards}html:not(.still) .seen{animation-duration:.48s}
-@media(max-width:980px){.intro h1{font-size:5.3vw}.scene .stamp{right:2%;top:7%}.spine{left:6%}.spine:after{left:-18px}.tools,.grid,.cases{gap:16px}}
-@media(max-width:740px){main{padding-top:28px}.intro h1{font-size:min(11.6vw,64px);margin:17px 0}.street{margin:22px auto 0;width:100%}.scene{min-height:460px;height:460px;margin-top:15px}.scene .stamp{top:5%;font-size:12px;padding:5px 9px}.note{font-size:10px}.spine:after{left:-18px}.slip{padding:17px}.grid article,.tools article,.cases article{margin:0}.intro .actions a:nth-child(2){display:inline}.intro .actions a:last-child{display:none}.intro .actions{flex-direction:row-reverse;justify-content:flex-end}.intro .actions .btn{order:1}}
-@media(prefers-reduced-motion:reduce){html:not(.still) .slip,html:not(.still) .seen{animation:none}}
-body{background:white;--blue:#4338ca;color:#0f172a;font-family:Inter,Arial,sans-serif}p{color:#5b6478}
-.brand:before{display:none}.brand svg{width:110px;height:auto}.brand{flex:none}
-h1,h2,h3,.intro h1,.example h2,#report h2{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.13;letter-spacing:-.048em}
-.intro h1{font-size:clamp(39px,4.75vw,74px)}.intro h1 span{color:#4338ca}.intro .street{color:#373085}
-.btn,nav .btn,.plans article:first-child{background:linear-gradient(135deg,#4f46e5,#7c3aed)}.plans .btn,.closing .btn,.switch button[aria-pressed=true]{background:white;color:#4338ca}
-#story,.scene,.cases article .mini,.grid article .mini{background:#f3f4ff}.example,.closing,.abacus{background:#161638}.tools article,.tools article:nth-child(n){background:white}.showcase{min-width:0;background:linear-gradient(135deg,#eef2ff,#f5efff);padding:5% 5% 0;border-radius:24px;text-align:center}.sheetbox{container-type:inline-size;text-align:left;background:white;box-shadow:0 12px 28px #35208814;border-top:4px solid #4338ca}.taxdoc{padding:4cqw 5cqw;font:1.73cqw/1.55 Inter,Arial,sans-serif;color:#0f172a;font-variant-numeric:tabular-nums}
-.taxdoc header,.duo,.amounts div,dialog form{display:flex;align-items:center;justify-content:space-between}.taxdoc header strong{font-size:3.3cqw}.taxdoc header b{background:#eef2ff;padding:.5cqw 1.6cqw;color:#3730a3}
-.duo{align-items:start;padding:1.7cqw 0;border-top:1px solid #e2e8f0;margin-top:1cqw}.duo>div{flex:1}.taxdoc label{display:block;color:#59657e;font-size:1.38cqw;font-weight:600;letter-spacing:.04em}.taxdoc table{width:100%;border-collapse:collapse;text-align:right;font-size:1.48cqw}.taxdoc th{background:#eef2ff;color:#312e81}.taxdoc :is(td,th){padding:1.1cqw .48cqw;border-bottom:1px solid #e2e8f0}.taxdoc :is(td,th):nth-child(2){text-align:left}.amounts{margin:1.5cqw 0 1.6cqw auto;width:49%}.amounts div{padding:.5cqw}.amounts div:last-child{background:#eef2ff;color:#312e81;font-weight:bold;font-size:1.95cqw}.enlarge{color:#4338ca;font-size:14px;padding:18px 0;width:100%}.showcase .sheetbox{cursor:zoom-in}
-dialog{padding:0;border:none;border-radius:12px;width:min(96vw,830px);max-height:92dvh;max-width:96vw}dialog::backdrop{background:#0f172ab5}dialog form{padding:14px 18px;font-size:13px;position:sticky;top:0;background:white;z-index:3}dialog button{color:#4338ca}.pan{overflow:auto}.pan .sheetbox{min-width:695px}.walkthrough{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}.walkthrough .grid{display:block}.walkthrough article{display:flex;flex-direction:column;padding:14px 0}.walkthrough article h3{margin:6px 0}.walkthrough article .mini{order:4;margin:10px 0 0;padding:10px 16px}.walkthrough .mini .row{margin:3px 0}.walkthrough article p{margin:4px 0;font-size:15px}.walkthrough .grid article{margin:0}.walkthrough .scene{position:sticky;top:20px;align-self:start}
-@media(max-width:900px){.walkthrough{display:block}.walkthrough .scene{position:relative;top:auto;margin-bottom:24px}.brand svg{width:99px}}
-@media(max-width:740px){.intro h1{font-size:min(9.3vw,55px)}.showcase{margin-top:22px;padding:4% 3% 0}.street{width:76%;margin-left:0}h2{font-size:34px}.intro .actions a:nth-child(2){display:none}.intro .actions a:last-child{display:inline}}
-body{background:#fffefa}nav{border-color:#e1e1dd}main{grid-template-columns:.91fr 1.09fr;gap:4%;padding:38px 0 54px}.intro h1{font-size:clamp(40px,4.35vw,72px);line-height:1.09;letter-spacing:-.052em}.intro h1 span{color:#0f172a}.intro p{line-height:1.6}.intro .actions a:last-child{display:none}.welcome{color:#4338ca}.btn,nav .btn{background:#4338ca;border-radius:6px}.market,.flowers{margin:0}.documentary{display:block;width:100%;height:100%;object-fit:cover}.market img{height:clamp(460px,43vw,650px);object-position:center 45%;border-radius:3px}.market figcaption,.byline{font:13px/1.6 Inter,Arial,sans-serif;color:#596274}.market figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:9px}.market a,.byline a{text-decoration:underline;text-underline-offset:3px;font-weight:400}.flowers{position:absolute;inset:0}.flowers img{filter:brightness(.77)}.scene .note,.scene .motion{color:white;background:#10172aca}.walkthrough .scene{background:#333c39;border-radius:3px}#sample{display:grid;align-items:center;grid-template-columns:.91fr 1.09fr;gap:4%;padding:64px 0}#sample h2{max-width:490px}.showcase{background:#f0f1f6;border-radius:4px}.viewbill{margin-top:12px}#story{background:white;border-top:1px solid #dadbd6;border-radius:0;padding:52px 0;margin-bottom:0}.plans article:first-child{background:#352e99}.example,.closing{background:#141b30}section h2,#report h2,.example h2{font-size:clamp(34px,3.75vw,58px);line-height:1.15;letter-spacing:-.04em}#features .byline{margin:-22px 0 24px}#sample .sheetbox{box-shadow:0 6px 18px #16234112}.market[hidden]~*{display:none}main:has(.market[hidden]){display:block}
-@media(max-width:980px){.intro h1{font-size:4.45vw}.market img{height:440px}.intro .actions a:nth-child(2){display:inline}.market figcaption{font-size:11px}}
-@media(max-width:740px){main,#sample{display:block;padding:26px 0 36px}.intro h1{font-size:min(9.4vw,58px)}.intro .actions{flex-direction:row;justify-content:start;gap:15px}.intro .actions .btn{order:0}.intro .actions a:last-child{display:none}.market{margin-top:25px}.market img{height:clamp(300px,87vw,460px)}.market figcaption{font-size:11px}.viewbill{display:none}#sample{padding-top:36px}#story{padding:36px 0}.intro .actions a:nth-child(2){display:inline}}
-#features .lead{max-width:660px;margin-bottom:32px}#features h2{max-width:840px;margin-bottom:14px}.orderDemo,.maker{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.orderDemo .scene{min-height:480px;height:auto;border-radius:4px;background:repeating-linear-gradient(0deg,#f2e9de 0 26px,#e8dbc9 26px 27px)}.orderDemo .motion{background:#423729}.orderDemo .slip{width:min(85%,380px);padding:26px;box-shadow:0 10px 30px #44352820}.orderDemo .slip h3{font:600 26px Georgia;margin:7px 0 15px}.stepper{display:flex;align-items:center;gap:13px}.orderDemo #badge{color:#9c381e;font:700 12px monospace}.orderDemo .paid #badge{color:#126346}.orderSteps hr{margin:26px 0}.orderSteps button{color:#4338ca;padding:9px 0}.orderSteps #message{background:#e7f4e9;color:#173d2d;padding:16px 19px;border-radius:0 15px 15px;margin:16px 0 4px;font-size:16px}.maker figure{margin:0}.maker img{width:100%;height:clamp(440px,47vw,630px);object-fit:cover;border-radius:4px}.maker figcaption{font-size:12px;color:#596274;margin-top:6px}.maker #business{padding:0}.maker p{font-size:17px;max-width:560px}.maker .switch{margin:22px 0}.maker .switch button{font-size:14px;padding:11px 13px;background:#f1f1f7;color:#282346}.maker .switch button[aria-pressed=true]{background:#4338ca;color:white}#exampleNote{color:#26354b;min-height:3em}#receipt{border-block:1px solid #ccc;padding:18px 0 0;font-variant-numeric:tabular-nums}#receipt strong{display:block;margin-bottom:6px}#receipt .row:last-child{font-weight:700}.maker p.fine{font-size:13px}.orderSteps .row,.maker .row{gap:16px}.orderSteps .row b:last-child,.maker .row b{white-space:nowrap}
-@media(max-width:980px){.orderDemo,.maker{gap:4%}.maker .switch button{font-size:13px}.orderDemo .slip{padding:18px}}
-@media(max-width:760px){.orderDemo,.maker{display:flex;flex-direction:column;gap:28px;align-items:stretch}.orderDemo .scene{min-height:433px;margin:0}.maker img{height:320px;object-position:50% 38%}.maker .switch{display:grid;grid-template-columns:1fr 1fr}.maker .switch button{font-size:15px}.orderSteps .row,.maker .row{font-size:14px}.orderDemo .slip{width:min(90%,365px)}.orderDemo .slip .total{font-size:17px}.orderDemo .motion{right:4px;bottom:4px}.orderDemo .slip h3{font-size:23px}}
- .ink{position:relative;white-space:nowrap}.ink svg{position:absolute;left:0;bottom:-.08em;width:100%;height:.24em;overflow:visible}.ink path{stroke-dasharray:1}.market,.maker figure{overflow:hidden}.market img,.maker img{display:block}.orderDemo #badge{display:inline-block;padding:4px 8px;border:1.5px solid currentColor;border-radius:4px}.orderDemo .paid #badge{transform:rotate(-7deg);background:#ebf8ed}.orderDemo .paid #message{background:#daf3df}.orderDemo #sum,#qty,#balance,#bill,#cost{display:inline-block;font-variant-numeric:tabular-nums}#qty{text-align:center;min-width:1.5em}.orderDemo .motion{z-index:5}
-@keyframes handstroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes firstphoto{from{clip-path:inset(0 0 100% 0);opacity:.6}to{clip-path:inset(0);opacity:1}}
-@keyframes opener{from{opacity:.2;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){
-html:not(.still) .ink path{animation:handstroke .85s .48s ease-out backwards}
-html:not(.still) .market img{animation:firstphoto 1s var(--ease) backwards}
-html:not(.still) dialog[open]{animation:opener .36s var(--ease)}
-html:not(.still) .orderDemo .slip{animation:none}
-html:not(.still) .switch button{transition:background-color .24s,color .24s}
-html:not(.still) .stepper button:active{transform:scale(.88)}
-}
-.still .ink path{animation:none!important}.still .market img{animation:none!important}
-nav{position:sticky;top:10px;z-index:20;background:#fffef9ed;backdrop-filter:blur(18px);border:1px solid #141b3017;padding:0 22px;border-radius:18px;height:68px;box-shadow:0 6px 30px #20244308}#mobilelinks.open{position:fixed;inset:79px 5% auto;z-index:21;border-radius:14px;box-shadow:0 12px 40px #10172820}html{scroll-padding-top:95px}.intro .actions a:nth-child(2){display:inline}.intro h1{font-size:clamp(40px,4.48vw,79px)}.intro h1 span.ink,.chapter h2,.beat h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.05em}.ink{font-style:italic;color:#4338ca!important}.market img{border-radius:1px 55px 1px 1px}main{padding:64px 0 78px}.chapter,.choose,.topline,.timeline{display:flex;align-items:center}.chapter{justify-content:space-between}.chapter h2{font-size:clamp(42px,5.3vw,84px);margin:15px 0 22px}.chapter .motion{position:static;background:#eeecfa;color:#4338ca;flex:none}.choose{flex-wrap:wrap;gap:6px 22px;border-bottom:1px solid #ddd;margin-bottom:24px}.choose button{font-size:15px;padding:10px 0;border-bottom:3px solid transparent;color:#60657b}.choose button[aria-pressed=true]{border-color:#4338ca;color:#4338ca}.journey{display:grid;grid-template-columns:1.05fr 1fr;gap:9%;position:relative}.stage{align-self:start;position:sticky;top:100px;height:min(78vh,680px);min-height:475px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 35% 28%,#faf8f1,#e4ddfa 70%,#c6b9f9);overflow:hidden;border-radius:6px}.phone{width:min(81%,305px);background:#fafafa;color:#171931;padding:12px 15px;border-radius:36px;border:7px solid #20212b;box-shadow:0 18px 38px #27195433,inset 0 0 0 1px #aaa}.topline{justify-content:space-between;font-size:11px;padding:0 8px 15px}.topline i,.phonebar{background:#181823;height:16px;border-radius:20px;width:68px}.phonebar{height:4px;margin:16px auto 0;width:90px}.screen{min-height:280px;font-size:14px}.screen h4{font-size:18px;margin:8px 0 16px;letter-spacing:-.5px}.screen .row{margin:12px 0;gap:10px}.screen .row b{white-space:nowrap}.screen .big{font-size:27px;letter-spacing:-1px;margin:14px 0;display:block}.screen .chat,.beat blockquote{background:#def1e4;border-radius:0 17px 17px;padding:17px;line-height:1.5;margin:16px 0}.chat.reply{background:#eeebfc;border-radius:17px 0 17px 17px;margin-left:14px}.screen .seal{color:#176a4c;border:2px solid;padding:6px 10px;display:inline-block;transform:rotate(-5deg);font-weight:bold}.timeline{gap:7px;margin:24px 0 10px}.timeline button{width:34px;height:18px;background:linear-gradient(#afa8c7,#afa8c7) center/100% 4px no-repeat}.timeline button[aria-current=true]{background-image:linear-gradient(#4338ca,#4338ca)}.caption{font-size:12px;color:#54526a}.beat{min-height:69vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:48px 0;border-bottom:1px solid #ddd}.beat h3{font-size:clamp(35px,3.6vw,57px);margin:16px 0 8px;line-height:1.04}.beat p{font-size:17px;margin:12px 0 18px}.beat a,.textbtn,.jump{color:#4338ca;padding:10px 0}.beat .row{width:100%;margin:12px 0}.due{border-top:1px solid #ccc;padding-top:15px;font-size:19px}.beat #message{font-size:15px;padding:14px;background:#f2f1fa;margin-bottom:0}.beat .stepper{margin:9px 0}.stepper button{min-width:44px;min-height:44px}.tools{grid-template-columns:1.25fr 1fr;gap:14px}.tools article:nth-child(n){padding:30px;background:#f6f5f0;border:0}.tools article:nth-child(2),.tools article:nth-child(3){background:#eeeffb}.progress{z-index:24}
-@media(max-width:760px){nav{padding:0 12px;height:60px;top:6px}#mobilelinks.open{top:68px}main{padding:34px 0}.intro h1{font-size:min(9.7vw,58px)}.journey{display:block}.stage{top:70px;min-height:0;height:clamp(170px,31svh,242px);z-index:5;align-items:stretch;padding:10px 14px;box-shadow:0 5px 16px #21195912}.phone{width:100%;border:0;border-radius:10px;padding:10px 13px;box-shadow:none}.topline,.phonebar,.caption,.reply,.screen .sub{display:none}.screen{min-height:0;font-size:12px}.screen .row,.screen h4,.screen .big,.screen .chat{margin:5px 0}.screen .big{font-size:20px}.screen h4{font-size:15px}.screen .chat{padding:10px}.screen .seal{padding:2px 5px}.timeline{margin:6px auto 0}.beat{min-height:55svh;padding:36px 0;scroll-margin-top:clamp(170px,31svh,242px)}.choose{gap:0 14px;margin-bottom:14px}.choose button{font-size:14px}.chapter h2{font-size:39px}.tools{grid-template-columns:1fr}.tools article:nth-child(n){padding:20px}.beat .row{font-size:16px}.beat p{font-size:16px}.chapter .motion{width:36px;height:36px}}
-@media(max-height:540px){.stage{position:relative;top:0}.beat{scroll-margin-top:0}}
-main h1{overflow-wrap:break-word;text-wrap:balance}.market figcaption{flex-wrap:wrap}.market img{background:#f4f1ed}@media(min-width:741px){main .intro h1{font-size:clamp(34px,4vw,68px)}}@media(max-width:740px){main .intro h1{font-size:min(8.7vw,54px)}}.town{position:relative;width:min(100%,1160px);margin:12px auto 0;aspect-ratio:3/1;mix-blend-mode:multiply;overflow:hidden}
-.town .street,.town svg{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;mask-image:none}
-.town svg{pointer-events:none}
-@media(min-width:961px){.town{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}}
-.postmark{display:flex;align-items:center;justify-content:center;gap:12px;color:#485675;font-size:14px;margin-top:6px}
-.postmark button{font:inherit;color:#5039ce;border:1px solid #dedfe9;background:transparent;min-height:40px;padding:6px 12px;border-radius:20px;cursor:pointer}
-.postmark button:hover{background:#ecebff}
-.town .air{animation:valley 12s ease-in-out infinite alternate}
-.town .steam{animation:kettle 3.2s ease-out infinite}
-.town .birds{animation:glide 17s linear infinite}
-.town .water{animation:glitter 3.6s ease-in-out infinite alternate}
-.town .light{animation:lamp 4s ease-in-out infinite alternate}
-@keyframes valley{from{transform:translateX(-90px);opacity:.45}to{transform:translateX(84px);opacity:.95}}
-@keyframes kettle{0%{opacity:0}30%{opacity:.96}100%{opacity:0;transform:translate(15px,-42px)}}
-@keyframes glide{0%{transform:translate(-155px,23px);opacity:0}12%,82%{opacity:1}50%{transform:translate(0,-7px)}100%{transform:translate(206px,4px);opacity:0}}
-@keyframes glitter{from{opacity:.18;transform:translateX(-10px)}to{opacity:1;transform:translateX(12px)}}
-@keyframes lamp{from{opacity:.18}to{opacity:.82}}
-.town.offscreen svg *,.town.paused svg *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.town svg,.postmark button{display:none}}
-
-
-.town .rail{animation:crossing 17s linear infinite -5s;transform-origin:738px 207px}
-
-@keyframes crossing{
- 0%{transform:translate(270px,-12px) scale(.8) rotate(2deg)}
- 39%{transform:translate(0,-6px)}
- 67%{transform:translate(-196px,5px) rotate(-2deg)}
- 100%{transform:translate(-417px,27px) rotate(-5deg)}
-}
-.town .beam{animation:sweep 6s ease-in-out infinite;transform-origin:659px 63px}
-@keyframes sweep{0%,100%{transform:scaleX(.03);opacity:.2}50%{transform:scaleX(1);opacity:.95}}
-.town .sprig{transform-origin:0 0;animation:breeze 4.8s ease-in-out infinite alternate}
-@keyframes breeze{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
-.town .swell{animation:surf 4s ease-out infinite}
-@keyframes surf{0%{opacity:0;transform:translate(20px,-7px)}45%{opacity:1}100%{opacity:0;transform:translate(-18px,7px)}}
-.town .lotus{animation:floatLotus 6s ease-in-out infinite alternate}
-@keyframes floatLotus{from{transform:translate(-13px,-2px)}to{transform:translate(18px,2px)}}
-.town .ringlet{animation:ripple 4s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes ripple{from{transform:scale(.2);opacity:1}to{transform:scale(1.55);opacity:0}}
-.town .birds{opacity:.7}
-.town .passenger{width:100%;height:100%}
-@media(prefers-reduced-motion:reduce){.town:has(.rail) svg{display:block}.town svg *{animation:none!important}.town .birds,.town .steam,.town .air,.town .light{display:none}}
-.town.lite :is(.birds,.ringlet,.air,.light){display:none}
-.town .spark{animation:gemShine 3s ease-in-out infinite}@keyframes gemShine{0%,65%,100%{opacity:.05}78%{opacity:1}}.foot .town,.foot .postmark{grid-column:1/-1;min-width:0}.foot .postmark{display:flex;flex-wrap:wrap}.foot .town{display:block;scroll-margin-top:80px}
-.town.teaTown{aspect-ratio:auto!important;mask-image:none;mix-blend-mode:normal}
-.teaTown .hattonScene{position:relative;display:block;width:100%;aspect-ratio:3/1;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 5% 94%,transparent)}
-.teaTown .hattonScene img.street{position:absolute;inset:0;width:100%;height:400%;max-height:none;transform:translateY(calc(-25% * var(--row,0)));object-fit:fill;opacity:0}
-.teaTown .hattonScene img:first-child{opacity:1}
-.teaTown .teaSlip{position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 0;width:fit-content;max-width:100%;background:white;border:1px solid #dedfee;border-radius:9px;gap:0;padding:10px 14px;font:500 14px/1.4 Inter,system-ui,sans-serif;color:#202944;box-shadow:0 4px 14px #31377609}
-.teaTown .teaBrand{display:block;flex:none;padding-right:12px;border-right:1px solid #dee1ee}
-.teaTown .teaBrand svg{display:block;position:static;width:72px;height:auto}
-.teaTown .teaSteps{display:grid;gap:0;padding-left:12px;text-align:center}
-.teaSteps span{grid-area:1/1;opacity:0}
-.teaSteps span:first-child{opacity:1}
-.teaSteps span:nth-child(3){color:#246247}
-.teaTown .teaPing{opacity:0;transform-box:fill-box;transform-origin:center}
-p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgia,serif;color:#49447e}
-@media(max-width:480px){.teaTown .teaSlip{font-size:12px;padding:9px}.teaTown .teaBrand svg{width:58px}p.hattonLine{font-size:15px}}
-@keyframes teaFrame{0%,23%{opacity:1}25%,98%{opacity:0}100%{opacity:1}}
-@keyframes teaArrival{0%,50%,59%,100%{opacity:0;transform:scale(.4)}52%{opacity:1}58%{opacity:0;transform:scale(2)}}
-@media(prefers-reduced-motion:no-preference){
- .teaReady .hattonScene img.street,.teaReady .teaSteps span{animation:teaFrame 20s linear infinite;animation-delay:calc(var(--row,0) * 5s - 20s)}
- .teaReady .teaSteps span:nth-child(2){--row:1}
- .teaReady .teaSteps span:nth-child(3){--row:2}
- .teaReady .teaSteps span:nth-child(4){--row:3}
- .teaReady .teaPing{animation:teaArrival 20s linear infinite}
- .teaTown:is(.paused,.offscreen) *{animation-play-state:paused!important}
-}
-@media(prefers-reduced-motion:reduce){
- .teaReady .hattonScene img.street:first-child,.teaReady .teaSteps span:first-child{opacity:0}
- .teaReady .hattonScene img.street:nth-child(3),.teaReady .teaSteps span:nth-child(2){opacity:1}
-}
-
-.teaTown .teaReceipt{display:none}
-@media(min-width:850px) and (prefers-reduced-motion:no-preference){
- .teaTown.teaReady .teaReceipt{display:grid;position:absolute;top:46%;right:51%;padding:12px 16px;background:#fffe;box-shadow:0 4px 16px #26215c21;border:1px solid #dbdaf2;border-radius:9px;text-align:left;gap:5px;font:13px/1.35 Inter,system-ui;color:#182346;animation:teaInvoice 20s ease-in-out infinite;opacity:0}
- .teaTown .teaReceipt svg{position:static;width:70px;height:auto}
- .teaReceipt b:last-child{border-top:1px solid #dedfee;padding-top:5px;color:#4338ca}
-}
-@keyframes teaInvoice{0%,26%,70%,100%{opacity:0;transform:translateY(9px)}29%,66%{opacity:1;transform:none}}
-.teaTown.teaReady .fortCafe .teaReceipt{right:auto;left:66%;top:49%}.teaTown .hattonScene.lionRock{aspect-ratio:1536/362}
-.teaTown.teaReady .lionRock .teaReceipt{top:32%;left:42%}
-.lionRock>svg{width:100%;height:100%}/* A single static alpha mask softens the perimeter of every frame. */
-.teaTown.hasWash .hattonScene{-webkit-mask:url("wash.png") center/100% 100% no-repeat;mask:url("wash.png") center/100% 100% no-repeat}
-
-.postmark{display:flex!important;flex-wrap:wrap;gap:6px 10px;margin:12px auto 0}
-.postmark span{min-width:9em;text-align:center}
-.postmark #cityPrev,.postmark #cityNext{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;font-size:19px}
-#cityInvoice{display:block;margin:5px auto 10px;padding:9px;color:#4935c6;font:500 15px/1.4 Inter,system-ui;min-height:44px;cursor:pointer;background:none;border:0}
-#cityInvoice:hover{text-decoration:underline}
-@media(max-width:535px){.postmark #cityPause{order:4;flex-basis:100%;border:none;min-height:38px}}
-</style><script src="photos.js" onerror="document.addEventListener('DOMContentLoaded',()=>document.querySelector('.market img').src='photos/1.webp')"></script><div class=progress aria-hidden=true></div>
+<!doctype html><html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Invoru • Invoicing for Sri Lanka</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="sample.css">
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="cities.css">
+<script src="photos.js" onerror="document.addEventListener('DOMContentLoaded',()=>document.querySelector('.market img').src='photos/1.webp')"></script><div class=progress aria-hidden=true></div>
 <nav id=top><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=actions><a href="#features">Try an order</a><a href="#fix">What it does</a><a href="#who">Who it’s for</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><button class=navtoggle aria-label="Toggle navigation" aria-expanded=false aria-controls=mobilelinks>☰</button></nav><div id=mobilelinks></div>
-<main><div class=intro><div class=welcome>ආයුබෝවන් · வணக்கம் · Welcome</div><h1>A bill book that<br><span>fits in your <span class=ink>pocket.<svg aria-hidden="true" viewBox="0 0 200 17" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q76 0 197 7 Q153 6 112 14" stroke="#6355dc" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></span></h1><p>Taking orders on WhatsApp? Turn a message into a clear bill, share it from your phone and keep track of who’s paid. Made for small businesses in Sri Lanka.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="#features">Try an order ↓</a></div><div class=signals><span><b>✓</b> Free during beta</span><span><b>✓</b> No card needed</span></div></div><figure class=market><img class="documentary" fetchpriority="high" alt="Small business at work"><figcaption>Cake decorating <a href="https://unsplash.com/photos/SJGv--pDqeg">Muneer Ahmed Ok</a></figcaption></figure><noscript><style>.market{display:none}main{display:block}</style></noscript></main><section id=features><div class=chapter><div><small>A DAY IN THE BUSINESS</small><h2>It starts with a message.</h2></div><button class=motion aria-label="Pause motion">Ⅱ</button></div>
+<main><div class=intro><div class=welcome>ආයුබෝවන් · வணக்கம் · Welcome</div>
+<h1>A bill book that<br><span>fits in your <span class=ink>pocket.<svg aria-hidden="true" viewBox="0 0 200 17" preserveAspectRatio="none"><path pathLength="1" d="M3 14 Q76 0 197 7 Q153 6 112 14" stroke="#6355dc" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span></span></h1><p>Taking orders on WhatsApp? Turn a message into a clear bill, share it from your phone and keep track of who’s paid. Made for small businesses in Sri Lanka.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="#features">Try an order ↓</a></div><div class=signals><span><b>✓</b> Free during beta</span><span><b>✓</b> No card needed</span></div></div><figure class=market><img class="documentary" fetchpriority="high" alt="Small business at work"><figcaption>Cake decorating <a href="https://unsplash.com/photos/SJGv--pDqeg">Muneer Ahmed Ok</a></figcaption></figure><noscript><style>.market{display:none}main{display:block}</style></noscript></main>
+<section id=features><div class=chapter><div><small>A DAY IN THE BUSINESS</small>
+<h2>It starts with a message.</h2></div><button class=motion aria-label="Pause motion">Ⅱ</button></div>
 <div class=choose role=group aria-label="Choose your business"><button>Home bakery</button><button>Handmade</button><button>Home food</button><button>Freelance</button><button>Shop</button></div>
 <div class=journey id=demo><div class=stage><div class=phone><div class=topline><b id=clock></b><i></i><b>▰</b></div><div class=screen></div><div class=phonebar></div></div><div class=timeline></div><span class=caption>Interactive example · Sample data</span></div>
 <div class=chapters><div class=beat><small>08:15 &nbsp; / &nbsp; WHATSAPP</small><h3 id=shopTitle></h3><blockquote id=requestText></blockquote><p id=contextText></p><a href="#write">Make the bill ↓</a></div>
 <div class=beat id=write><small>10:30 &nbsp; / &nbsp; INVOICE #0042</small><h3>Put it on the bill.</h3><p id=lineHint></p><div class=stepper><button id=minus aria-label="Remove one">−</button><b id=qty></b><button id=plus aria-label="Add one">+</button><span id=price></span></div><div class=row><span id=extra></span><b id=fee></b></div><div class="row due">Total <b id=sum aria-live=polite></b></div><p id=message></p><button class=textbtn id=copy>Copy message</button></div>
 <div class=beat><small>16:20 &nbsp; / &nbsp; PAYMENT</small><h3>Has Amaya paid?</h3><p>Check your bank or cash drawer first. Then record the payment and watch the balance change.</p><div class="row due"><span id=statusText></span><b id=balance aria-live=polite></b></div><button class=btn id=pay>Mark as paid ✓</button></div>
-<div class=beat><small>18:00 &nbsp; / &nbsp; DAY CLOSE</small><h3>One less thing to add up.</h3><p id=summaryLine></p><p>At month end, review the sales and VAT figures you’ll send to your accountant.</p><a href="#report">Explore a monthly report ↓</a></div></div></div></section><section id=who><div class=maker><figure><img loading=lazy src="https://images.unsplash.com/photo-1528466829416-7c2576152a09?auto=format&amp;fit=max&amp;w=1200&amp;q=82" alt="A ceramic artist checking a handmade cup in her studio"><figcaption>Studio pottery · <a href="https://unsplash.com/photos/cXwoKtwRz00">Cassidy Phillips</a></figcaption></figure><div id=business><small>WHO IT’S FOR</small><h2>A first sale looks different for everyone.</h2><p>Maybe you’re selling your first batch from home, taking on a client or running a shop. Choose a business to see its invoice and try the same order above.</p><div class=switch aria-label="Choose an example"><button>Handmade</button><button>Home food</button><button>Freelance</button><button>Shop</button></div><p id=exampleNote></p><div id=receipt aria-live=polite></div><a class=jump href="#features">Try this business ↑</a><p class=fine>Sample businesses and prices in Sri Lankan rupees.</p></div></div></section><section id=sample><div><small>SAMPLE TAX INVOICE</small><h2>“Can you send me a copy?”</h2><p>Here’s what a customer receives after a sale. Three items, a separate VAT amount for each, and the full sum in rupees.</p><p>Open the sample to check the serial number, payment terms and bank details.</p><button class="btn viewbill">Read the invoice ↗</button></div><div class=showcase><div class=sheetbox><div class=taxdoc>
-<header><strong>TAX INVOICE</strong><b>Original</b></header>
-<div class=duo><div><label>SERIAL NUMBER</label><b>26DEC_BR01_128</b></div><div><label>DATE OF INVOICE</label>12/18/2026</div></div>
-<div class=duo><div><label>SUPPLIER</label><b>Kandy Hardware (sample)</b><br>TIN: 123456789<br>VAT No: 123456789-7000<br>12 Peradeniya Road, Kandy<br>081 000 0000</div><div><label>PURCHASER</label><b>Lanka Builders (sample)</b><br>TIN: 987654321<br>VAT No: 987654321-7000<br>5 Main Street, Kandy</div></div>
-<div class=duo><div><label>DATE OF SUPPLY</label>12/18/2026</div><div><label>PLACE OF SUPPLY</label>Kandy</div><div><label>MODE OF PAYMENT</label>Bank transfer</div></div>
-<table><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Value excl. VAT</th><th>VAT rate</th><th>VAT</th><th>Total</th></tr></thead><tbody><tr><td>1</td><td>Cement 50kg (bag)</td><td>20</td><td>1,000.00</td><td>20,000.00</td><td>18%</td><td>3,600.00</td><td>23,600.00</td></tr><tr><td>2</td><td>Steel bar 12mm (length)</td><td>10</td><td>2,450.00</td><td>24,500.00</td><td>18%</td><td>4,410.00</td><td>28,910.00</td></tr><tr><td>3</td><td>PVC pipe 1" (length)</td><td>12</td><td>800.00</td><td>9,600.00</td><td>18%</td><td>1,728.00</td><td>11,328.00</td></tr></tbody></table>
-<div class=amounts><div>Total value excl. VAT <b>Rs 54,100.00</b></div><div>VAT <b>Rs 9,738.00</b></div><div>Total amount incl. VAT <b>Rs 63,838.00</b></div></div>
-<b>Rupees Sixty Three Thousand Eight Hundred Thirty Eight Only</b>
-<div class=duo><div><label>BANK DETAILS</label>Sample Bank, Kandy branch<br>Account 0000 0000 0000</div><div><label>TERMS</label>Payment within 30 days.</div></div>
-<label>Made with Invoru. Document check code: SAMPLE-NOT-REAL</label></div></div>
-<button class=enlarge>View full sample invoice ↗</button></div></section><dialog aria-label="Sample tax invoice"><form method=dialog><span>Sample invoice · Fictional details</span><button>Close ×</button></form><div class=pan></div></dialog>
-<section id=story><small>THE STORY</small><h2>From the abacus to your phone.</h2><div class=storyline><article><div class=abacus aria-hidden=true><div><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div><small>AT THE COUNTER</small><p>First it was beads, then a calculator and a paper bill book. Since 1 July 2026, Sri Lanka’s Inland Revenue Department has a new tax invoice format.</p><b>Did I add the VAT right?</b></article><article><small>ON THE BILL</small><h3>A customer asks for a tax invoice.</h3><p>As you sell, Invoru works out VAT line by line and adds the invoice number. Your bill is ready to share.</p><b>✓ Gazette 2481/22 format</b></article><article><small>AFTER HOURS</small><h3>The last customer’s gone.</h3><p>Check the cash in your drawer against the day’s sales. You can close the shift on the same phone you used to write the bills.</p><b>Every bill has its own number.</b></article></div></section>
-<section id=fix><small>WHAT IT DOES</small><h2>What goes into each sale?</h2><p>Here’s how a sale goes into the books.</p><div class=tools><article><small>01 / QUICK SALE</small><h3>From sale to invoice in seconds</h3><p>Tap the items, take payment and issue the bill.</p><div class=row><a href="#features">Try a quick sale ↑</a></div></article><article><small>02 / TAX INVOICES</small><h3>A tax invoice in the IRD format</h3><p>Use the Gazette 2481/22 layout, number invoices without gaps and share a PDF.</p><div class=row><a href="https://invoru.anfaszarook92.workers.dev/welcome/sample-invoice/">Sample tax invoice ↗</a></div></article><article><small>03 / VAT ON EVERY LINE</small><h3>18% VAT</h3><div class=row>Website, 5 pages <b>Rs 150,000.00</b></div><div class=row>VAT <b>Rs 27,000.00</b></div><hr><div class=row>Total <b>Rs 177,000.00</b></div></article><article><small>04 / DAY CLOSE</small><h3>Count the drawer by shift</h3><div class=row>Expected <b>Rs 48,250.00</b></div><label class=row>Counted (Rs) <input id=drawer type=number min=0 step=.01 value=48250.00></label><b id=match aria-live=polite>✓ Matches</b></article></div></section><section id=report><div><small>MONTHLY VAT REPORTS</small><h2>What does your accountant need?</h2><p>See monthly sales, VAT and profit without copying figures or adding them up by hand. Send your accountant an Excel or PDF report.</p><div class=facts><span><b>0</b>sums by hand</span><span><b>1 tap</b>to the VAT report</span><span><b>Excel or PDF</b>for your accountant</span></div><p>Review the sample sales and VAT below.</p><p>Pick a month to explore the sample report. Download a copy to open in Excel.</p></div><div class=sheet><div class=paper><div class=row><b>Sample sales · LKR</b><select id=month aria-label="Report month"><option>November 2026</option><option>October 2026</option></select></div><table><thead><tr><th>Invoice</th><th>Net sales</th><th>VAT</th></tr></thead><tbody id=sales></tbody><tfoot id=totals aria-live=polite></tfoot></table><a class=btn id=download>↓ Download sample CSV</a></div></div></section><section id=pricing><small>PRICING</small><h2>What will it cost?</h2><p>Everything is free during beta. You can stay on the free plan after launch.</p><div class=plans><article><small>NOW · BETA</small><strong>Free until launch</strong>Every feature, no limits<ul><li>Tax and normal invoices</li><li>Quick sale and day close</li><li>Staff accounts and reports</li></ul><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a></article><article><small>AFTER LAUNCH · FREE</small><strong>Free</strong>For small sellers starting out.<ul><li>Tax and normal invoices</li><li>Quick sale</li><li>Monthly VAT figures</li></ul></article><article><small>AFTER LAUNCH · PRO</small><strong>Price announced at launch</strong>For growing businesses with staff.<ul><li>Everything in Free</li><li>Staff accounts with PIN limits</li><li>Day close by shift</li><li>Profit reports</li></ul></article></div><p class=fine>We’ll confirm what each plan includes after launch before the beta ends.</p></section>
-<section id=faq><small>QUESTIONS</small><h2>Before you start</h2><details open><summary>Does Invoru follow the IRD rules?</summary><p>Invoru’s tax invoice format follows Gazette 2481/22, including the title, serial number, buyer and seller details and VAT lines.</p></details><details><summary>Is it really free?</summary><p>Yes. All features are free during beta, with no card needed. A free plan stays after launch. We’ll announce Pro pricing at launch.</p></details><details><summary>Who is Invoru for?</summary><p>Home-made brands, startups, shops and other small businesses. Issue tax invoices if you’re VAT registered or normal invoices if you’re not.</p></details><details><summary>Can I fix a wrong invoice?</summary><p>Invoru locks issued tax invoices to preserve the legal record. Use a credit note to correct a mistake.</p></details><details><summary>Where is my data kept?</summary><p>With Supabase in Mumbai. Each business’s records are kept separate. We don’t sell your data or show ads.</p></details><details><summary>Can I bill for services?</summary><p>Yes. Add a service like bridal dressing or a repair alongside any products you sell.</p></details><details><summary>Can I make a regular invoice without VAT?</summary><p>Yes. Choose a regular invoice for a non-VAT sale. Invoru also supports VAT invoices.</p></details><details><summary>Does this demo save a real invoice?</summary><p>No. Try changing the quantity or marking it paid. Everything resets when you refresh this page.</p></details></section><section class=closing><h2>Ready to write your first bill?</h2><p>Set up your business in a few minutes. No card needed.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div></section><footer class=foot><div><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><p>Invoicing for Sri Lanka’s small businesses. Made in Sri Lanka.</p>© 2026 Invoru</div><div><b>Product</b><a href="#fix">What it does</a><a href="#who">Who it’s for</a><a href="https://invoru.anfaszarook92.workers.dev/welcome/sample-invoice/">Sample tax invoice ↗</a></div><div><b>Account</b><a  href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div><div><b>Contact</b>Contact details coming soon</div><div><b>Legal</b><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a></div><div class="town" id="illustration"><img class="street" loading="lazy" alt=""></div>
+<div class=beat><small>18:00 &nbsp; / &nbsp; DAY CLOSE</small><h3>One less thing to add up.</h3><p id=summaryLine></p><p>At month end, review the sales and VAT figures you’ll send to your accountant.</p><a href="#report">Explore a monthly report ↓</a></div></div></div></section>
+<section id=who><div class=maker><figure><img loading=lazy src="https://images.unsplash.com/photo-1528466829416-7c2576152a09?auto=format&amp;fit=max&amp;w=1200&amp;q=82" alt="A ceramic artist checking a handmade cup in her studio"><figcaption>Studio pottery · <a href="https://unsplash.com/photos/cXwoKtwRz00">Cassidy Phillips</a></figcaption></figure><div id=business><small>WHO IT’S FOR</small>
+<h2>A first sale looks different for everyone.</h2><p>Maybe you’re selling your first batch from home, taking on a client or running a shop. Choose a business to see its invoice and try the same order above.</p><div class=switch aria-label="Choose an example"><button>Handmade</button><button>Home food</button><button>Freelance</button><button>Shop</button></div><p id=exampleNote></p><div id=receipt aria-live=polite></div><a class=jump href="#features">Try this business ↑</a><p class=fine>Sample businesses and prices in Sri Lankan rupees.</p></div></div></section>
+<section id=sample><div><small>SAMPLE TAX INVOICE</small>
+<h2>“Can you send me a copy?”</h2><p>Here’s what a customer receives after a sale. Three items, a separate VAT amount for each, and the full sum in rupees.</p><p>Open the sample to check the serial number, payment terms and bank details.</p><button class="btn viewbill">Read the invoice ↗</button></div><div class=showcase><div class=sheetbox><div class=taxdoc><p>Sample invoice · Kandy Hardware · Rs 63,838.00</p></div></div>
+<button class=enlarge>View full sample invoice ↗</button></div></section>
+<dialog aria-label="Sample tax invoice"><form method=dialog><span>Sample invoice · Fictional details</span><button>Close ×</button></form><div class=pan></div></dialog>
+<section id=story><small>THE STORY</small>
+<h2>From the abacus to your phone.</h2><div class=storyline>
+<article><div class=abacus aria-hidden=true><div><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div><small>AT THE COUNTER</small><p>First it was beads, then a calculator and a paper bill book. Since 1 July 2026, Sri Lanka’s Inland Revenue Department has a new tax invoice format.</p><b>Did I add the VAT right?</b></article>
+<article><small>ON THE BILL</small><h3>A customer asks for a tax invoice.</h3><p>As you sell, Invoru works out VAT line by line and adds the invoice number. Your bill is ready to share.</p><b>✓ Gazette 2481/22 format</b></article>
+<article><small>AFTER HOURS</small><h3>The last customer’s gone.</h3><p>Check the cash in your drawer against the day’s sales. You can close the shift on the same phone you used to write the bills.</p><b>Every bill has its own number.</b></article></div></section>
+<section id=fix><small>WHAT IT DOES</small>
+<h2>What goes into each sale?</h2><p>Here’s how a sale goes into the books.</p><div class=tools>
+<article><small>01 / QUICK SALE</small><h3>From sale to invoice in seconds</h3><p>Tap the items, take payment and issue the bill.</p><div class=row><a href="#features">Try a quick sale ↑</a></div></article>
+<article><small>02 / TAX INVOICES</small><h3>A tax invoice in the IRD format</h3><p>Use the Gazette 2481/22 layout, number invoices without gaps and share a PDF.</p><div class=row><a href="https://invoru.anfaszarook92.workers.dev/welcome/sample-invoice/">Sample tax invoice ↗</a></div></article>
+<article><small>03 / VAT ON EVERY LINE</small><h3>18% VAT</h3><div class=row>Website, 5 pages <b>Rs 150,000.00</b></div><div class=row>VAT <b>Rs 27,000.00</b></div><hr><div class=row>Total <b>Rs 177,000.00</b></div></article>
+<article><small>04 / DAY CLOSE</small><h3>Count the drawer by shift</h3><div class=row>Expected <b>Rs 48,250.00</b></div><label class=row>Counted (Rs) <input id=drawer type=number min=0 step=.01 value=48250.00></label><b id=match aria-live=polite>✓ Matches</b></article></div></section>
+<section id=report><div><small>MONTHLY VAT REPORTS</small>
+<h2>What does your accountant need?</h2><p>See monthly sales, VAT and profit without copying figures or adding them up by hand. Send your accountant an Excel or PDF report.</p><div class=facts><span><b>0</b>sums by hand</span><span><b>1 tap</b>to the VAT report</span><span><b>Excel or PDF</b>for your accountant</span></div><p>Review the sample sales and VAT below.</p><p>Pick a month to explore the sample report. Download a copy to open in Excel.</p></div><div class=sheet><div class=paper><div class=row><b>Sample sales · LKR</b><select id=month aria-label="Report month"><option>November 2026</option><option>October 2026</option></select></div><table><thead><tr><th>Invoice</th><th>Net sales</th><th>VAT</th></tr></thead><tbody id=sales></tbody><tfoot id=totals aria-live=polite></tfoot></table><a class=btn id=download>↓ Download sample CSV</a></div></div></section>
+<section id=pricing><small>PRICING</small>
+<h2>What will it cost?</h2><p>Everything is free during beta. You can stay on the free plan after launch.</p><div class=plans>
+<article><small>NOW · BETA</small><strong>Free until launch</strong>Every feature, no limits<ul><li>Tax and normal invoices</li><li>Quick sale and day close</li><li>Staff accounts and reports</li></ul><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a></article>
+<article><small>AFTER LAUNCH · FREE</small><strong>Free</strong>For small sellers starting out.<ul><li>Tax and normal invoices</li><li>Quick sale</li><li>Monthly VAT figures</li></ul></article>
+<article><small>AFTER LAUNCH · PRO</small><strong>Price announced at launch</strong>For growing businesses with staff.<ul><li>Everything in Free</li><li>Staff accounts with PIN limits</li><li>Day close by shift</li><li>Profit reports</li></ul></article></div><p class=fine>We’ll confirm what each plan includes after launch before the beta ends.</p></section>
+<section id=faq><small>QUESTIONS</small>
+<h2>Before you start</h2>
+<details open><summary>Does Invoru follow the IRD rules?</summary><p>Invoru’s tax invoice format follows Gazette 2481/22, including the title, serial number, buyer and seller details and VAT lines.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. All features are free during beta, with no card needed. A free plan stays after launch. We’ll announce Pro pricing at launch.</p></details>
+<details><summary>Who is Invoru for?</summary><p>Home-made brands, startups, shops and other small businesses. Issue tax invoices if you’re VAT registered or normal invoices if you’re not.</p></details>
+<details><summary>Can I fix a wrong invoice?</summary><p>Invoru locks issued tax invoices to preserve the legal record. Use a credit note to correct a mistake.</p></details>
+<details><summary>Where is my data kept?</summary><p>With Supabase in Mumbai. Each business’s records are kept separate. We don’t sell your data or show ads.</p></details>
+<details><summary>Can I bill for services?</summary><p>Yes. Add a service like bridal dressing or a repair alongside any products you sell.</p></details>
+<details><summary>Can I make a regular invoice without VAT?</summary><p>Yes. Choose a regular invoice for a non-VAT sale. Invoru also supports VAT invoices.</p></details>
+<details><summary>Does this demo save a real invoice?</summary><p>No. Try changing the quantity or marking it paid. Everything resets when you refresh this page.</p></details></section>
+<section class=closing>
+<h2>Ready to write your first bill?</h2><p>Set up your business in a few minutes. No card needed.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div></section>
+<footer class=foot><div><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><p>Invoicing for Sri Lanka’s small businesses. Made in Sri Lanka.</p>© 2026 Invoru</div><div><b>Product</b><a href="#fix">What it does</a><a href="#who">Who it’s for</a><a href="https://invoru.anfaszarook92.workers.dev/welcome/sample-invoice/">Sample tax invoice ↗</a></div><div><b>Account</b><a  href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free ↗</a><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a></div><div><b>Contact</b>Contact details coming soon</div><div><b>Legal</b><a href="https://invoru.anfaszarook92.workers.dev/privacy/">Privacy</a><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a></div><div class="town" id="illustration"><img class="street" loading="lazy" alt=""></div>
 <div class="postmark"><button type="button" id="cityPrev" aria-label="Previous city">←</button><span aria-live="polite"></span><button type="button" id="cityNext" aria-label="Next city">→</button><button id="cityPause" type="button">Pause animation</button></div>
 <button type="button" aria-haspopup="dialog" id="cityInvoice">Try this business’s invoice →</button>
-<script defer src="invoice-demo.js?v=2"></script>
-<script>
-(()=>{
-if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700)return
-const places=['Hatton','Galle','Kandy','Ella','Colombo','Jaffna','Negombo','Nuwara Eliya','Anuradhapura','Trincomalee','Batticaloa','Ratnapura','Matara','Sigiriya','Badulla'],key='invoru.footer.city.v1'
-let n=0
-const preview=places.findIndex(p=>p.toLowerCase().replaceAll(" ","-")===new URLSearchParams(location.search).get("city"))
-if(preview>=0)n=preview;else try{n=(places.indexOf(localStorage.getItem(key))+1)%places.length; localStorage.setItem(key,places[n])}catch{n=Math.floor(Math.random()*places.length)}
-const pause=document.querySelector('#cityPause');
-let cleanup=()=>{},paused=false;
-function renderCity(n){
-cleanup();
-const city=places[n],town=document.querySelector('.town'),img=town.querySelector('img'),btn=pause
-const h=[333,371,371,371,405,400,400][n]||356
-town.classList.toggle('paused',paused);
-town.classList.add('teaTown')
-town.style.aspectRatio='1000 / '+h
-if(n<7)img.alt=['Highlands College and Adam’s Peak above a roadside tea stall','Galle lighthouse and a café by the fort','A flower stall by Kandy Lake','A train crossing Nine Arch Bridge','A Colombo bakery overlooking the Lotus Tower','A Jaffna fruit stall near Nallur Kandaswamy Kovil','A fish stall and an outrigger canoe on Negombo Lagoon'][n]
-const artURL=n===3?'footer-bridge.svg':n===4?'footer-road.svg':n<7?city.toLowerCase()+'-footer.svg':'footers/'+city.toLowerCase().replaceAll(' ','-')+'.webp'
-img.decoding='async'
-if(n>=7)img.alt=city+' · '+['Tea stall and tea gardens beside the clock tower','Lotus stall by a white stupa','Fishing boats beneath the cliffside temple','Tea stall and bridge across the lagoon','Gem cutting workshop and mine','Beach cart and lighthouse','Bicycles by the lake facing Lion Rock','Train arriving at the hill country station'][n-7]
-document.querySelector('.postmark span').textContent=city+', Sri Lanka'
-const mist='<g stroke="none" class="air" fill="url(#fog)"><ellipse cx="655" cy="154" rx="202" ry="23"/><ellipse cx="730" cy="132" rx="132" ry="14"/></g>'
-const steam=(x,y)=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"><path class="steam" d="M0 0q-13-8 0-16t0-16"/><path class="steam" style="animation-delay:-1.6s" d="M3 0q12-9 1-15t2-15"/></g>'
-const water=(x,y)=>'<g transform="translate('+x+' '+y+')" stroke="white" stroke-width="3" stroke-linecap="round"><path class="water" d="M0 0h46m12 0h10m10 6h45m-84 4h30"/><path class="water" style="animation-delay:-3s" d="M90 -6h44m-124 20h26m74 1h40"/></g>'
-const birds='<path class="birds" d="M620 58q8-3 13 4q3-7 12-6m19-15q7-2 11 4q3-6 10-5m-34 34q6-2 9 3q3-5 9-4" fill="none" stroke="#514b94" stroke-width="2" stroke-linecap="round"/>'
-const beam='<linearGradient id="shaft"><stop stop-color="#ffbb56"/><stop offset="1" stop-color="#ffdf92" stop-opacity="0"/></linearGradient><path class="beam" d="M659 60L999 12V110L659 66Z" fill="url(#shaft)"/><circle class="light" cx="659" cy="63" r="23" fill="url(#warm)"/>'
-const waves='<g fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path class="swell" d="M856 293q29-10 63 1t62-4"/><path class="swell" style="animation-delay:-2s" d="M785 314q25-9 52-2t96 1"/></g>'
-const shopLight=(x,y)=>'<ellipse class="light" fill="url(#warm)" cx="'+x+'" cy="'+y+'" rx="44" ry="40"/>'
-const cloud='<ellipse class="air" cx="637" cy="88" rx="157" ry="24" fill="url(#fog)"/>'
-const shine=(x,y)=>'<g transform="translate('+x+' '+y+')"><path class="spark" fill="white" d="M0-8L1-1L6 0L1 1L0 8L-1 1L-6 0L-1-1Z"/></g>'
-if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)town.classList.add('lite')
-function drawTown(){
- const wash=new Image();
- wash.onload=()=>town.classList.add('hasWash');
+<script defer src="invoice-demo.js"></script>
+<script defer src="cities.js"></script></footer>
 
-const galle=n===1;
- const sales=[["A florist by Kandy Lake checks a bouquet deposit and collects the balance.","A bouquet by Kandy Lake.","Rose bouquet","Bouquet · Rs 4,500","Deposit · Rs 1,500","Rs 3,000 due","Balance paid ✓","Balance","3,000"],["A homestay owner in Ella adds breakfast to a guest’s bill at checkout.","Checking out in Ella.","Room + breakfast","One night · Rs 8,000","Breakfast · Rs 1,200","Total · Rs 9,200","Invoice shared ✓","Total","9,200"],["A Colombo baker gives a café owner a wholesale discount on bread.","A morning bread run in Colombo.","20 loaves × Rs 300","20 loaves · Rs 6,000","Wholesale discount · 10%","Rs 600 off","Invoice · Rs 5,400","Total","5,400"],["A Jaffna fruit seller weighs mangoes and records the sale.","Mangoes from Jaffna.","Mangoes · 3 kg","3 kg of mangoes","Rs 450 per kg","Total · Rs 1,350","Paid in cash ✓","Total","1,350"],["A fish seller in Negombo bills a restaurant for tuna and prawns.","The morning catch in Negombo.","Tuna + prawns","Tuna · Rs 3,200","Prawns · Rs 2,400","Total · Rs 5,600","Invoice shared ✓","Total","5,600"],["A stallholder in Nuwara Eliya sells fresh strawberries and homemade jam.","Fresh from Nuwara Eliya.","Strawberries + jam","Strawberries · Rs 850","Jam · Rs 650","Total · Rs 1,500","Payment recorded ✓","Total","1,500"],["A flower seller in Anuradhapura records a cash sale of lotus buds.","Lotus flowers in Anuradhapura.","Lotus · 3 bunches","Three bunches of lotus","Quick sale · 3 × Rs 200","Rs 600 received","Sale recorded ✓","Total","600"],["A boat operator in Trincomalee issues an invoice for two passengers.","A boat trip from Trincomalee.","2 seats × Rs 2,500","Two passengers","Rs 2,500 each","Total · Rs 5,000","Invoice shared ✓","Total","5,000"],["A Batticaloa tea shop owner records a rider’s takeaway order.","A tea break in Batticaloa.","Tea, roll and bun","Tea · Rs 100","Roll and bun · Rs 300","Total · Rs 400","Paid in cash ✓","Total","400"],["A Ratnapura gem cutter bills a customer for cutting and polishing a stone.","A stone polished in Ratnapura.","Cutting + polishing","Cutting · Rs 6,000","Polishing · Rs 1,500","Total · Rs 7,500","Invoice shared ✓","Total","7,500"],["A seaside restaurant in Matara records a bank transfer for lunch.","Lunch by the sea in Matara.","Lunch + drinks","Seafood lunch · Rs 3,600","Drinks · Rs 600","Bank transfer · Rs 4,200","Receipt sent ✓","Total","4,200"],["A bicycle rental operator in Sigiriya bills a visitor for three hours.","A ride around Sigiriya.","3 hours × Rs 500","One bicycle · 3 hours","Rs 500 per hour","Total · Rs 1,500","Invoice shared ✓","Total","1,500"],["A home business in Badulla adds delivery to a spice order and shares the invoice before dispatch.","Packed at home in Badulla.","Spices + delivery","Spices · Rs 2,400","Delivery · Rs 350","Rs 2,750 via WhatsApp","Order dispatched ✓","Total","2,750"]];
- const sale=sales[n-2], slug=city.toLowerCase().replaceAll(' ','-');
- const invoice='Invoice #'+String(42+n).padStart(4,'0');
- const scenery = [water(650,219)+water(860,284),shopLight(338,53)+'<g transform="translate(120 -86)">'+mist+'</g>',water(825,264),cloud,water(725,270)+water(854,312)+shopLight(110,54),'<g transform="translate(140 -85)">'+mist+'</g>',cloud,water(815,280),water(750,249)+steam(105,223),shine(202,281)+shine(290,274),'<g transform="translate(170 -20)">'+beam+'</g>'+water(812,280)+waves,water(793,280)+water(620,300),cloud];
- const ambient=sale?scenery[n-2]+'<g transform="translate(-30 -15)">'+birds+'</g>':'';
- 
- const stillAlt=img.alt;
- const scene=document.createElement('div');
- scene.className=n!==0?'hattonScene fortCafe':'hattonScene';
- if(n===13)scene.classList.add('lionRock');
- town.append(scene);
- scene.setAttribute('aria-hidden','true');
- img.alt=sale?sale[0]:galle?'At a café by Galle Fort lighthouse, the owner bills a couple for two breakfasts using Invoru. They check the receipt and walk along the ramparts.':'At a tea shop near Highlands College in Hatton, a merchant uses Invoru to send a customer an invoice for two packets of tea. Adam’s Peak rises behind them.';
- scene.append(img);
- const strip=document.createElement('div');
- strip.className='teaSlip';
- strip.innerHTML='<div class="teaBrand"></div><div class="teaSteps"><span>Ceylon tea · 2 × Rs 650</span><span>Invoice #0042 · Rs 1,300</span><span>Invoice sent ✓</span><span>Two packets to go</span></div>';
- if(galle)strip.querySelector('.teaSteps').innerHTML='<span>Two hopper breakfasts</span><span>Invoice #0043 · Rs 1,800</span><span>Rs 1,800 paid ✓</span><span>Receipt sent ✓</span>';
- if(sale)strip.querySelectorAll('.teaSteps span').forEach((step,i)=>step.textContent=sale[i+3]);
- strip.setAttribute('aria-hidden','true');
- if(sale)img.alt+=' Sample '+invoice+', '+sale[7].toLowerCase()+' Rs '+sale[8]+'.';
- const logo=document.querySelector('.brand svg').cloneNode(true);
- strip.firstElementChild.append(logo);
- town.append(strip);
- const receipt=document.createElement('div');
- receipt.className='teaReceipt';
- receipt.setAttribute('aria-hidden','true');
- receipt.innerHTML='<b>Invoice #0042</b><span>Ceylon tea · 2 × Rs 650</span><b>Total &nbsp; Rs 1,300</b>';
- if(galle)receipt.innerHTML='<b>Invoice #0043</b><span>Breakfast · 2 × Rs 900</span><b>Total &nbsp; Rs 1,800</b>';
- if(sale)receipt.innerHTML='<b>'+invoice+'</b><span>'+sale[2]+'</span><b>'+sale[7]+' &nbsp; Rs '+sale[8]+'</b>';
- receipt.prepend(logo.cloneNode(true));
- scene.append(receipt);
- town.insertAdjacentHTML('afterend','<p class="hattonLine">'+(sale?sale[1]+' Invoiced with Invoru.':galle?'Breakfast by the fort, invoiced with Invoru.':'From the hills of Hatton, invoiced with Invoru.')+'</p>');
- img.onload=()=>{
-  for(let j=1;j<4;j++){
-   const frame=document.createElement('img');
-   frame.decoding='async';frame.src=img.currentSrc||img.src;frame.alt='';frame.className='street';
-   frame.style.setProperty('--row',j);
-   scene.insertBefore(frame,receipt);
-  }
-  scene.removeAttribute('aria-hidden');
-  scene.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 1000 333"><defs><radialGradient id="warm"><stop stop-color="#ffe793"/><stop offset="1" stop-color="#ffb14a" stop-opacity="0"/></radialGradient><radialGradient id="fog"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>'+ (sale?ambient:galle?(water(848,284)+water(890,302)+shopLight(91,107)+steam(524,288)+'<g transform="translate(-70 -22)">'+birds+'</g><circle class="teaPing" cx="353" cy="231" r="16" stroke="#5140cb" stroke-width="3" fill="none"/>'):'<g transform="translate(-110 -38)">'+mist+'</g>'+steam(770,146)+shopLight(899,81)+'<g transform="translate(-150 -26)">'+birds+'</g><circle class="teaPing" cx="650" cy="191" r="18" stroke="#5140cb" stroke-width="3" fill="none"/>')+'</svg>');
-  if(n===13)scene.querySelector('svg[aria-hidden="true"][viewBox="0 0 1000 333"]')?.setAttribute('preserveAspectRatio','none');
-  town.classList.add('teaReady');
-  syncTown();
- };
- img.onerror=()=>{img.onerror=null;img.onload=null;img.classList.remove('street');scene.replaceWith(img);strip.remove();town.classList.remove('teaTown');img.className='street';img.alt=stillAlt;img.src=artURL};
- const compact=sale && (navigator.connection?.saveData || (innerWidth<=600 && innerWidth*devicePixelRatio<=1100));
- const source='footers/'+slug+(compact?'-small':'-sale')+'.webp';
- let requested=false;
- function loadArt(){
-  if(requested||!town.isConnected)return;
-  requested=true;
-  start?.disconnect();
-  img.loading='eager';
-  img.fetchPriority=town.getBoundingClientRect().top<innerHeight?'high':'low';
-  img.src=source;
-  wash.src='wash.png';
- }
- // Reserve the full scene immediately. Fetch just this city, ahead of the scroll.
- if('IntersectionObserver' in window){
-  start=new IntersectionObserver(([e])=>{if(e.isIntersecting)loadArt()},{rootMargin:navigator.connection?.saveData?'900px':'2600px 0px'});
-  start.observe(town);
- }else loadArt();
- if(!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType||'')){
-  const schedule=()=>window.requestIdleCallback?requestIdleCallback(loadArt,{timeout:2200}):setTimeout(loadArt,800);
-  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
- }
-}
-let start,visibility;
-drawTown()
-btn.onclick=()=>{paused=town.classList.toggle('paused');btn.textContent=paused?'Play animation':'Pause animation'}
-function syncTown(){
- const box=town.getBoundingClientRect()
- town.classList.toggle('offscreen',box.bottom<=0||box.top>=innerHeight)
-}
-if('IntersectionObserver' in window){visibility=new IntersectionObserver(syncTown);visibility.observe(town)}
-window.addEventListener('pageshow',syncTown)
-window.addEventListener('scrollend',syncTown)
-img.addEventListener('load',syncTown)
-cleanup=()=>{
- start?.disconnect();visibility?.disconnect();
- window.removeEventListener('pageshow',syncTown);
- window.removeEventListener('scrollend',syncTown);
- img.onload=img.onerror=null;img.removeEventListener('load',syncTown);
- town.parentElement.querySelector('.hattonLine')?.remove();
- const next=document.createElement('div');next.className='town';next.id='illustration';
- next.innerHTML='<img class="street" alt="">';town.replaceWith(next)
-}
-}
-function moveCity(step){
- n=(n+step+places.length)%places.length;
- renderCity(n);
- if(preview<0){try{localStorage.setItem(key,places[n])}catch{}return}
- const url=new URL(location.href);
- url.searchParams.set('city',places[n].toLowerCase().replaceAll(' ','-'));
- url.hash='illustration';history.replaceState(history.state,'',url);
-}
-document.querySelector('#cityPrev').onclick=()=>moveCity(-1);
-document.querySelector('#cityNext').onclick=()=>moveCity(1);
-document.querySelector('#cityInvoice').onclick=()=>window.invoruDemo.city(n);
-renderCity(n)
-})()
-</script></footer>
-<script>
-const cash=document.querySelector('#drawer');cash.oninput=()=>{let diff=Math.round(cash.valueAsNumber*100)-4825000;document.querySelector('#match').textContent=!cash.validity.valid||!cash.value?'Enter a valid count':diff===0?'✓ Matches':(diff>0?'Over by Rs ':'Short by Rs ')+(Math.abs(diff)/100).toFixed(2)}
-
-const $=id=>document.getElementById(id), beats=[...document.querySelectorAll('.beat')], choices=[...document.querySelectorAll('.choose button')];
-const shops=[
-['Amma’s Kitchen','Galle','Can you deliver two butter cakes on Saturday? One is for my sister.','Butter cake · 1 kg',3500,'Delivery',250,2,'You bake from home and take orders by phone. Amaya is your first customer this morning.'],
-['Clay & Co.','Matara','Can I order two mugs with our initials on them?','Handmade mug',1800,'Initials per mug',300,2,'You make small batches of ceramics. Personalising each mug adds Rs 300.'],
-['Savi’s Kitchen','Galle','Can you courier four jars of maasi sambal this week?','Maasi sambal · 200 g',850,'Courier',350,4,'A regular customer is ordering for her family. The courier charges once for the parcel.'],
-['Nila Design','Jaffna','Could you design a menu and three social posts for our café?','Social post',1500,'Menu design',6500,3,'You’re quoting your first client. The menu is a fixed fee and you charge per post.'],
-['Hill Country Hardware','Kandy','Can you put aside 20 bags of cement for pickup?','Cement · 50 kg',1000,'VAT (18%)',0,20,'Your VAT-registered shop has a collection order. The bill shows the tax separately.']];
-let n=2,paid=false,k=0,step=0;
-const money=v=>'Rs '+v.toLocaleString('en-US'),screen=document.querySelector('.screen'),timeline=document.querySelector('.timeline');
-const dots=beats.map((e,i)=>{let d=document.createElement('button');d.setAttribute('aria-label',['View order','View bill','View payment','View closing summary'][i]);d.onclick=()=>{e.scrollIntoView({block:'start'});step=i;render()};timeline.append(d);return d})
-function render(){
-const [name,city,request,item,rate,label,extraFee,target,context]=shops[k], net=n*rate,fee=k===4?net*.18:k===1?n*extraFee:extraFee,total=Math.round(net+fee),owed=paid?0:total;
-const set=(id,v)=>$(id).textContent=v;
-set('shopTitle',name+' · '+city);set('requestText','“'+request+'”');set('contextText',context);set('lineHint',item+' · '+money(rate)+' each. '+(paid?'Reset the payment below to change the bill.':'Change the quantity to update the total.'));set('qty',n);$('minus').disabled=n<=1||paid;$('plus').disabled=paid||n>=99;set('price','× '+money(rate));set('extra',k===1?'Initials × '+n:label);set('fee',money(Math.round(fee)));set('sum',money(total));set('message','Hi Amaya, '+(paid?'thanks for paying '+money(total)+' for invoice #0042.':'your total for invoice #0042 is '+money(total)+'.')+' — '+name);set('copy','Copy message');set('balance',money(owed));set('statusText',paid?'Paid in full':'Still to collect');set('pay',paid?'Reset payment ↻':'Mark as paid ✓');set('summaryLine',name+' billed '+money(total)+' for this order. '+(paid?'Payment received. There’s nothing left to collect.':money(owed)+' is still outstanding.'));set('clock',['08:15','10:30','16:20','18:00'][step]);
-dots.forEach((d,i)=>d.setAttribute('aria-current',i===step));choices.forEach((d,i)=>d.setAttribute('aria-pressed',i===k));
-const row=(l,v)=>'<div class=row><span>'+l+'</span><b>'+money(v)+'</b></div>',big=v=>'<strong class=big>'+money(v)+'</strong>';
-screen.innerHTML=[
-'<small>WHATSAPP · 08:15</small><h4>Amaya Silva</h4><div class=chat>'+request+'</div><div class="chat reply">Yes, I’ll send over your bill shortly.</div>',
-'<small>INVOICE #0042</small><h4>'+name+'</h4><span class=sub>Amaya Silva</span>'+row(item+' × '+n,net)+row(k===1?'Initials':label,Math.round(fee))+'<hr>'+big(total),
-'<small>PAYMENT · #0042</small><h4>Amaya Silva</h4>'+row('Invoice total',total)+row('Received',total-owed)+'<hr>'+ (paid?'<span class=seal>✓ PAID</span>':'Outstanding'+big(owed)),
-'<small>DAY CLOSE · SAMPLE</small><h4>'+name+'</h4>'+row('Sales incl. charges',total)+row('Received',total-owed)+row('To collect',owed)+'<div class=sub>1 invoice · '+(paid?'Settled':'Awaiting payment')+'</div>'][step]
-}
-function focusStage(i){step=i;render();flash(screen)}
-function choose(i){k=i;n=shops[i][7];paid=false;focusStage(0)}
-choices.forEach((b,i)=>b.onclick=()=>{if(i)tabs[i-1].click();else choose(0)})
-$('minus').onclick=()=>{n=Math.max(1,n-1);focusStage(1)};$('plus').onclick=()=>{n++;focusStage(1)};$('pay').onclick=()=>{paid=!paid;focusStage(2);play(screen.querySelector('.seal'),[{scale:1.5,opacity:0},{scale:.9},{scale:1}],400)};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('message').textContent);$('copy').textContent='Copied ✓'}catch{window.prompt('Copy this message',$('message').textContent)}}
-render()
-const examples=[['Clay & Co. · Matara','A customer wants two matching mugs with initials. Show the personalisation charge separately.','Handmade mugs × 2',3600,'Initials × 2',600],['Savi’s Kitchen · Galle','A repeat customer orders four jars of homemade sambal for delivery.','Maasi sambal · 200 g × 4',3400,'Courier',350],['Nila Design · Jaffna','Your first client needs artwork for a new café. List each part of the job so they know what’s included.','Menu design',6500,'Social post × 3',4500],['Hill Country Hardware · Kandy','A contractor collects 20 bags of cement. This example shows the tax separately for a VAT-registered shop.','Cement 50 kg × 20',20000,'VAT (18%)',3600]]
-const tabs=document.querySelectorAll('.switch button');tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));let [shop,desc,a,b,c,d]=examples[i];document.querySelector("#exampleNote").textContent=desc;receipt.innerHTML='<strong>'+shop+'</strong><span class=muted>Sample invoice · LKR</span>'+[[a,b],[c,d],['Total',b+d]].map(([label,value],j)=>(j===2?'<hr>':'')+'<div class=row><span>'+label+'</span><b>'+value.toLocaleString('en-US')+'.00</b></div>').join('')});tabs[0].click();tabs.forEach((t,i)=>t.addEventListener('click',()=>choose(i+1)))
-const menu=document.querySelector('.navtoggle'),links=document.querySelector('#mobilelinks');links.innerHTML=document.querySelector('nav .actions').innerHTML;menu.onclick=()=>{let open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'×':'☰'};links.onclick=()=>menu.click();
-const monthSelect=document.querySelector('#month');function report(){const idx=monthSelect.selectedIndex;const rows=(idx?[12500,8600,5400]:[18500,6200,9400]).map((v,i)=>['#0'+(idx?101+i:104+i),v,Math.round(v*18/100)]);const total=['Total',... [1,2].map(k=>rows.reduce((sum,r)=>sum+r[k],0))];let tr=r=>'<tr>'+r.map(v=>'<td>'+v.toLocaleString('en-US')+'</td>').join('')+'</tr>';document.querySelector('#sales').innerHTML=rows.map(tr).join('');document.querySelector('#totals').innerHTML=tr(total);let link=document.querySelector('#download');link.download='Invoru-sample-'+monthSelect.value.replace(' ','-')+'.csv';link.href='data:text/csv;charset=utf-8,'+encodeURIComponent([['Invoice','Net sales LKR','VAT LKR'],...rows,total].map(r=>r.join(',')).join('\r\n'))}monthSelect.onchange=report;report()
-
-const root=document.documentElement, motion=document.querySelector('.motion'), scene=document.querySelector('.stage'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
-function stopMotion(off){root.classList.toggle('still',off);motion.textContent=off?'▶':'Ⅱ';motion.title=off?'Play motion':'Pause motion';motion.setAttribute('aria-label',motion.title);if(off)document.getAnimations().forEach(a=>a.cancel())}
-motion.onclick=()=>{let off=!root.classList.contains('still');stopMotion(off);try{localStorage.setItem('invoru-still',String(off))}catch{}}
-try{if(localStorage.getItem('invoru-still')==='true')stopMotion(true)}catch{}
-const animateOK=()=>!reduce.matches&&!root.classList.contains('still');
-document.querySelectorAll('.intro>*').forEach((e,i)=>e.style.setProperty('--i',i));
-document.querySelectorAll('.abacus div').forEach((row,i)=>{row.style.setProperty('--travel',Math.max(18,row.clientWidth-row.children.length*16-5)+'px');[...row.children].forEach((e,j)=>e.style.setProperty('--lag',(i*160+(row.children.length-j)*38)+'ms'))});
-const progress=document.querySelector('.progress');
-function track(){progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight))+')'}
-addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
-if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('seen');io.unobserve(target)}})},{threshold:.08});document.querySelectorAll('section h2,article,.sheet,.example').forEach(e=>{let i=[...e.parentElement.children].indexOf(e);e.style.setProperty('--delay',(innerWidth>900?Math.min(i,2)*80:0)+'ms');io.observe(e)})}
-function play(el,frames,duration=530,delay=0){
-if(!el||!animateOK()||!el.animate)return;
-el.animate(frames,{duration,delay,easing:'cubic-bezier(.18,.8,.25,1)',fill:'backwards'})
-}
-const riseIn=[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}];
-function sequence(list,offset=0){[...list].forEach((e,i)=>play(e,riseIn,470,offset+i*85))}
-if('IntersectionObserver' in window){
-const reveal=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting})=>{
-if(!isIntersecting)return;reveal.unobserve(t);
-if(t.matches('.slip')){
-play(t,[{clipPath:'inset(-10% -12% 105% -12%)',translate:'0 -20px'},{clipPath:'inset(-10% -12% -15% -12%)',translate:'0 0'}],940);
-play(plus,[{scale:1},{scale:1.25,backgroundColor:'#c9ccff'},{scale:1}],660,870)
-}else if(t.matches('.maker figure'))play(t,[{opacity:.25,clipPath:'inset(0 85% 0 0)'},{opacity:1,clipPath:'inset(0)'}],950)
-else if(t.matches('.taxdoc'))sequence(t.children)
-else if(t.matches('#message'))play(t,[{opacity:0,scale:.88,translate:'-10px 12px'},{opacity:1,scale:1,translate:'0 0'}],530)
-else sequence(t.children)
-}),{threshold:.16});
-document.querySelectorAll('.maker figure,.showcase .taxdoc,#message,.plans,.facts').forEach(el=>reveal.observe(el))
-}
-function flash(el){if(animateOK())el.animate([{opacity:.4,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'})}
-let pending=false;function follow(){pending=false;const box=scene.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight)return;const line=innerWidth<=760?box.bottom+(innerHeight-box.bottom)*.4:innerHeight*.55;let next=0;beats.forEach((e,i)=>{if(e.getBoundingClientRect().top<=line)next=i});if(next!==step)focusStage(next)}
-addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(follow)}},{passive:true});follow();
-tabs.forEach(t=>t.addEventListener('click',()=>{flash(document.querySelector('#exampleNote'));sequence(receipt.children)}));monthSelect.addEventListener('change',()=>sequence(document.querySelectorAll('.paper tbody tr,.paper tfoot')));
-const viewer=document.querySelector('dialog'),sheetEl=document.querySelector('.sheetbox');document.querySelector('.pan').append(sheetEl.cloneNode(true));document.querySelector(".viewbill").onclick=sheetEl.onclick=document.querySelector('.enlarge').onclick=()=>viewer.showModal()
-</script></html>
+<script defer src="index.js"></script>
+</html>
