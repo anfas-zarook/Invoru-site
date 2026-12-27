@@ -14,7 +14,7 @@ This repository serves static pages through GitHub Pages. The invoicing applicat
 | Pricing calculator and six example templates | [costing.js](costing.js), studio.css |
 | Invoice editor, customer preview, payments and sample messages | [invoice-demo.js](invoice-demo.js) |
 
-Keep the classic deferred scripts in document order. The demo provides window.invoruDemo before the city and page scripts run. The studio page loads setupCosting before calling it. The root page deliberately starts photos.js early to preload its hero. The invoice editor uses a shadow root, so its styles live inside invoice-demo.js.
+Keep the classic deferred scripts in document order. Load invoice-guide.js before invoice-demo.js on both pages. The demo provides window.invoruDemo before the city and page scripts run. The studio page loads setupCosting before calling it. The root page deliberately starts photos.js early to preload its hero. The invoice editor uses a shadow root, so its styles live inside invoice-demo.js.
 
 ## Common edits
 
@@ -39,6 +39,7 @@ Open both / and /studio.html. For the optional offline browser checks, install P
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/site.cjs
+node tests/vat.cjs
 ```
 
 The test runs at 390, 768 and 1280 pixels. It checks both pages, photo rotation, the calculator, the invoice handoff and a city order. Set CHROMIUM_PATH to use an existing Chromium executable. The test blocks external requests. Also check real images and fonts online.
@@ -46,3 +47,9 @@ The test runs at 390, 768 and 1280 pixels. It checks both pages, photo rotation,
 Before publishing, try keyboard navigation, a swipe, reduced motion, scrolling through the four invoice records, the mobile story stack, closing nested dialogs, and switching cities. A default 20-jar batch at Rs 500 produces Rs 2,000 profit. With 15% off and three jars unsold, the demo should bill Rs 7,225.
 
 Publish related HTML, CSS, scripts and assets together on main. Check the Pages workflow and both URLs after deployment. To undo this cleanup, revert the cleanup commit in Git. The pre-cleanup snapshot is de3786567917ce5e0ad550bdcefac3e37af655ad.
+
+## VAT examples
+
+Both pages and the invoice editor use decide() in invoice-guide.js. Seller registration controls tax calculation. The buyer category and taxable lines determine the document. Keep those decisions separate. The demo assumes local sales with prices entered before VAT, and uses sample declarations only. It does not validate registrations or file returns.
+
+Review section 20 of the Sri Lankan VAT Act and the current IRD invoice specifications before changing these examples. The VAT test covers both pages, buyer changes, mixed bills and totals. For a mixed example, the taxable part is Rs 1,180 including VAT and the exempt part is Rs 500. The combined amount stays Rs 1,680.

@@ -2,7 +2,8 @@
   let businessName = "";
   const sampleDrafts = new Map();
   const demoCurrency = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function showInvoice(job, slot = -1, sector, extraProducts, city = -1) {
+  function showInvoice(job, slot = -1, sector, extraProducts, city = -1, scenario = null) {
+    const rules = window.invoruVAT;
     const [id, , , defaultShop, item, count, price, fee, extra] = job;
     const shop = () => businessName || defaultShop;
     let customerView = false;
@@ -55,10 +56,18 @@
       "Sea Breeze Guest House (Pvt) Ltd",
       "Cash customer",
     ];
-    const line = (j, q = 1) => ({ j, q, p: products[j][1], tax: "18%", d: 0, unit: "%" });
+    const line = (j, q = 1) => ({
+      j,
+      q,
+      p: products[j][1],
+      tax: scenario?.rows[j]?.tax ?? "18%",
+      d: 0,
+      unit: "%",
+    });
     let state = {
       rows: [line(0, count), ...(extra >= 1 ? [line(1)] : [])],
-      tax: extra > 0 && extra < 1,
+      tax: scenario?.registered ?? (extra > 0 && extra < 1),
+      buyerType: scenario?.buyer ?? (extra > 0 && extra < 1 ? "requested" : "retail"),
       customer: extra > 0 && extra < 1 ? customers[3] : customers[0],
       discount: 0,
     };
@@ -68,6 +77,9 @@
       if (city === 4) state.discount = 10;
       if (city === 10) state.rows.push(line(2));
     }
+    if (scenario)
+      state.customer =
+        { public: "Sample Provincial Council", retail: "Cash customer" }[scenario.buyer] || customers[3];
     let issued = false,
       paidAmount = 0,
       history = [],
@@ -630,12 +642,13 @@ button {
     function draw() {
       const { total, vat, lines, off } = calc(),
         due = total - paidAmount;
+      const decision = rules.decide(state.tax, state.buyerType, lines);
       const scroll = $(".right .scroll")?.scrollTop || 0;
       const head = `<header><span class="desktop">${document.querySelector(".brand svg").outerHTML}</span>${btn("exit", "←", "text")}<b class="fill">${issued ? "Invoice" : "New invoice"}</b><span class="badge">Demo mode</span>${issued ? btn("exit", "Close", "text mobile") : btn("save", saved ? "Saved ✓" : "Save draft", "text")}${btn("exit", "×", "desktop demoExit")}</header>`;
       if (issued) {
         const groups = [
-          lines.filter((r) => state.tax && r.tax !== "Exempt"),
-          lines.filter((r) => !state.tax || r.tax === "Exempt"),
+          lines.filter((r) => decision.taxInvoice && r.tax !== "Exempt"),
+          lines.filter((r) => !decision.taxInvoice || r.tax === "Exempt"),
         ].filter((g) => g.length);
         const bill = `${groups
           .map((g, j) => {
@@ -645,7 +658,13 @@ button {
               '<div class="box stack"><small>' +
               (city >= 0 ? numberLabel + (groups.length > 1 ? "-" + (j + 1) : "") : "DEMO-00" + (j + 1)) +
               " · " +
-              (state.tax && g[0].tax !== "Exempt" ? "TAX INVOICE" : "INVOICE") +
+              (decision.taxInvoice && g[0].tax !== "Exempt"
+                ? "TAX INVOICE"
+                : state.tax && g.every((r) => r.tax === "Exempt")
+                  ? "EXEMPT INVOICE"
+                  : decision.standard && !decision.taxInvoice
+                    ? "INVOICE · VAT INCLUDED"
+                    : "INVOICE") +
               "</small>" +
               g
                 .map((r) =>
@@ -661,7 +680,7 @@ button {
                   ),
                 )
                 .join("") +
-              (t ? pair("VAT", rs(t)) : "") +
+              (t ? pair("VAT included", rs(t)) : "") +
               (groups.length > 1 ? pair("Part total", rs(v + t)) : "") +
               "</div>"
             );
@@ -716,15 +735,15 @@ button {
         head +
         `<div class="layout"><div class="scroll desktop stack"><strong id="seller">${esc(shop())}</strong>${catalog()}<small>Select a product to add it. Select it again to increase the quantity.</small></div>
  <div class="right"><div class="scroll stack">${city === 2 ? "<small>Sample deposit of Rs 1,500 applied on issue for bills of Rs 1,500 or more.</small>" : ""}
- ${tabs(["Tax invoice", "Normal invoice"], state.tax ? "Tax invoice" : "Normal invoice", "mode")}
+ <div class="box stack"><div class="row"><strong>${decision.title}</strong>${btn("profile", "VAT settings", "text")}</div><small>${state.tax ? "VAT-registered seller · Prices before VAT" : "Seller not VAT registered · No VAT charged"}</small>${state.tax ? "<small>" + decision.note + "</small>" : ""}</div>
  <label>Business name<input id="sellerName" autocomplete="off" maxlength="55" placeholder="${esc(defaultShop)}" value="${esc(businessName)}"></label>
  <div class="box row"><div><small>Customer</small><b>${esc(state.customer)}</b></div>${btn("customer", "Change", "text")}</div>
  ${mobile.matches ? catalog() : ""}
- <div class="box">${state.rows.map((r, j) => `<div class="billrow">${btn("edit:" + j, name(r) + "<small>" + rs(r.p * 100) + (r.d ? " · Discount applied" : "") + "</small>", "text")}<div class="step">${btn("minus:" + j, "−", "text")}${r.q}${btn("plus:" + j, "+", "text")}</div><b class="amount">${fmt(net(r))}</b></div>`).join("") || "Choose an item above to start your bill."}</div>
+ <div class="box">${state.rows.map((r, j) => `<div class="billrow">${btn("edit:" + j, name(r) + "<small>" + rs(r.p * 100) + (state.tax ? " · " + r.tax : "") + (r.d ? " · Discount applied" : "") + "</small>", "text")}<div class="step">${btn("minus:" + j, "−", "text")}${r.q}${btn("plus:" + j, "+", "text")}</div><b class="amount">${fmt(net(r))}</b></div>`).join("") || "Choose an item above to start your bill."}</div>
  <div class="box stack">${pair("Paid by", "Not paid yet")}${pair("Supplied", "Today")}<div class="row rule">Discount on the whole bill${btn("discount", state.discount ? state.discount + "%" : "Add", "text")}</div></div>
  <small>Issue a sample to try recording a payment. Nothing is sent to Invoru.</small>${sampleDrafts.has(id) ? btn("restore", "Restore saved draft") : ""}
- </div><div class="foot stack">${off ? pair("Discount before VAT", "−" + rs(off)) : ""}${state.tax ? pair("VAT", rs(vat)) : ""}
- <div class="row"><div aria-live="polite"><small>Total${state.tax ? " incl. VAT" : ""}</small><strong>${rs(total)}</strong></div>${btn("issue", state.tax ? "Issue tax invoice" : "Issue invoice", "primary")}</div></div></div></div>`;
+ </div><div class="foot stack">${off ? pair(state.tax ? "Discount before VAT" : "Discount", "−" + rs(off)) : ""}${decision.standard ? pair("VAT", rs(vat)) : ""}
+ <div class="row"><div aria-live="polite"><small>Total${decision.standard ? " incl. VAT" : ""}</small><strong>${rs(total)}</strong></div>${btn("issue", decision.split ? "Issue both" : decision.taxInvoice ? "Issue tax invoice" : "Issue invoice", "primary")}</div></div></div></div>`;
       $("#sellerName").oninput = (e) => {
         businessName = e.target.value.trim();
         $("#seller").textContent = shop();
@@ -747,7 +766,7 @@ button {
         `<div class="row"><label class="fill">Quantity<div class="step">${btn("less", "−", "text")}${number("qty", temp.q, 0.01, 9999)}${btn("more", "+", "text")}</div></label><label class="fill">Price each, Rs${number("price", temp.p, 0, 9999999)}</label></div>
  ${state.tax ? "<small>VAT</small>" + tabs(["18%", "Zero", "Exempt"], temp.tax, "tax") : ""}
  <small>Discount on this line</small><div class="row">${tabs(["Rs", "%"], temp.unit, "unit")}${number("disc", temp.d, 0, 99999999)}</div>
- ${pair("Line total", "<output></output>")}<div class="row">${btn("remove", "Remove", "text")}${btn("done", "Done", "primary fill")}</div>`,
+ ${pair(state.tax ? "Line before VAT" : "Line total", "<output></output>")}<div class="row">${btn("remove", "Remove", "text")}${btn("done", "Done", "primary fill")}</div>`,
       );
       sheet.oninput = updateLine;
       updateLine();
@@ -799,8 +818,33 @@ button {
           return close();
         case "exit":
           return demo.close();
-        case "mode":
-          state.tax = x === "Tax invoice";
+        case "profile": {
+          open(
+            "Sample VAT settings",
+            rules.select("sellerVAT", "Seller", rules.sellers, state.tax ? "yes" : "no") +
+              rules.select("buyerVAT", "Customer VAT status", rules.buyers, state.buyerType) +
+              '<small>Select “Registered · asked” for earlier requests too. Covered public bodies include government institutions, provincial councils, local government institutions and public corporations.</small><small>Example only. Registration isn’t verified. Registered prices are before VAT. Edit individual items to set 18%, zero or exempt.</small><div class="box" id="recommend" aria-live="polite"></div>' +
+              btn("applyProfile", "Apply settings", "primary"),
+          );
+          const preview = () => {
+            const d = rules.decide($("#sellerVAT").value === "yes", $("#buyerVAT").value, state.rows);
+            $("#recommend").textContent = d.title + " · " + d.note;
+          };
+          $("#sellerVAT").onchange = $("#buyerVAT").onchange = preview;
+          preview();
+          return;
+        }
+        case "applyProfile":
+          state.tax = $("#sellerVAT").value === "yes";
+          if (state.buyerType !== $("#buyerVAT").value) {
+            state.buyerType = $("#buyerVAT").value;
+            // Keep a named customer when changing their declared status.
+            if (state.customer === "Cash customer" && state.buyerType !== "retail") {
+              state.customer = state.buyerType === "public" ? "Sample Provincial Council" : customers[3];
+            } else if (state.customer === "Sample Provincial Council" && state.buyerType !== "public") {
+              state.customer = state.buyerType === "retail" ? buyer : customers[3];
+            }
+          }
           break;
         case "save":
           sampleDrafts.set(id, structuredClone(state));
@@ -812,7 +856,7 @@ button {
         case "customer":
           open(
             "Customer",
-            '<input id="who" aria-label="Sample customer name" maxlength="60" placeholder="Search or enter a sample name">' +
+            '<small>Check VAT settings after changing the customer. A previous request belongs to that buyer only.</small><input id="who"  aria-label="Sample customer name" maxlength="60" placeholder="Search or enter a sample name">' +
               customers.map((c, l) => btn("pick:" + l, c)).join("") +
               btn("custom", "Use this name", "primary"),
           );
@@ -824,11 +868,13 @@ button {
               );
           return;
         case "pick":
+          if (state.customer !== customers[j]) state.buyerType = j === 3 ? "business" : "retail";
           state.customer = customers[j];
           break;
         case "custom":
           if (!$("#who").value.trim()) return;
           state.customer = $("#who").value.trim();
+          state.buyerType = "retail";
           break;
         case "add": {
           let row = state.rows.find((v) => v.j === j);
@@ -881,9 +927,13 @@ button {
           issued = true;
           break;
         case "again":
-          demo.addEventListener("close", () => showInvoice(job, slot, sector, extraProducts, city), {
-            once: true,
-          });
+          demo.addEventListener(
+            "close",
+            () => showInvoice(job, slot, sector, extraProducts, city, scenario),
+            {
+              once: true,
+            },
+          );
           demo.close();
           return;
         case "pay": {
@@ -955,7 +1005,7 @@ button {
   ];
   window.invoruDemo = {
     open: showInvoice,
-    formatAmount: value => demoCurrency.format(value),
+    formatAmount: (value) => demoCurrency.format(value),
     city(n) {
       const [store, item, count, price, fee, extra, more, rate] = orders[n];
       showInvoice(

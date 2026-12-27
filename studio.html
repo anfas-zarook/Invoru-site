@@ -20,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300..650&display=swap"
     />
     <link rel="stylesheet" href="studio.css" />
-    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="shared.css?v=vat1" />
   </head>
   <body id="top">
     <header class="glass">
@@ -87,7 +87,10 @@
         <div class="intro">
           <div class="kicker">Free during beta</div>
           <h1>Invoicing for<br />Sri Lanka’s <br /><span>small businesses.</span></h1>
-          <p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p>
+          <p>
+            Send a bill from your phone and track what’s paid. Start with a regular invoice or issue tax
+            invoices if you’re VAT registered.
+          </p>
           <div class="actions">
             <a class="btn" href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a
             ><a class="go" href="#examples">Try an example</a>
@@ -271,24 +274,33 @@
     <section class="band" id="vat">
       <div class="wrap pair">
         <div>
-          <h2>Need a VAT invoice?</h2>
+          <h2>Which invoice should you issue?</h2>
           <p>
-            See how a sample hardware order shows the buyer, line items and VAT. For current requirements,
-            check the
-            <a
-              href="https://www.ird.gov.lk/en/Type%20of%20Taxes/SitePages/Value%20Added%20Tax%20(VAT).aspx"
-              style="text-decoration: underline"
-              >Inland Revenue Department</a
-            >.
+            A home baker who isn’t VAT registered can send a regular bill. A registered shop may need a
+            different document for the same sale, depending on who’s buying.
           </p>
-          <button class="btn" id="sample" aria-haspopup="dialog">View sample tax invoice</button>
+          <div data-invoice-guide></div>
         </div>
         <div>
           <details open>
-            <summary>Can I make a regular invoice?</summary>
+            <summary>What if I’m not VAT registered?</summary>
             <p>
-              Choose Normal invoice when preparing a regular bill. The Tax invoice option is for
-              VAT-registered sellers.
+              Issue a normal invoice without charging VAT. A TIN alone doesn’t establish VAT registration.
+            </p>
+          </details>
+          <details>
+            <summary>Which public bodies need a tax invoice?</summary>
+            <p>
+              For taxable supplies by a VAT-registered seller, this covers government institutions, provincial
+              councils, local government institutions and public corporations, even if the buyer isn’t VAT
+              registered.
+            </p>
+          </details>
+          <details>
+            <summary>Does a customer have to ask every time?</summary>
+            <p>
+              No. A registered buyer’s earlier request covers later supplies from the same seller. Choose
+              “Registered · asked” for repeat orders too.
             </p>
           </details>
           <details>
@@ -312,6 +324,8 @@
               whole sale.
             </p>
           </details>
+          <p>See a full example for a VAT-registered hardware supplier and a registered buyer.</p>
+          <button class="btn" id="sample" aria-haspopup="dialog">View sample tax invoice</button>
         </div>
       </div>
     </section>
@@ -356,7 +370,7 @@
           <div class="rate">Rs 0 <span>/ month</span></div>
           <h4>What’s included</h4>
           <ul>
-            <li>Regular invoices and tax invoices</li>
+            <li>Regular invoices, plus tax invoices for VAT-registered sellers</li>
             <li>Quick sales using saved items</li>
             <li>Monthly VAT figures for your accountant</li>
           </ul>
@@ -386,7 +400,7 @@
             <p>Yes, during beta. See the <a href="#pricing">proposed plans</a> for what comes next.</p>
           </details>
           <details>
-            <summary>Do I need VAT registration?</summary>
+            <summary>Do I need a VAT number to use Invoru?</summary>
             <p>
               You can create regular invoices without entering a VAT number. If you’re VAT registered, you can
               also <a href="#vat">create tax invoices</a>.
@@ -467,7 +481,8 @@
         </div>
       </div>
       <div class="town" id="illustration"><img class="street" loading="lazy" alt="" /></div>
-      <script defer src="invoice-demo.js"></script>
+      <script defer src="invoice-guide.js"></script>
+      <script defer src="invoice-demo.js?v=vat1"></script>
       <script defer src="cities.js"></script>
       <details id="photoInfo">
         <summary>Photo credits</summary>

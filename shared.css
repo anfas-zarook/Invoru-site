@@ -1,4 +1,3 @@
-
 .taxdoc {
   padding: 4cqw 5cqw;
   font:
@@ -581,5 +580,116 @@ p.hattonLine {
   }
   78% {
     opacity: 1;
+  }
+}
+
+/* Local invoice guide. Keep the example total and the demo on the same rules. */
+[data-invoice-guide] {
+  color: #132743;
+  background: #f6f8fc;
+  border: 1px solid #dce2ed;
+  border-radius: 8px;
+  padding: clamp(15px, 2vw, 26px);
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+#sample [data-invoice-guide] {
+  margin: 18px 0;
+}
+.guideFields {
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+  gap: 12px;
+}
+[data-invoice-guide] label {
+  display: block;
+  min-width: 0;
+  font:
+    500 14px/1.4 Inter,
+    system-ui,
+    sans-serif;
+}
+[data-invoice-guide] label[hidden] {
+  display: none;
+}
+[data-invoice-guide] select {
+  display: block;
+  width: 100%;
+  font:
+    400 16px Inter,
+    system-ui,
+    sans-serif;
+  padding: 10px 6px;
+  margin-top: 6px;
+  color: #152949;
+  background: white;
+  border: 1px solid #bdcadd;
+  border-radius: 5px;
+  min-height: 44px;
+}
+[data-invoice-guide] .guideResult {
+  padding-top: 16px;
+  border-top: 1px solid #d6dfeb;
+}
+[data-invoice-guide] .guideResult strong {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+[data-invoice-guide] .guideResult p {
+  color: #44566d;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 8px 0 16px;
+}
+.guideResult > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.guideResult b {
+  font-size: 20px;
+  color: #4338ca;
+}
+[data-invoice-guide] .guideTry {
+  border: 0;
+  border-radius: 5px;
+  background: #4937c9;
+  color: white;
+  font:
+    500 16px Inter,
+    system-ui,
+    sans-serif;
+  padding: 13px 18px;
+  cursor: pointer;
+}
+[data-invoice-guide] .guideTry:hover {
+  background: #322896;
+}
+[data-invoice-guide] small {
+  font:
+    400 13px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: #53637a;
+  letter-spacing: normal;
+  text-transform: none;
+}
+[data-invoice-guide] small a {
+  color: #4735be;
+  text-decoration: underline;
+}
+#vat,
+section#sample {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 1250px) {
+  .guideFields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

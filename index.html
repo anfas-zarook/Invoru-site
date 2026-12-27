@@ -7,7 +7,7 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap"
   /><link rel="stylesheet" href="index.css" />
-  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="shared.css?v=vat1" />
   <script
     src="photos.js"
     onerror="
@@ -207,13 +207,14 @@
   </section>
   <section id="sample">
     <div>
-      <small>SAMPLE TAX INVOICE</small>
-      <h2>“Can you send me a copy?”</h2>
+      <small>INVOICE GUIDE</small>
+      <h2>Which invoice should you issue?</h2>
       <p>
-        Here’s what a customer receives after a sale. Three items, a separate VAT amount for each, and the
-        full sum in rupees.
+        Try a home bakery, a retail sale or a business order. A registered buyer’s earlier request for a tax
+        invoice still counts.
       </p>
-      <p>Open the sample to check the serial number, payment terms and bank details.</p>
+      <div data-invoice-guide></div>
+      <p>The hardware example shows a registered supplier billing a registered customer.</p>
       <button class="btn viewbill">Read the invoice ↗</button>
     </div>
     <div class="showcase">
@@ -324,12 +325,12 @@
       </article>
       <article>
         <small>ON THE BILL</small>
-        <h3>A customer asks for a tax invoice.</h3>
+        <h3>A registered buyer requests a tax invoice.</h3>
         <p>
-          As you sell, Invoru works out VAT line by line and adds the invoice number. Your bill is ready to
-          share.
+          If your business is VAT registered, put taxable items on the tax invoice and exempt items on a
+          separate regular invoice.
         </p>
-        <b>✓ Gazette 2481/22 format</b>
+        <b>See the sample tax invoice above.</b>
       </article>
       <article>
         <small>AFTER HOURS</small>
@@ -362,7 +363,7 @@
         </div>
       </article>
       <article>
-        <small>03 / VAT ON EVERY LINE</small>
+        <small>03 / STANDARD-RATED SALE</small>
         <h3>18% VAT</h3>
         <div class="row">Website, 5 pages <b>Rs 150,000.00</b></div>
         <div class="row">VAT <b>Rs 27,000.00</b></div>
@@ -496,7 +497,10 @@
     </details>
     <details>
       <summary>Can I make a regular invoice without VAT?</summary>
-      <p>Yes. Choose a regular invoice for a non-VAT sale. Invoru also supports VAT invoices.</p>
+      <p>
+        Yes. If you’re not VAT registered, issue a normal bill without VAT. A registered seller still includes
+        applicable VAT in the total charged to an ordinary shopper.
+      </p>
     </details>
     <details>
       <summary>Does this demo save a real invoice?</summary>
@@ -564,7 +568,8 @@
       ><a href="https://invoru.anfaszarook92.workers.dev/terms/">Terms</a>
     </div>
     <div class="town" id="illustration"><img class="street" loading="lazy" alt="" /></div>
-    <script defer src="invoice-demo.js"></script>
+    <script defer src="invoice-guide.js"></script>
+    <script defer src="invoice-demo.js?v=vat1"></script>
     <script defer src="cities.js"></script>
   </footer>
   <script defer src="index.js"></script>
