@@ -13,7 +13,7 @@ function showInvoice(job,slot=-1,sector,extraProducts,city=-1){
  const products=city>=0?[[item,price],...(extra?[[fee,extra]]:[]),[job[9],job[10]]]:[[item,price],...(extra>=1?[[fee,extra]]:[]),[extras[0],extras[1]],[extras[2],extras[3]],...(extra>=1&&/delivery|postage|transport|drop-off/i.test(fee)?[]:[['Courier',450]])];
  const customers=[buyer,'Little Stars Day Care',buyer==='Nimal Stores'?'Lake Road Café':'Nimal Stores','Sea Breeze Guest House (Pvt) Ltd','Cash customer'];
  const line=(j,q=1)=>({j,q,p:products[j][1],tax:'18%',d:0,unit:'%'});
- let state={rows:[line(0,count),...(extra>=1?[line(1)]:[])],tax:extra<1,customer:extra<1?customers[3]:customers[0],discount:0};
+ let state={rows:[line(0,count),...(extra>=1?[line(1)]:[])],tax:extra>0&&extra<1,customer:extra>0&&extra<1?customers[3]:customers[0],discount:0};
  if(city>=0){
  state.tax=false;state.customer=buyer;
  if(city===4)state.discount=10;

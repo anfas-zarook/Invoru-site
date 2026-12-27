@@ -390,7 +390,18 @@ p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgi
 #cityInvoice:hover{text-decoration:underline}
 @media(max-width:535px){.postmark #cityPause{order:4;flex-basis:100%;border:none;min-height:38px}}
 </style>
-</head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
+<style>
+#examples .slice{cursor:pointer;contain:layout paint;transition-duration:.48s;user-select:none}
+#examples .slice img,#examples .slice span{pointer-events:none}
+#examples .slice span{font-size:clamp(17px,2vw,25px);white-space:normal}
+#examples .slice[aria-pressed=true] span{transition-delay:.15s}
+#examples .storyCaption p{min-height:3em}
+#cases .settlement{margin:0 0 18px;font-size:15px;font-variant-numeric:tabular-nums;color:#485b71}
+#cases .settlement b{color:#4135b9;font-weight:550}
+#cases .tradeDesk{padding-bottom:12px}
+#costSummary{padding:12px;background:#eef1ff;color:#182948;border-radius:6px}
+@media(prefers-reduced-motion:reduce){#examples .slice,#examples .slice span{transition:none!important}}
+</style></head><body id=top><header class=glass><nav><a class=brand href="#top"><svg aria-label="Invoru" role="img" viewBox="0 0 392 100"><path fill="#4338CA" d="M34 0H66 C77.9 0 83.6 0.8 89.1 4.1 Q93.4 6.7 95.9 10.9 C99.2 16.4 100 22.1 100 34V66 C100 77.9 99.2 83.6 95.9 89.1Q93.4 93.4 89.1 95.9C83.6 99.2 77.9 100 66 100H34C22.1 100 16.4 99.2 10.9 95.9Q6.7 93.4 4.1 89.1C0.8 83.6 0 77.9 0 66V34C0 22.1 .8 16.4 4.1 10.9Q6.7 6.7 10.9 4.1C16.4 .8 22.1 0 34 0Z"/><path fill="white" d="M25 77.45V29Q25 19 35 19 H64Q69.2 19 71.9 22.1L46.3 50.9L39.8 44.4 A4.8 4.8 0 0 0 33.012 51.188L42.906 61.082C44.857 63.033 48.049 62.938 49.888 60.869L75 32.618V77.45 C75 80 72.5 81.2 70.6 79.85L62.5 74.1 51.85 81.3Q50 82.55 48.15 81.3L37.5 74.1 29.4 79.85C27.5 81.2 25 80 25 77.45 Z"/><g transform="translate(124 15.8) scale(.6329711856400567)" fill="#0F172A" fill-rule="evenodd"><path d="M0 5Q0 0 5 0H17Q22 0 22 5V95Q22 100 17 100H5Q0 100 0 95Z"/><path transform="translate(39 0)" d="M0 30 Q0 25 5 25H15.5Q20.2 25 20.2 30V35C25 27.5 33.8 23.4 44.6 23.4C61.8 23.4 72.2 34.5 72.2 54.7V95 Q72.2 100 67.2 100H56.1Q51.1 100 51.1 95V58.5C51.1 47.8 45.6 42 36.9 42C27.4 42 21.1 48.7 21.1 59.4V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(119.5 0)" d="M1.2 30C0 26.9 1.3 25 4.6 25H17.9C21.1 25 22.7 26.3 23.8 29L38.6 74.6L61.7 16Q65.3 7 75 7H83.5C86.8 7 88 9.3 86.7 12.4L51.7 92.7Q48.4 100 40.8 100H36.1Q28.7 100 26.1 93.2Z"/><path transform="translate(201 0)" d="M40.1 23.3C63.2 23.3 80.2 39.9 80.2 62.5S63.2 101.7 40.1 101.7S0 85.1 0 62.5S17 23.3 40.1 23.3ZM40.1 41.7C29 41.7 21 50.4 21 62.5S29 83.3 40.1 83.3S59.2 74.6 59.2 62.5S51.2 41.7 40.1 41.7Z"/><path transform="translate(293.5 0)" d="M0 30Q0 25 5 25H15.5Q20.2 25 20.2 30V38.1 C24.1 29.3 32.7 23.6 43.6 23.6 Q48.5 23.6 48.5 28.55V40.2Q48.5 44.4 44.4 44.4H41.4C27.7 44.4 21.1 52.5 21.1 66.2V95Q21.1 100 16.1 100H5Q0 100 0 95Z"/><path transform="translate(351.2 0)" d="M0 30Q0 25 5 25H16.1Q21.1 25 21.1 30V66.5C21.1 77.2 26.6 83 35.3 83C44.8 83 51.1 76.3 51.1 65.6V30Q51.1 25 56.1 25H67.2Q72.2 25 72.2 30V95 Q72.2 100 67.2 100H56.7Q52 100 52 95V90C47.2 97.5 38.4 101.6 27.6 101.6C10.4 101.6 0 90.5 0 70.3Z"/></g></svg></a><div class=links><a href="#examples">Businesses</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a></div><div class=actions><a href="https://invoru.anfaszarook92.workers.dev/sign-in">Sign in</a><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a></div><button class=menu aria-expanded=false aria-label="Navigation">☰</button></nav></header><div class=hero>
 <svg class=mesh viewBox="0 0 800 660" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=wave x2="1" y2=".25"><stop stop-color="#fff"/><stop offset=".28" stop-color="#68ddff"/><stop offset=".58" stop-color="#5941ed"/><stop offset=".85" stop-color="#9671f5"/><stop offset="1" stop-color="#ed8dea"/></linearGradient></defs><g fill=none stroke="url(#wave)" id=strands></g></svg>
 <main class=wrap><div class=intro><div class=kicker>Free during beta</div><h1>Invoicing for<br>Sri Lanka’s <br><span>small businesses.</span></h1><p>Add what you sold, share the invoice from your phone and record each payment as it comes in.</p><div class=actions><a class=btn href="https://invoru.anfaszarook92.workers.dev/sign-in?mode=sign-up">Start free</a><a class=go href="#examples">Try an example</a></div></div>
 <div class=product id=product><div class=bill><div class=row><span id=thumb aria-hidden=true></span><div class=merchant><b id=shop></b><div class=muted>Sample invoice · 0042</div></div><span class=tag id=state></span></div><div class=line></div><small id=caption>Amount due</small><div class=amount id=total aria-live=polite></div><div class=line></div><div class=row><span id=item></span><b id=cost></b></div><div class=numbers><button id=minus aria-label="Decrease quantity">−</button><b id=qty></b><button id=plus aria-label="Increase quantity">+</button><small id=unit></small></div><div class=row><span id=feeName></span><span id=fee></span></div><button class=btn id=pay></button></div><div class=notify><span class=check>✓</span><div><b id=notice></b><small id=note></small></div></div></div></main></div>
@@ -441,7 +452,7 @@ p.hattonLine{text-align:center;margin:12px auto 6px;font:italic 17px/1.35 Georgi
 <div class="town" id="illustration"><img class="street" loading="lazy" alt=""></div>
 <div class="postmark"><button type="button" id="cityPrev" aria-label="Previous city">←</button><span aria-live="polite"></span><button type="button" id="cityNext" aria-label="Next city">→</button><button id="cityPause" type="button">Pause animation</button></div>
 <button type="button" aria-haspopup="dialog" id="cityInvoice">Try this business’s invoice →</button>
-<script defer src="invoice-demo.js"></script>
+<script defer src="invoice-demo.js?v=2"></script>
 <script>
 (()=>{
 if(window.self===window.top&&/^\?phone(?:=(320|360|366|368|390|430))?$/.test(location.search)&&innerWidth>700)return
@@ -476,7 +487,7 @@ if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardware
 function drawTown(){
  const wash=new Image();
  wash.onload=()=>town.classList.add('hasWash');
- wash.src='wash.png';
+
 const galle=n===1;
  const sales=[["A florist by Kandy Lake checks a bouquet deposit and collects the balance.","A bouquet by Kandy Lake.","Rose bouquet","Bouquet · Rs 4,500","Deposit · Rs 1,500","Rs 3,000 due","Balance paid ✓","Balance","3,000"],["A homestay owner in Ella adds breakfast to a guest’s bill at checkout.","Checking out in Ella.","Room + breakfast","One night · Rs 8,000","Breakfast · Rs 1,200","Total · Rs 9,200","Invoice shared ✓","Total","9,200"],["A Colombo baker gives a café owner a wholesale discount on bread.","A morning bread run in Colombo.","20 loaves × Rs 300","20 loaves · Rs 6,000","Wholesale discount · 10%","Rs 600 off","Invoice · Rs 5,400","Total","5,400"],["A Jaffna fruit seller weighs mangoes and records the sale.","Mangoes from Jaffna.","Mangoes · 3 kg","3 kg of mangoes","Rs 450 per kg","Total · Rs 1,350","Paid in cash ✓","Total","1,350"],["A fish seller in Negombo bills a restaurant for tuna and prawns.","The morning catch in Negombo.","Tuna + prawns","Tuna · Rs 3,200","Prawns · Rs 2,400","Total · Rs 5,600","Invoice shared ✓","Total","5,600"],["A stallholder in Nuwara Eliya sells fresh strawberries and homemade jam.","Fresh from Nuwara Eliya.","Strawberries + jam","Strawberries · Rs 850","Jam · Rs 650","Total · Rs 1,500","Payment recorded ✓","Total","1,500"],["A flower seller in Anuradhapura records a cash sale of lotus buds.","Lotus flowers in Anuradhapura.","Lotus · 3 bunches","Three bunches of lotus","Quick sale · 3 × Rs 200","Rs 600 received","Sale recorded ✓","Total","600"],["A boat operator in Trincomalee issues an invoice for two passengers.","A boat trip from Trincomalee.","2 seats × Rs 2,500","Two passengers","Rs 2,500 each","Total · Rs 5,000","Invoice shared ✓","Total","5,000"],["A Batticaloa tea shop owner records a rider’s takeaway order.","A tea break in Batticaloa.","Tea, roll and bun","Tea · Rs 100","Roll and bun · Rs 300","Total · Rs 400","Paid in cash ✓","Total","400"],["A Ratnapura gem cutter bills a customer for cutting and polishing a stone.","A stone polished in Ratnapura.","Cutting + polishing","Cutting · Rs 6,000","Polishing · Rs 1,500","Total · Rs 7,500","Invoice shared ✓","Total","7,500"],["A seaside restaurant in Matara records a bank transfer for lunch.","Lunch by the sea in Matara.","Lunch + drinks","Seafood lunch · Rs 3,600","Drinks · Rs 600","Bank transfer · Rs 4,200","Receipt sent ✓","Total","4,200"],["A bicycle rental operator in Sigiriya bills a visitor for three hours.","A ride around Sigiriya.","3 hours × Rs 500","One bicycle · 3 hours","Rs 500 per hour","Total · Rs 1,500","Invoice shared ✓","Total","1,500"],["A home business in Badulla adds delivery to a spice order and shares the invoice before dispatch.","Packed at home in Badulla.","Spices + delivery","Spices · Rs 2,400","Delivery · Rs 350","Rs 2,750 via WhatsApp","Order dispatched ✓","Total","2,750"]];
  const sale=sales[n-2], slug=city.toLowerCase().replaceAll(' ','-');
@@ -514,7 +525,7 @@ const galle=n===1;
  img.onload=()=>{
   for(let j=1;j<4;j++){
    const frame=document.createElement('img');
-   frame.src=img.currentSrc||img.src;frame.alt='';frame.className='street';
+   frame.decoding='async';frame.src=img.currentSrc||img.src;frame.alt='';frame.className='street';
    frame.style.setProperty('--row',j);
    scene.insertBefore(frame,receipt);
   }
@@ -526,10 +537,29 @@ const galle=n===1;
  };
  img.onerror=()=>{img.onerror=null;img.onload=null;img.classList.remove('street');scene.replaceWith(img);strip.remove();town.classList.remove('teaTown');img.className='street';img.alt=stillAlt;img.src=artURL};
  const compact=sale && (navigator.connection?.saveData || (innerWidth<=600 && innerWidth*devicePixelRatio<=1100));
- img.src='footers/'+slug+(compact?'-small':'-sale')+'.webp';
+ const source='footers/'+slug+(compact?'-small':'-sale')+'.webp';
+ let requested=false;
+ function loadArt(){
+  if(requested||!town.isConnected)return;
+  requested=true;
+  start?.disconnect();
+  img.loading='eager';
+  img.fetchPriority=town.getBoundingClientRect().top<innerHeight?'high':'low';
+  img.src=source;
+  wash.src='wash.png';
+ }
+ // Reserve the full scene immediately. Fetch just this city, ahead of the scroll.
+ if('IntersectionObserver' in window){
+  start=new IntersectionObserver(([e])=>{if(e.isIntersecting)loadArt()},{rootMargin:navigator.connection?.saveData?'900px':'2600px 0px'});
+  start.observe(town);
+ }else loadArt();
+ if(!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType||'')){
+  const schedule=()=>window.requestIdleCallback?requestIdleCallback(loadArt,{timeout:2200}):setTimeout(loadArt,800);
+  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
+ }
 }
 let start,visibility;
-if('IntersectionObserver' in window){start=new IntersectionObserver(([e])=>{if(e.isIntersecting&&town.isConnected){start.disconnect();drawTown()}},{rootMargin:'600px'});start.observe(town)}else drawTown()
+drawTown()
 btn.onclick=()=>{paused=town.classList.toggle('paused');btn.textContent=paused?'Play animation':'Pause animation'}
 function syncTown(){
  const box=town.getBoundingClientRect()
@@ -655,7 +685,7 @@ let active=0;
 const picker=el("tradeChoice"); jobs.forEach((j,i)=>picker.add(new Option(j[1],i)));
 function selectExample(i){
 active=(i+jobs.length)%jobs.length;picker.value=String(active);
-Array.from(rail.children).forEach((btn,j)=>{const distance=Math.abs(j-active);btn.style.setProperty('--w',distance===0?66:Math.max(1,15*Math.pow(.51,distance-1)));btn.setAttribute('aria-pressed',j===active)});
+Array.from(rail.children).forEach((btn,j)=>{const distance=Math.abs(j-active);btn.style.setProperty('--w',distance===0?66:Math.max(1,15*Math.pow(.51,distance-1)));btn.setAttribute('aria-pressed',j===active);btn.setAttribute('aria-label',(j===active?'Try invoice for ':'Show ')+jobs[j][1])});
 const [,,desc,name,item,quantity,rate,label,fee]=jobs[active];el('storyCopy').innerHTML='<b>'+desc+'.</b> '+quantity+' × Rs '+money(rate)+(fee<1?' plus VAT.':' + Rs '+money(fee)+' for '+label.toLowerCase()+'.');pop(el('storyCopy'))
 }
 function use(i,custom){
@@ -663,8 +693,11 @@ function use(i,custom){
  window.invoruDemo.open(job,slot,sectors[slot],reserve[slot-19]?.slice(9,13));
 }
 let startX=0,swiped=false;
-jobs.forEach(([img,category],i)=>{const btn=document.createElement('button');btn.className='slice';btn.innerHTML='<img draggable=false loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><span>'+category+'</span>';btn.onclick=e=>{if(!swiped||!e.detail)selectExample(i)};rail.append(btn)});
-rail.onpointerdown=e=>{startX=e.clientX;swiped=false};rail.onpointerup=e=>{let dx=e.clientX-startX;if(Math.abs(dx)>35){swiped=true;selectExample(active-Math.sign(dx))}};
+jobs.forEach(([img,category],i)=>{const btn=document.createElement('button');btn.className='slice';btn.innerHTML='<img draggable=false loading="lazy" decoding="async" src="'+photo(img)+'" alt=""><span>'+category+'</span>';btn.onclick=e=>{if(swiped&&e.detail)return;if(i===active)use(i);else selectExample(i)};rail.append(btn)});
+let dragId=null;
+rail.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;dragId=e.pointerId;startX=e.clientX;swiped=false;e.target.closest('.slice')?.setPointerCapture(dragId)};
+rail.onpointercancel=()=>{dragId=null;swiped=false};
+rail.onpointerup=e=>{if(e.pointerId!==dragId)return;dragId=null;const dx=e.clientX-startX;swiped=Math.abs(dx)>10;if(Math.abs(dx)>35)selectExample(active-Math.sign(dx))};
 el('back').onclick=()=>selectExample(active-1);el('next').onclick=()=>selectExample(active+1);el('tryIt').onclick=()=>use(active);
 rail.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();selectExample(active+(e.key==='ArrowRight'?1:-1));rail.children[active].focus({preventScroll:true})}};selectExample(0);
 const smallScreen=matchMedia('(max-width:700px)');
@@ -714,7 +747,7 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  card.innerHTML='<div class=folioHead><button type=button class=folioToggle id="case'+i+'" aria-controls="detail'+i+'" aria-expanded="false"><img decoding="async" data-photo="'+src+'" alt="">'+billHeads[i]+'</button><button class="billLink editTop" type=button>Edit amounts →</button></div>'+
  '<div role=region aria-labelledby="case'+i+'" id="detail'+i+'" class=folioPanel><div class=inside><img decoding="async" data-photo="'+src+'" alt="'+alt+'">'+
  '<div class=tradeDesk><div class=figures></div><div class=tradeInputs hidden>'+labels.map((label,j)=>'<label>'+label+'<input type=number min=0 step="'+(j===0&&i===2?'1':'0.01')+'" '+(i===2&&j===2?'max=100':'')+' required value="'+initial[j]+'"></label>').join('')+'</div>'+
- '<div class=tradeResult><output aria-live=polite></output><button class=resetTrade type=button hidden>Reset</button></div></div><p class=calcHint hidden>'+body+'</p><button type=button class="billLink editPhone">Edit amounts →</button></div></div>';
+ '<div class=tradeResult><output aria-live=polite></output><button class=resetTrade type=button hidden>Reset</button></div></div><p class=settlement></p><p class=calcHint hidden>'+body+'</p><button type=button class="billLink editPhone">Edit amounts →</button></div></div>';
  const toggle=card.querySelector('.folioToggle'),panel=card.querySelector('.folioPanel'),desk=card.querySelector('.tradeDesk'),edit=card.querySelector('.editTop'),phone=card.querySelector('.editPhone');
  toggle.onclick=()=>openCase(i);
  folios.push({toggle,panel,edit});
@@ -723,17 +756,23 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  panelSizes.observe(inside);
  storySizes.observe(card,{box:"border-box"});
  const inputs=Array.from(desk.querySelectorAll('input')),out=desk.querySelector('output'),stats=desk.querySelector('.figures'),fields=desk.querySelector('.tradeInputs'),reset=desk.querySelector('.resetTrade'),hint=card.querySelector('.calcHint');
- const valid=()=>inputs.every(e=>e.validity.valid&&e.valueAsNumber<=1e10);
+ const summary=card.querySelector('.settlement');inputs.forEach(e=>e.max=e.max||'10000000');const valid=()=>inputs.every(e=>e.validity.valid);
  function refresh(){
-  if(!valid()){out.textContent='Check the amounts above';return}
+  if(!valid()){summary.textContent='';out.textContent='Check the amounts above';return}
   const values=inputs.map(input=>input.valueAsNumber);
   const due=Math.round(formula(...values)*100)/100;
   stats.innerHTML=values.map((v,j)=>'<span><b>'+(labels[j].includes('(Rs)')?'Rs ':'')+money(v)+(labels[j].includes('(kg)')?' kg':labels[j].includes('(%)')?'%':'')+'</b> '+billUnits[i][j]+'</span>').join('');
-  out.textContent=(i===4?'VAT Rs '+money(Math.round(values[0]*18)/100)+' · ':'')+(due<0?'Overpaid':due===0?'Nothing due':'Balance due')+' · Rs '+money(Math.abs(due));
+  const [a,b,c]=values,vat=i===4?Math.round(a*18)/100:0;
+  const total=i===2?a*b:a+b+vat;
+  const rs=v=>'Rs '+money(Math.round(v*100)/100);
+  const deduction=i===2?total-due:c;
+  const action=['deposit','advance','discount','paid','paid'][i];
+  summary.innerHTML=(i===4?'VAT '+rs(vat)+' included · ':'')+rs(total)+(i===2?' at list price':' billed')+' − '+rs(deduction)+' '+action+' = <b>'+rs(Math.abs(due))+(due<0?' credit':due===0?' due':i===2?' to collect':' left to pay')+'</b>';
+  out.textContent=(due<0?'Overpaid':due===0?'Nothing due':'Balance due')+' · Rs '+money(Math.abs(due));
  }
  function switchEdit(){
   const editing=fields.hidden;
-  if(!editing&&!valid()){inputs.find(input=>!input.validity.valid).reportValidity();return}
+  if(!editing&&!valid()){inputs.find(input=>!input.validity.valid)?.reportValidity();return}
   stats.hidden=editing;
   fields.hidden=reset.hidden=hint.hidden=!editing;
   card.classList.toggle('editing',editing);
@@ -747,7 +786,7 @@ situations.forEach(([tag,pic,alt,title,body,labels,initial,formula],i)=>{
  panel.style.setProperty('--panel-height',inside.offsetHeight+'px');
 });
 openCase(0);
-smallScreen.addEventListener('change',()=>openCase(selectedCase));
+smallScreen.addEventListener('change',()=>{openCase(selectedCase);if(smallScreen.matches)picker.onchange()});
 const phoneRail=document.querySelector('.phoneCards');
 const originalMarks=['M18 68V46Q28 53 38 46T58 46T82 46V68ZM12 75H88M32 44V32H68V44M50 32V20M50 14Q43 9 50 3Q57 9 50 14','M50 10L83 38L50 88L17 38ZM17 38H83M50 10L36 38L50 88L64 38Z','M50 45V35C32 26 51 10 59 24Q62 32 50 35M50 45L10 73H90ZM27 73L27 63M73 73V63','M12 62H88M18 61C18 20 82 20 82 61M50 29V21M38 75H62M16 70H84','M10 34H30L36 24H64L70 34H90V79H10ZM66 55A16 16 0 1 0 34 55A16 16 0 1 0 66 55ZM78 42H79','M34 14H66L60 33C103 68 58 85 58 85H42C42 85 -3 68 40 33ZM25 55H75M27 66H73','M15 38H68V55Q68 77 42 77Q15 77 15 55ZM68 41H76Q94 51 69 61M10 84H82M34 27Q24 18 34 8M52 27Q42 18 52 8','M16 16H84V84H16ZM16 68L40 42L60 65L70 54L84 70M69 33A7 7 0 1 0 55 33A7 7 0 1 0 69 33'];
 const m=originalMarks,icons=['M50 50C-1 22 59-15 50 50C78-1 115 59 50 50C101 78 41 115 50 50C22 101-15 41 50 50Z','M12 41H88L76 81H24ZM28 41L45 16M72 41L55 16M40 54V68M60 54V68',m[2],m[3],m[4],m[5],m[6],m[3],m[0],m[2],m[1]];
@@ -766,7 +805,7 @@ picker.onchange=()=>{
 phoneRail.addEventListener('scroll',()=>{
  if(!smallScreen.matches)return;
  const stride=phoneRail.children[1].offsetLeft-phoneRail.children[0].offsetLeft;
- if(stride)picker.selectedIndex=Math.min(jobs.length-1,Math.max(0,Math.round(phoneRail.scrollLeft/stride)))
+ if(stride){const i=Math.min(jobs.length-1,Math.max(0,Math.round(phoneRail.scrollLeft/stride)));if(i!==active)selectExample(i)}
 },{passive:true});
 // Native scroll snapping handles touch. Older browsers get static, fully visible cards.
 phoneRail.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();let dir=e.key==='ArrowRight'?1:-1;phoneRail.scrollBy({left:dir*(phoneRail.firstElementChild.offsetWidth+9),behavior:reduced.matches?'instant':'smooth'})};
@@ -873,11 +912,12 @@ function estimate(v){
  quote:Math.ceil(unit*100/(100-target)-1e-8)};
 }
 function costing(){
+ const demoCurrency=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  const fields=['Materials or ingredients','Packaging','Hours worked','Pay per hour','Gas and electricity','Delivery you pay','Monthly overheads','Batches per month','Units made','Units lost','Selling price per unit','Target margin (%)'];
  tool('How much should you charge?',`<div id="costing"><label>Example<select id="industry">${presets.map(([p],j)=>'<option value="'+j+'">'+p+'</option>').join('')}</select></label>
  <p>Sample amounts in rupees, before VAT. Enter costs for one batch or job, including your time.</p>
  <div id="costFields"></div>
- <p id="costNote"></p><details><summary>How the estimate works</summary><p>Include the full materials cost, even for units lost. Count packaging actually used. Divide rent and other shared costs by a typical month’s batches of similar size. For uneven jobs, enter your own allocation as overheads and set batches to 1. Leave out costs already counted.</p><p>Gross profit here deducts materials, packaging, labour and energy. Estimated profit also deducts delivery and allocated overheads. Margin divides that profit by price, markup divides it by cost. The suggested price divides unit cost by one minus your target margin and rounds up to a whole rupee. Check what customers will pay before quoting.</p></details>
+ <p id="costSummary" aria-live="polite"></p><p id="costNote"></p><details><summary>How the estimate works</summary><p>Include the full materials cost, even for units lost. Count packaging actually used. Divide rent and other shared costs by a typical month’s batches of similar size. For uneven jobs, enter your own allocation as overheads and set batches to 1. Leave out costs already counted.</p><p>Gross profit here deducts materials, packaging, labour and energy. Estimated profit also deducts delivery and allocated overheads. Margin divides that profit by price, markup divides it by cost. The suggested price divides unit cost by one minus your target margin and rounds up to a whole rupee. Check what customers will pay before quoting.</p></details>
  <div id="costOut" aria-live="polite"></div><button id="quote" class="btn">Try suggested price in an invoice →</button><button class="go" id="costReset">Reset example</button></div>`);
  const loadPreset=()=>{
  const index=+el('industry').value,[label,item,unit,...values]=presets[index],job=index===4;
@@ -889,8 +929,10 @@ function costing(){
  const v=inputs.map(t=>t.valueAsNumber);
  button.disabled=true;
  if(inputs.some(t=>!t.validity.valid)||v[9]>=v[8]){
- set('costNote','Check the amounts. You need at least one saleable unit and a target margin from 0 to 99%.');set('costOut','');return}
+ set('costSummary','');set('costNote','Check the amounts. You need at least one saleable unit and a target margin from 0 to 99%.');set('costOut','');return}
  const z=estimate(v),rs=n=>'Rs '+demoCurrency.format(n),pct=n=>n===null?'—':n.toFixed(1)+'%';
+ const net=Math.round((v[10]*z.units-z.batch)*100)/100;
+ set('costSummary','At '+rs(v[10])+' per '+unit+', selling all '+z.units+' would bring in '+rs(v[10]*z.units)+'. '+(net===0?'You would break even.':net>0?'Estimated profit is '+rs(net)+'.':'You would lose '+rs(-net)+'.')+' Break-even price per '+unit+' is '+rs(Math.ceil(z.unit*100-1e-7)/100)+'.');
  set('costNote','Labour '+rs(z.labour)+' · Overheads '+rs(z.share)+' · '+z.units+' billable '+unit+(z.units===1?'':'s'));
  el('costOut').innerHTML=[['Total cost',rs(z.batch)],['Cost per '+unit,rs(z.unit)],['Gross profit per '+unit,rs(z.gross)],['Estimated profit per '+unit,rs(z.profit)],['Margin / markup',pct(z.margin)+' / '+pct(z.markup)],['Price for '+v[11]+'% margin',rs(z.quote)]].map(([l,t])=>'<div class="row"><span>'+l+'</span><b>'+t+'</b></div>').join('');
  button.disabled=z.quote<=0||z.quote>9999999;
